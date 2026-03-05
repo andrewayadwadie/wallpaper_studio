@@ -1,0 +1,67 @@
+{
+  "app": {
+    "title": "Wallpaper Studio",
+    "version": "v{{version}}"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "ai": "AI Generation",
+    "unsplash": "Unsplash",
+    "upload": "Upload",
+    "manage": "Manage Apps",
+    "notifications": "Notifications"
+  },
+  "topbar": {
+    "openMenu": "Open menu",
+    "switchLanguage": "Switch language",
+    "logout": "Logout"
+  },
+  "login": {
+    "subtitle": "Admin Dashboard",
+    "heading": "Sign in to your account",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "admin@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "error": {
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "home": {
+    "title": "Welcome to Wallpaper Studio",
+    "subtitle": "Manage your wallpaper content from one place"
+  },
+  "features": {
+    "ai": {
+      "title": "AI Generation",
+      "description": "Generate stunning wallpapers using Gemini AI models"
+    },
+    "unsplash": {
+      "title": "Unsplash Browser",
+      "description": "Browse and curate high-quality images from Unsplash"
+    },
+    "upload": {
+      "title": "Device Upload",
+      "description": "Upload wallpapers directly from your device"
+    },
+    "manage": {
+      "title": "Manage Apps",
+      "description": "Manage apps and categories for mobile clients"
+    },
+    "notifications": {
+      "title": "Push Notifications",
+      "description": "Send notifications to mobile app users"
+    }
+  },
+  "placeholder": {
+    "title": "Coming Soon",
+    "description": "This feature is currently under development. Check back soon."
+  },
+  "errors": {
+    "serverUnreachable": "Unable to connect to server. Please try again.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "unexpected": "An unexpected error occurred. Please reload the page."
+  }
+}

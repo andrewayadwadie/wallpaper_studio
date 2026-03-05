@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "wallpaper-studio-api-v1",
+    "name": "Wallpaper Studio API",
+    "description": "API collection for Wallpaper Studio content management dashboard",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "health"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK — Healthy",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":{\"status\":\"ok\",\"timestamp\":\"2026-03-05T12:00:00.000Z\",\"uptime\":3600,\"services\":{\"database\":\"ok\",\"redis\":\"ok\"}},\"message\":\"Service is healthy\"}"
+            },
+            {
+              "name": "503 Service Unavailable — Degraded",
+              "status": "Service Unavailable",
+              "code": 503,
+              "body": "{\"success\":false,\"data\":{\"status\":\"degraded\",\"timestamp\":\"2026-03-05T12:00:00.000Z\",\"uptime\":3600,\"services\":{\"database\":\"error\",\"redis\":\"ok\"}},\"message\":\"Service is degraded\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json.data && json.data.accessToken) {",
+                  "  pm.collectionVariables.set('accessToken', json.data.accessToken);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"admin@example.com\",\"password\":\"Admin1234!\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "auth", "login"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK — Login successful",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":{\"accessToken\":\"eyJ...\",\"user\":{\"id\":\"uuid\",\"email\":\"admin@example.com\",\"role\":\"ADMIN\"}},\"message\":\"Login successful\"}"
+            },
+            {
+              "name": "401 Unauthorized — Invalid credentials",
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\"success\":false,\"data\":null,\"message\":\"Invalid email or password\"}"
+            },
+            {
+              "name": "423 Locked — Account locked",
+              "status": "Locked",
+              "code": 423,
+              "body": "{\"success\":false,\"data\":{\"lockedUntil\":\"2026-03-05T14:30:00.000Z\",\"remainingSeconds\":847},\"message\":\"Account temporarily locked. Try again in 14 minutes.\"}"
+            }
+          ]
+        },
+        {
+          "name": "POST Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "auth", "refresh"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK — Token refreshed",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":{\"accessToken\":\"eyJ...\"},\"message\":\"Token refreshed\"}"
+            },
+            {
+              "name": "401 Unauthorized — Session expired",
+              "status": "Unauthorized",
+              "code": 401,
+              "body": "{\"success\":false,\"data\":null,\"message\":\"Session expired. Please log in again.\"}"
+            }
+          ]
+        },
+        {
+          "name": "POST Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "auth", "logout"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK — Logged out",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":null,\"message\":\"Logged out successfully\"}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
