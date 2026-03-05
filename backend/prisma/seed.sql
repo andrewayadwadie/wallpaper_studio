@@ -7,7 +7,7 @@ INSERT INTO users (id, email, "passwordHash", role, "failedLoginAttempts", "crea
 VALUES (
   gen_random_uuid(),
   'admin@example.com',
-  '$2b$10$rOuNRflHGMzO.rXFh4EQueUdMSVcbHxnx0T7dIx.7FTXiMa2.uxiy',
+  '$2b$10$LbVe9/m.lNmJnziLvm0ClOrpV7hbTmqDn88NJJ2ODqjQUoDdfHShS',
   'ADMIN',
   0,
   NOW(),

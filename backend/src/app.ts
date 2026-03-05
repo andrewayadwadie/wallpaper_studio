@@ -52,7 +52,7 @@ export async function buildApp() {
   })
 
   // Request logger hook (logs 4xx/5xx + slow requests)
-  app.addHook('onSend', requestLogger)
+  app.addHook('onRequest', requestLogger)
 
   // Global error handler
   app.setErrorHandler(errorHandler)
