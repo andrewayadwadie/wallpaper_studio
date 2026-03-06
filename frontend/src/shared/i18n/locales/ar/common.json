@@ -63,5 +63,72 @@
     "serverUnreachable": "تعذّر الاتصال بالخادم. يرجى المحاولة مرة أخرى.",
     "sessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
     "unexpected": "حدث خطأ غير متوقع. يرجى إعادة تحميل الصفحة."
+  },
+  "aiGenerate": {
+    "pageTitle": "توليد الصور بالذكاء الاصطناعي",
+    "form": {
+      "promptLabel": "وصف الصورة",
+      "promptPlaceholder": "صف خلفية الشاشة التي تريد توليدها...",
+      "promptHint": "{{count}}/500 حرف",
+      "styleLabel": "النمط البصري",
+      "sizeLabel": "حجم الإخراج",
+      "providerLabel": "مزود الذكاء الاصطناعي",
+      "categoryLabel": "الفئة (اختياري)",
+      "categoryPlaceholder": "اختر فئة",
+      "noCategoryOption": "بدون فئة"
+    },
+    "buttons": {
+      "generate": "توليد",
+      "generating": "جارٍ التوليد...",
+      "regenerate": "إعادة التوليد",
+      "download": "تنزيل",
+      "addToApp": "إضافة إلى التطبيق"
+    },
+    "preview": {
+      "title": "الصورة المولّدة",
+      "empty": "ستظهر الصورة المولّدة هنا",
+      "zoom": "عرض بالشاشة الكاملة"
+    },
+    "quota": {
+      "warning": "تحذير: {{remaining}} توليد متبقٍ اليوم",
+      "exceeded": "تم الوصول إلى الحد اليومي. يُعاد الضبط عند منتصف الليل.",
+      "info": "{{used}}/{{limit}} صورة مولّدة اليوم"
+    },
+    "history": {
+      "title": "سجل التوليد",
+      "empty": "لم يتم توليد أي صور بعد. ابدأ بملء النموذج أعلاه.",
+      "loadMore": "تحميل المزيد"
+    },
+    "addToAppModal": {
+      "title": "إضافة الصورة إلى التطبيق",
+      "appLabel": "اختر التطبيق",
+      "appPlaceholder": "اختر تطبيقاً",
+      "categoryLabel": "الفئة",
+      "categoryPlaceholder": "اختر فئة",
+      "topRatedLabel": "وضع علامة كأفضل تقييماً",
+      "confirm": "إضافة إلى التطبيق",
+      "cancel": "إلغاء",
+      "success": "تمت إضافة الصورة إلى التطبيق بنجاح",
+      "error": "فشل إضافة الصورة إلى التطبيق"
+    },
+    "toast": {
+      "generateSuccess": "تم توليد الصورة بنجاح",
+      "generateError": "فشل توليد الصورة",
+      "downloadSuccess": "تم تنزيل الصورة",
+      "addToAppSuccess": "تمت إضافة الصورة إلى التطبيق بنجاح"
+    },
+    "validation": {
+      "promptRequired": "وصف الصورة مطلوب",
+      "styleRequired": "يرجى اختيار نمط بصري",
+      "sizeRequired": "يرجى اختيار حجم الإخراج",
+      "providerRequired": "يرجى اختيار مزود ذكاء اصطناعي",
+      "appRequired": "يرجى اختيار تطبيق"
+    },
+    "providers": {
+      "gemini": "Gemini Pro",
+      "nanoBanana": "Nano Banana 2",
+      "unavailable": "غير متاح"
+    },
+    "cached": "تم الاسترجاع من الذاكرة المؤقتة (فوري)"
   }
 }

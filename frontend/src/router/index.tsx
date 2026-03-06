@@ -11,6 +11,7 @@ import DashboardLayout from '@/layouts/DashboardLayout'
 
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const DashboardHomePage = lazy(() => import('@/pages/DashboardHomePage'))
+const AiGeneratePage = lazy(() => import('@/pages/AiGeneratePage'))
 const PlaceholderPage = lazy(() => import('@/pages/PlaceholderPage'))
 
 const PageLoader = () => (
@@ -76,7 +77,7 @@ const aiRoute = createRoute({
   path: '/ai',
   component: () => (
     <Suspense fallback={<PageLoader />}>
-      <PlaceholderPage name="AI Generation" />
+      <AiGeneratePage />
     </Suspense>
   ),
 })

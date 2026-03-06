@@ -63,5 +63,72 @@
     "serverUnreachable": "Unable to connect to server. Please try again.",
     "sessionExpired": "Your session has expired. Please sign in again.",
     "unexpected": "An unexpected error occurred. Please reload the page."
+  },
+  "aiGenerate": {
+    "pageTitle": "AI Image Generation",
+    "form": {
+      "promptLabel": "Image Description",
+      "promptPlaceholder": "Describe the wallpaper you want to generate...",
+      "promptHint": "{{count}}/500 characters",
+      "styleLabel": "Visual Style",
+      "sizeLabel": "Output Size",
+      "providerLabel": "AI Provider",
+      "categoryLabel": "Category (optional)",
+      "categoryPlaceholder": "Select a category",
+      "noCategoryOption": "No category"
+    },
+    "buttons": {
+      "generate": "Generate",
+      "generating": "Generating...",
+      "regenerate": "Regenerate",
+      "download": "Download",
+      "addToApp": "Add to App"
+    },
+    "preview": {
+      "title": "Generated Image",
+      "empty": "Your generated image will appear here",
+      "zoom": "View fullscreen"
+    },
+    "quota": {
+      "warning": "Warning: {{remaining}} generations remaining today",
+      "exceeded": "Daily limit reached. Resets at midnight.",
+      "info": "{{used}}/{{limit}} images generated today"
+    },
+    "history": {
+      "title": "Generation History",
+      "empty": "No images generated yet. Start by filling the form above.",
+      "loadMore": "Load more"
+    },
+    "addToAppModal": {
+      "title": "Add Image to App",
+      "appLabel": "Select App",
+      "appPlaceholder": "Choose an app",
+      "categoryLabel": "Category",
+      "categoryPlaceholder": "Select a category",
+      "topRatedLabel": "Mark as Top Rated",
+      "confirm": "Add to App",
+      "cancel": "Cancel",
+      "success": "Image added to app successfully",
+      "error": "Failed to add image to app"
+    },
+    "toast": {
+      "generateSuccess": "Image generated successfully",
+      "generateError": "Failed to generate image",
+      "downloadSuccess": "Image downloaded",
+      "addToAppSuccess": "Image added to app successfully"
+    },
+    "validation": {
+      "promptRequired": "Image description is required",
+      "styleRequired": "Please select a visual style",
+      "sizeRequired": "Please select an output size",
+      "providerRequired": "Please select an AI provider",
+      "appRequired": "Please select an app"
+    },
+    "providers": {
+      "gemini": "Gemini Pro",
+      "nanoBanana": "Nano Banana 2",
+      "unavailable": "Unavailable"
+    },
+    "cached": "Returned from cache (instant)"
   }
 }

@@ -10,14 +10,14 @@ export function errorHandler(
   const requestId = request.id as string
 
   if (error instanceof AppError) {
-    if (!error.isOperational) {
-      logger.error({
-        msg: 'Non-operational error',
-        requestId,
-        code: error.code,
-        stack: error.stack,
-      })
-    }
+    const logLevel = error.statusCode >= 500 ? 'error' : 'warn'
+    logger[logLevel]({
+      msg: error.message,
+      requestId,
+      code: error.code,
+      statusCode: error.statusCode,
+      ...(error.statusCode >= 500 && { stack: error.stack }),
+    })
     return reply.status(error.statusCode).send({
       success: false,
       data: null,

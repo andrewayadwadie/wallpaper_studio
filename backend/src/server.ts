@@ -9,9 +9,11 @@ async function start() {
   // Register route modules
   const { healthRoutes } = await import('./modules/health/health.routes.js')
   const { authRoutes } = await import('./modules/auth/auth.routes.js')
+  const { aiRoutes } = await import('./modules/ai/ai.routes.js')
 
   await app.register(healthRoutes, { prefix: '/api/v1' })
   await app.register(authRoutes, { prefix: '/api/v1/auth' })
+  await app.register(aiRoutes, { prefix: '/api/v1/ai' })
 
   try {
     await app.listen({ port: env.PORT, host: '0.0.0.0' })

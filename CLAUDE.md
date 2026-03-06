@@ -1,4 +1,4 @@
-# Wallpaper Studio — Development Guidelines
+﻿# Wallpaper Studio — Development Guidelines
 
 **Project**: Full-stack content management dashboard for wallpaper images, categories, and apps.
 **Architecture**: Monorepo — `/backend` (Fastify + TypeScript) and `/frontend` (React 18 + Vite)

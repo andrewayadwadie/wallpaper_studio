@@ -151,6 +151,154 @@
           ]
         }
       ]
+    },
+    {
+      "name": "AI Generation",
+      "item": [
+        {
+          "name": "POST Generate Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"prompt\":\"Neon city skyline at night with purple hues\",\"style\":\"neon\",\"size\":\"1080x1920\",\"provider\":\"gemini\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/generate",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "generate"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK — Generated",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":{\"id\":\"uuid\",\"cloudinaryUrl\":\"https://res.cloudinary.com/...\",\"prompt\":\"Neon city skyline...\",\"style\":\"neon\",\"size\":\"1080x1920\",\"provider\":\"gemini\",\"createdAt\":\"2026-03-06T12:00:00.000Z\",\"cached\":false},\"message\":\"Image generated successfully\"}"
+            },
+            {
+              "name": "429 Quota Exceeded",
+              "status": "Too Many Requests",
+              "code": 429,
+              "body": "{\"success\":false,\"data\":{\"used\":50,\"limit\":50,\"resetsAt\":\"2026-03-07T00:00:00.000Z\"},\"message\":\"Daily generation limit of 50 images reached. Resets at midnight.\"}"
+            },
+            {
+              "name": "400 Content Policy",
+              "status": "Bad Request",
+              "code": 400,
+              "body": "{\"success\":false,\"data\":null,\"message\":\"Your prompt was blocked by the content policy. Please revise your description.\"}"
+            }
+          ]
+        },
+        {
+          "name": "GET Quota",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/quota",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "quota"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":{\"used\":12,\"limit\":50,\"remaining\":38,\"resetsAt\":\"2026-03-07T00:00:00.000Z\",\"warning\":false},\"message\":\"Quota retrieved\"}"
+            }
+          ]
+        },
+        {
+          "name": "GET History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/history?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "history"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"uuid\",\"cloudinaryUrl\":\"https://...\",\"prompt\":\"...\",\"style\":\"neon\",\"size\":\"1080x1920\",\"provider\":\"gemini\",\"createdAt\":\"2026-03-06T12:00:00.000Z\"}],\"total\":47,\"page\":1,\"limit\":20},\"message\":\"History retrieved\"}"
+            }
+          ]
+        },
+        {
+          "name": "GET Styles",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/styles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "styles"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":[{\"id\":\"minimalist\",\"label\":\"Minimalist\"},{\"id\":\"abstract\",\"label\":\"Abstract\"},{\"id\":\"nature\",\"label\":\"Nature\"},{\"id\":\"dark\",\"label\":\"Dark\"},{\"id\":\"neon\",\"label\":\"Neon\"},{\"id\":\"vintage\",\"label\":\"Vintage\"}],\"message\":\"Styles retrieved\"}"
+            }
+          ]
+        },
+        {
+          "name": "GET Sizes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/sizes",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "sizes"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":[{\"id\":\"1080x1920\",\"label\":\"Portrait\",\"width\":1080,\"height\":1920,\"aspectRatio\":\"9:16\"},{\"id\":\"1080x1080\",\"label\":\"Square\",\"width\":1080,\"height\":1080,\"aspectRatio\":\"1:1\"},{\"id\":\"1920x1080\",\"label\":\"Landscape\",\"width\":1920,\"height\":1080,\"aspectRatio\":\"16:9\"},{\"id\":\"2160x3840\",\"label\":\"4K\",\"width\":2160,\"height\":3840,\"aspectRatio\":\"9:16\"}],\"message\":\"Sizes retrieved\"}"
+            }
+          ]
+        },
+        {
+          "name": "GET Providers",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/ai/providers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "ai", "providers"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"success\":true,\"data\":[{\"id\":\"gemini\",\"label\":\"Gemini Pro\",\"available\":true},{\"id\":\"nanoBanana\",\"label\":\"Nano Banana 2\",\"available\":false}],\"message\":\"Providers retrieved\"}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

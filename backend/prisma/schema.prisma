@@ -11,18 +11,43 @@ enum Role {
   ADMIN
 }
 
+enum Provider {
+  GEMINI
+  NANO_BANANA
+}
+
 model User {
-  id                  String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  email               String         @unique
+  id                  String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email               String           @unique
   passwordHash        String
-  role                Role           @default(ADMIN)
-  failedLoginAttempts Int            @default(0)
+  role                Role             @default(ADMIN)
+  failedLoginAttempts Int              @default(0)
   lockedUntil         DateTime?
-  createdAt           DateTime       @default(now())
-  updatedAt           DateTime       @updatedAt
+  createdAt           DateTime         @default(now())
+  updatedAt           DateTime         @updatedAt
   refreshTokens       RefreshToken[]
+  generatedImages     GeneratedImage[]
 
   @@map("users")
+}
+
+model GeneratedImage {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String   @db.Uuid
+  prompt        String   @db.VarChar(500)
+  style         String   @db.VarChar(100)
+  size          String   @db.VarChar(50)
+  provider      Provider
+  cloudinaryUrl String
+  cloudinaryId  String
+  aspectRatio   String   @db.VarChar(10)
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt(sort: Desc)])
+  @@map("generated_images")
 }
 
 model RefreshToken {

@@ -9,6 +9,14 @@ const envSchema = z.object({
   JWT_REFRESH_SECRET: z.string().min(32, 'JWT_REFRESH_SECRET must be at least 32 characters'),
   CORS_ALLOWED_ORIGINS: z.string().min(1, 'CORS_ALLOWED_ORIGINS must not be empty'),
   BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(14).default(10),
+  // AI / Image generation (optional at startup; validated at use-time in AI service)
+  GEMINI_API_KEY: z.string().default(''),
+  CLOUDINARY_CLOUD_NAME: z.string().default(''),
+  CLOUDINARY_API_KEY: z.string().default(''),
+  CLOUDINARY_API_SECRET: z.string().default(''),
+  CLOUDINARY_UPLOAD_PRESET: z.string().default(''),
+  NANO_BANANA_API_KEY: z.string().default(''),
+  NANO_BANANA_API_URL: z.string().default(''),
 })
 
 const _parsed = envSchema.safeParse(process.env)
