@@ -17,10 +17,24 @@ export class GeminiProvider implements ImageGenerationProvider {
     const { prompt, style } = params
     const enrichedPrompt = `${prompt}, style: ${style}, high quality wallpaper`
 
+    // DEV MOCK: skip real API call when GEMINI_DEV_MOCK=true
+    if (process.env['GEMINI_DEV_MOCK'] === 'true') {
+      const https = await import('https')
+      const base64Image = await new Promise<string>((resolve, reject) => {
+        https.get('https://picsum.photos/1080/1920', (res) => {
+          const chunks: Buffer[] = []
+          res.on('data', (c: Buffer) => chunks.push(c))
+          res.on('end', () => resolve(Buffer.concat(chunks).toString('base64')))
+          res.on('error', reject)
+        })
+      })
+      return { base64Image, mimeType: 'image/jpeg' }
+    }
+
     let response
     try {
       response = await this.ai.models.generateContent({
-        model: 'gemini-2.0-flash-preview-image-generation',
+        model: 'gemini-2.5-flash-image',
         contents: [{ role: 'user', parts: [{ text: enrichedPrompt }] }],
         config: {
           responseModalities: ['IMAGE'],
