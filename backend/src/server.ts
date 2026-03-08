@@ -10,10 +10,16 @@ async function start() {
   const { healthRoutes } = await import('./modules/health/health.routes.js')
   const { authRoutes } = await import('./modules/auth/auth.routes.js')
   const { aiRoutes } = await import('./modules/ai/ai.routes.js')
+  const { unsplashRoutes } = await import('./modules/unsplash/unsplash.routes.js')
+  const { contentRoutes } = await import('./modules/content/content.routes.js')
+  const { appsRoutes } = await import('./modules/apps/apps.routes.js')
 
   await app.register(healthRoutes, { prefix: '/api/v1' })
   await app.register(authRoutes, { prefix: '/api/v1/auth' })
   await app.register(aiRoutes, { prefix: '/api/v1/ai' })
+  await app.register(unsplashRoutes, { prefix: '/api/v1/unsplash' })
+  await app.register(contentRoutes, { prefix: '/api/v1/content' })
+  await app.register(appsRoutes, { prefix: '/api/v1/apps' })
 
   try {
     await app.listen({ port: env.PORT, host: '0.0.0.0' })

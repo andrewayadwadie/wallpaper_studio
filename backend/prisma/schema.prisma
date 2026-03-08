@@ -17,16 +17,17 @@ enum Provider {
 }
 
 model User {
-  id                  String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  email               String           @unique
+  id                  String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email               String            @unique
   passwordHash        String
-  role                Role             @default(ADMIN)
-  failedLoginAttempts Int              @default(0)
+  role                Role              @default(ADMIN)
+  failedLoginAttempts Int               @default(0)
   lockedUntil         DateTime?
-  createdAt           DateTime         @default(now())
-  updatedAt           DateTime         @updatedAt
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
   refreshTokens       RefreshToken[]
   generatedImages     GeneratedImage[]
+  imageAssignments    ImageAssignment[]
 
   @@map("users")
 }
@@ -48,6 +49,56 @@ model GeneratedImage {
   @@index([userId])
   @@index([createdAt(sort: Desc)])
   @@map("generated_images")
+}
+
+model App {
+  id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String     @db.VarChar(100)
+  description String?    @db.VarChar(500)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  categories  Category[]
+
+  @@index([name])
+  @@map("apps")
+}
+
+model Category {
+  id               String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name             String            @db.VarChar(100)
+  appId            String            @db.Uuid
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  app              App               @relation(fields: [appId], references: [id], onDelete: Cascade)
+  imageAssignments ImageAssignment[]
+
+  @@index([appId])
+  @@map("categories")
+}
+
+model ImageAssignment {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  unsplashId       String   @db.VarChar(50)
+  imageUrl         String
+  thumbUrl         String
+  photographerName String   @db.VarChar(200)
+  photographerUrl  String
+  description      String?  @db.VarChar(1000)
+  width            Int
+  height           Int
+  isTopRated       Boolean  @default(false)
+  categoryId       String   @db.Uuid
+  assignedById     String   @db.Uuid
+  assignedAt       DateTime @default(now())
+
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  assignedBy User     @relation(fields: [assignedById], references: [id], onDelete: Cascade)
+
+  @@unique([unsplashId, categoryId])
+  @@index([categoryId])
+  @@index([isTopRated])
+  @@index([assignedAt(sort: Desc)])
+  @@map("image_assignments")
 }
 
 model RefreshToken {

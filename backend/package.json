@@ -28,6 +28,7 @@
     "ioredis": "^5.4.1",
     "pino": "^9.2.0",
     "pino-pretty": "^11.2.1",
+    "unsplash-js": "^7.0.20",
     "zod": "^3.23.8"
   },
   "devDependencies": {

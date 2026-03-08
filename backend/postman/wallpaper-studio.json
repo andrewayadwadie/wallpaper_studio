@@ -28,19 +28,25 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/health",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "health"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health"
+              ]
             }
           },
           "response": [
             {
-              "name": "200 OK — Healthy",
+              "name": "200 OK \u2014 Healthy",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":{\"status\":\"ok\",\"timestamp\":\"2026-03-05T12:00:00.000Z\",\"uptime\":3600,\"services\":{\"database\":\"ok\",\"redis\":\"ok\"}},\"message\":\"Service is healthy\"}"
             },
             {
-              "name": "503 Service Unavailable — Degraded",
+              "name": "503 Service Unavailable \u2014 Degraded",
               "status": "Service Unavailable",
               "code": 503,
               "body": "{\"success\":false,\"data\":{\"status\":\"degraded\",\"timestamp\":\"2026-03-05T12:00:00.000Z\",\"uptime\":3600,\"services\":{\"database\":\"error\",\"redis\":\"ok\"}},\"message\":\"Service is degraded\"}"
@@ -70,32 +76,44 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"email\":\"admin@example.com\",\"password\":\"Admin1234!\"}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
             }
           },
           "response": [
             {
-              "name": "200 OK — Login successful",
+              "name": "200 OK \u2014 Login successful",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":{\"accessToken\":\"eyJ...\",\"user\":{\"id\":\"uuid\",\"email\":\"admin@example.com\",\"role\":\"ADMIN\"}},\"message\":\"Login successful\"}"
             },
             {
-              "name": "401 Unauthorized — Invalid credentials",
+              "name": "401 Unauthorized \u2014 Invalid credentials",
               "status": "Unauthorized",
               "code": 401,
               "body": "{\"success\":false,\"data\":null,\"message\":\"Invalid email or password\"}"
             },
             {
-              "name": "423 Locked — Account locked",
+              "name": "423 Locked \u2014 Account locked",
               "status": "Locked",
               "code": 423,
               "body": "{\"success\":false,\"data\":{\"lockedUntil\":\"2026-03-05T14:30:00.000Z\",\"remainingSeconds\":847},\"message\":\"Account temporarily locked. Try again in 14 minutes.\"}"
@@ -109,19 +127,26 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/auth/refresh",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "auth", "refresh"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ]
             }
           },
           "response": [
             {
-              "name": "200 OK — Token refreshed",
+              "name": "200 OK \u2014 Token refreshed",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":{\"accessToken\":\"eyJ...\"},\"message\":\"Token refreshed\"}"
             },
             {
-              "name": "401 Unauthorized — Session expired",
+              "name": "401 Unauthorized \u2014 Session expired",
               "status": "Unauthorized",
               "code": 401,
               "body": "{\"success\":false,\"data\":null,\"message\":\"Session expired. Please log in again.\"}"
@@ -133,17 +158,27 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
             ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/auth/logout",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "auth", "logout"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
             }
           },
           "response": [
             {
-              "name": "200 OK — Logged out",
+              "name": "200 OK \u2014 Logged out",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":null,\"message\":\"Logged out successfully\"}"
@@ -160,8 +195,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" },
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -169,13 +210,20 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/generate",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "generate"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "generate"
+              ]
             }
           },
           "response": [
             {
-              "name": "200 OK — Generated",
+              "name": "200 OK \u2014 Generated",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":{\"id\":\"uuid\",\"cloudinaryUrl\":\"https://res.cloudinary.com/...\",\"prompt\":\"Neon city skyline...\",\"style\":\"neon\",\"size\":\"1080x1920\",\"provider\":\"gemini\",\"createdAt\":\"2026-03-06T12:00:00.000Z\",\"cached\":false},\"message\":\"Image generated successfully\"}"
@@ -198,11 +246,23 @@
           "name": "GET Quota",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/quota",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "quota"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "quota"
+              ]
             }
           },
           "response": [
@@ -218,14 +278,32 @@
           "name": "GET History",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/history?page=1&limit=20",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "history"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "history"
+              ],
               "query": [
-                { "key": "page", "value": "1" },
-                { "key": "limit", "value": "20" }
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
               ]
             }
           },
@@ -242,11 +320,23 @@
           "name": "GET Styles",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/styles",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "styles"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "styles"
+              ]
             }
           },
           "response": [
@@ -262,11 +352,23 @@
           "name": "GET Sizes",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/sizes",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "sizes"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "sizes"
+              ]
             }
           },
           "response": [
@@ -282,11 +384,23 @@
           "name": "GET Providers",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/providers",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "providers"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "providers"
+              ]
             }
           },
           "response": [
@@ -297,6 +411,243 @@
               "body": "{\"success\":true,\"data\":[{\"id\":\"gemini\",\"label\":\"Gemini Pro\",\"available\":true},{\"id\":\"nanoBanana\",\"label\":\"Nano Banana 2\",\"available\":false}],\"message\":\"Providers retrieved\"}"
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "Unsplash",
+      "item": [
+        {
+          "name": "GET Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/unsplash/categories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "unsplash",
+                "categories"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Photos by Topic",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/unsplash/photos?category=nature&page=1&perPage=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "unsplash",
+                "photos"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "nature"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "perPage",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Search Photos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/unsplash/search?query=sunset&page=1&perPage=20",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "unsplash",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "sunset"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "perPage",
+                  "value": "20"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Single Photo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/unsplash/photo/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "unsplash",
+                "photo",
+                ":id"
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Trigger Download",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"downloadLocation\": \"https://api.unsplash.com/photos/abc123/download?ixid=...\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/unsplash/download/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "unsplash",
+                "download",
+                ":id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Content",
+      "item": [
+        {
+          "name": "POST Assign Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unsplashId\": \"abc123\",\n  \"imageUrl\": \"https://images.unsplash.com/photo-abc123\",\n  \"thumbUrl\": \"https://images.unsplash.com/photo-abc123?w=200\",\n  \"photographerName\": \"Jane Doe\",\n  \"photographerUrl\": \"https://unsplash.com/@janedoe\",\n  \"description\": \"Mountain at dusk\",\n  \"width\": 5000,\n  \"height\": 3333,\n  \"categoryId\": \"{{category_id}}\",\n  \"isTopRated\": false\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/content/images",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "content",
+                "images"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apps",
+      "item": [
+        {
+          "name": "GET Apps with Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{access_token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/apps",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps"
+              ]
+            }
+          }
         }
       ]
     }

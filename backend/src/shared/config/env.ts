@@ -17,6 +17,8 @@ const envSchema = z.object({
   CLOUDINARY_UPLOAD_PRESET: z.string().default(''),
   NANO_BANANA_API_KEY: z.string().default(''),
   NANO_BANANA_API_URL: z.string().default(''),
+  // Unsplash image browser
+  UNSPLASH_ACCESS_KEY: z.string().default(''),
 })
 
 const _parsed = envSchema.safeParse(process.env)

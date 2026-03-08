@@ -64,6 +64,40 @@
     "sessionExpired": "Your session has expired. Please sign in again.",
     "unexpected": "An unexpected error occurred. Please reload the page."
   },
+  "unsplash": {
+    "pageTitle": "Unsplash Browser",
+    "pageSubtitle": "Browse and assign Unsplash images to your apps",
+    "loadMore": "Load More",
+    "noResults": "No photos found",
+    "noResultsHint": "Try selecting a different category",
+    "searchEmpty": "No results for your search",
+    "searchEmptyHint": "Try different keywords",
+    "searchPlaceholder": "Search images...",
+    "loading": "Loading...",
+    "retry": "Retry",
+    "loadMoreError": "Failed to load more photos",
+    "rateLimited": "Image service temporarily unavailable — please try again shortly.",
+    "modal": {
+      "close": "Close",
+      "addToApp": "Add to App",
+      "download": "Download to Device",
+      "downloads": "{{count}} downloads",
+      "downloadsLabel": "downloads",
+      "by": "Photo by"
+    },
+    "assign": {
+      "title": "Add to App",
+      "selectApp": "Select an app",
+      "selectCategory": "Select a category",
+      "topRated": "Mark as Top Rated",
+      "confirm": "Confirm",
+      "success": "Image added to app successfully",
+      "duplicate": "Already added to this category",
+      "error": "Failed to add image to app",
+      "noApps": "No apps available — create an app first",
+      "noCategories": "No categories — add a category to this app first"
+    }
+  },
   "aiGenerate": {
     "pageTitle": "AI Image Generation",
     "form": {

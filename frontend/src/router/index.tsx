@@ -12,6 +12,7 @@ import DashboardLayout from '@/layouts/DashboardLayout'
 const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const DashboardHomePage = lazy(() => import('@/pages/DashboardHomePage'))
 const AiGeneratePage = lazy(() => import('@/pages/AiGeneratePage'))
+const UnsplashTopicBrowserPage = lazy(() => import('@/pages/UnsplashTopicBrowserPage'))
 const PlaceholderPage = lazy(() => import('@/pages/PlaceholderPage'))
 
 const PageLoader = () => (
@@ -87,7 +88,7 @@ const unsplashRoute = createRoute({
   path: '/unsplash',
   component: () => (
     <Suspense fallback={<PageLoader />}>
-      <PlaceholderPage name="Unsplash Browser" />
+      <UnsplashTopicBrowserPage />
     </Suspense>
   ),
 })
