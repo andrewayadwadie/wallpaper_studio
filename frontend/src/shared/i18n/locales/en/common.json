@@ -129,6 +129,168 @@
       "nanoBanana": "Nano Banana 2",
       "unavailable": "Unavailable"
     },
-    "cached": "Returned from cache (instant)"
+    "cached": "Returned from cache (instant)",
+    "stats": {
+      "totalGenerated": "Total Generated",
+      "creditsUsed": "Credits Used",
+      "avgQualityScore": "Avg. Quality Score",
+      "avgGenerationTime": "Avg. Generation Time"
+    },
+    "quotaBar": {
+      "title": "Daily Quota",
+      "resetsIn": "Resets in {{hours}}h {{minutes}}m",
+      "exceeded": "Daily limit exceeded"
+    },
+    "prompt": {
+      "label": "Image Description",
+      "placeholder": "Describe the wallpaper you want to generate...",
+      "charCount": "{{count}}/500",
+      "counterWarning": "Approaching limit",
+      "counterDanger": "Limit exceeded",
+      "aiEnhance": "✨ AI Enhance",
+      "enhanceHint": "Append professional wallpaper keywords",
+      "minLength": "At least 20 characters",
+      "checklist": {
+        "promptWritten": "Prompt written",
+        "subjectMood": "Subject & mood described",
+        "minChars": "{{count}}/20 characters"
+      }
+    },
+    "aspectRatio": {
+      "label": "Aspect Ratio",
+      "portrait": "9:16 Portrait",
+      "square": "1:1 Square",
+      "landscape": "16:9 Landscape",
+      "custom": "Custom",
+      "customWidth": "Width (px)",
+      "customHeight": "Height (px)",
+      "devicePreset": "Device Preset",
+      "devices": {
+        "iphone16ProMax": "iPhone 16 Pro Max",
+        "iphone15": "iPhone 15",
+        "iphone14": "iPhone 14",
+        "iphoneSE": "iPhone SE",
+        "samsungS24Ultra": "Samsung S24 Ultra",
+        "samsungS24": "Samsung S24",
+        "samsungA54": "Samsung A54",
+        "pixel9Pro": "Google Pixel 9 Pro",
+        "pixel8": "Google Pixel 8"
+      }
+    },
+    "batch": {
+      "label": "Batch Count",
+      "count1": "1 Image",
+      "count2": "2 Images",
+      "count4": "4 Images",
+      "count8": "8 Images",
+      "creditCost": "Uses {{count}} credits total",
+      "insufficientCredits": "Insufficient credits — need {{need}}, have {{have}}",
+      "progressTitle": "Generating {{current}}/{{total}}..."
+    },
+    "quality": {
+      "label": "Output Quality",
+      "standard": "Standard",
+      "standardDesc": "Fast ~2s, 1 credit/img",
+      "high": "High",
+      "highDesc": "Balanced ~4s, 2 credits/img (default)",
+      "ultraHD": "Ultra HD",
+      "ultraHDDesc": "Best ~10s, 4 credits/img",
+      "note": "Display-only: actual cost is 1 credit per image"
+    },
+    "advanced": {
+      "title": "Advanced Options",
+      "collapse": "Collapse",
+      "expand": "Expand"
+    },
+    "textOverlay": {
+      "toggle": "Text in Image",
+      "textInput": "Text",
+      "textPlaceholder": "Enter text to overlay",
+      "position": "Position",
+      "positionTop": "Top",
+      "positionCenter": "Center",
+      "positionBottom": "Bottom",
+      "style": "Text Style",
+      "styleMinimal": "Minimal",
+      "styleBold": "Bold",
+      "styleElegant": "Elegant",
+      "styleNeon": "Neon"
+    },
+    "seed": {
+      "label": "Seed Control",
+      "input": "Seed Value",
+      "inputPlaceholder": "Leave empty for random",
+      "randomButton": "🎲 Random",
+      "lockButton": "🔒 Lock",
+      "locked": "Seed locked for regeneration",
+      "note": "Seeds are cosmetic in Gemini (model limitation)"
+    },
+    "colorPalette": {
+      "label": "Color Palette Lock",
+      "addColor": "+ Add Color",
+      "maxColors": "Up to 4 colors",
+      "selectedColors": "Selected Colors"
+    },
+    "reference": {
+      "label": "Reference Image",
+      "uploadTab": "Upload File",
+      "urlTab": "Paste URL",
+      "noneTab": "None",
+      "comingSoon": "Coming Soon",
+      "dragDrop": "Drag and drop an image here",
+      "urlInput": "Paste image URL",
+      "influenceType": "Influence Type",
+      "colorPalette": "Color Palette",
+      "composition": "Composition",
+      "style": "Style",
+      "all": "All",
+      "strength": "Strength"
+    },
+    "audience": {
+      "label": "Target Audience",
+      "general": "🌍 General",
+      "kids": "👶 Kids",
+      "teens": "🧑 Teens",
+      "professional": "💼 Professional",
+      "premium": "💎 Premium",
+      "gaming": "🎮 Gaming",
+      "nature": "🌿 Nature",
+      "art": "🎨 Art",
+      "abstract": "🔮 Abstract",
+      "note": "Influences generation style for target demographics"
+    },
+    "readiness": {
+      "title": "Readiness",
+      "promptWritten": "Prompt written",
+      "aspectRatioSelected": "Aspect ratio selected",
+      "styleSelected": "Style selected",
+      "sufficientCredits": "Sufficient credits",
+      "qualitySet": "Quality set",
+      "ready": "Ready to generate",
+      "notReady": "Fix items above to generate"
+    },
+    "generateModal": {
+      "title": "Generating Wallpaper",
+      "step1": "Analyzing prompt...",
+      "step2": "Sending to Gemini API...",
+      "step3": "Generating image...",
+      "step4": "Uploading to Cloudinary...",
+      "step5": "Done! ✨"
+    },
+    "recentOutputs": {
+      "title": "Recent Outputs",
+      "empty": "No images generated yet",
+      "viewAll": "View all →",
+      "download": "Download",
+      "favorite": "Mark as favorite"
+    },
+    "tips": {
+      "title": "Wallpaper Tips",
+      "tip1": "Use descriptive adjectives (vibrant, calm, dramatic) to set the mood",
+      "tip2": "Specify colors, patterns, and composition (minimal, geometric, abstract)",
+      "tip3": "Add lighting details (golden hour, soft shadows, bright daylight)",
+      "tip4": "Include mood or feeling (energetic, peaceful, mysterious)",
+      "tip5": "Mention style references (cyberpunk, minimalist, retro, modern)"
+    }
   }
 }

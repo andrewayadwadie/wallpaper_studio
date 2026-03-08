@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 export const GenerateRequestSchema = z.object({
   prompt: z.string().min(1, 'Prompt is required').max(500, 'Prompt must be 500 characters or fewer'),
-  style: z.enum(['minimalist', 'abstract', 'nature', 'dark', 'neon', 'vintage']),
+  style: z.enum(['cinematic', 'anime', 'abstract', 'nature', 'cosmic', 'dark', 'neon', 'watercolor', 'urban', 'minimal', 'pastel', 'cyberpunk']),
   size: z.enum(['1080x1920', '1080x1080', '1920x1080', '2160x3840']),
   provider: z.enum(['gemini', 'nanoBanana']),
   category: z.preprocess((val) => (val === '' ? undefined : val), z.string().uuid().optional()),

@@ -129,6 +129,168 @@
       "nanoBanana": "Nano Banana 2",
       "unavailable": "غير متاح"
     },
-    "cached": "تم الاسترجاع من الذاكرة المؤقتة (فوري)"
+    "cached": "تم الاسترجاع من الذاكرة المؤقتة (فوري)",
+    "stats": {
+      "totalGenerated": "إجمالي المولّد",
+      "creditsUsed": "الرصيد المستخدم",
+      "avgQualityScore": "متوسط درجة الجودة",
+      "avgGenerationTime": "متوسط وقت التوليد"
+    },
+    "quotaBar": {
+      "title": "الحصة اليومية",
+      "resetsIn": "يعاد التعيين في {{hours}}س {{minutes}}د",
+      "exceeded": "تم تجاوز الحد اليومي"
+    },
+    "prompt": {
+      "label": "وصف الصورة",
+      "placeholder": "صف خلفية الشاشة التي تريد توليدها...",
+      "charCount": "{{count}}/500",
+      "counterWarning": "اقتراب الحد الأقصى",
+      "counterDanger": "تم تجاوز الحد الأقصى",
+      "aiEnhance": "✨ تحسين ذكي",
+      "enhanceHint": "أضف كلمات احترافية لخلفية الشاشة",
+      "minLength": "20 حرفًا على الأقل",
+      "checklist": {
+        "promptWritten": "تم كتابة الوصف",
+        "subjectMood": "تم وصف الموضوع والمزاج",
+        "minChars": "{{count}}/20 حرف"
+      }
+    },
+    "aspectRatio": {
+      "label": "نسبة الأبعاد",
+      "portrait": "9:16 عمودي",
+      "square": "1:1 مربع",
+      "landscape": "16:9 أفقي",
+      "custom": "مخصص",
+      "customWidth": "العرض (بكسل)",
+      "customHeight": "الارتفاع (بكسل)",
+      "devicePreset": "إعداد الجهاز",
+      "devices": {
+        "iphone16ProMax": "iPhone 16 Pro Max",
+        "iphone15": "iPhone 15",
+        "iphone14": "iPhone 14",
+        "iphoneSE": "iPhone SE",
+        "samsungS24Ultra": "Samsung S24 Ultra",
+        "samsungS24": "Samsung S24",
+        "samsungA54": "Samsung A54",
+        "pixel9Pro": "Google Pixel 9 Pro",
+        "pixel8": "Google Pixel 8"
+      }
+    },
+    "batch": {
+      "label": "عدد الصور",
+      "count1": "صورة واحدة",
+      "count2": "صورتان",
+      "count4": "4 صور",
+      "count8": "8 صور",
+      "creditCost": "يستخدم {{count}} رصيد إجمالاً",
+      "insufficientCredits": "رصيد غير كافي — تحتاج {{need}}، لديك {{have}}",
+      "progressTitle": "جاري التوليد {{current}}/{{total}}..."
+    },
+    "quality": {
+      "label": "جودة الإخراج",
+      "standard": "عادي",
+      "standardDesc": "سريع ~2 ثانية، رصيد واحد/صورة",
+      "high": "عالية",
+      "highDesc": "متوازن ~4 ثوان، رصيدان/صورة (افتراضي)",
+      "ultraHD": "فائق الوضوح",
+      "ultraHDDesc": "الأفضل ~10 ثوان، 4 أرصدة/صورة",
+      "note": "للعرض فقط: التكلفة الفعلية رصيد واحد لكل صورة"
+    },
+    "advanced": {
+      "title": "الخيارات المتقدمة",
+      "collapse": "طي",
+      "expand": "توسيع"
+    },
+    "textOverlay": {
+      "toggle": "نص على الصورة",
+      "textInput": "النص",
+      "textPlaceholder": "أدخل النص الذي تريد إضافته",
+      "position": "الموضع",
+      "positionTop": "أعلى",
+      "positionCenter": "وسط",
+      "positionBottom": "أسفل",
+      "style": "نمط النص",
+      "styleMinimal": "بسيط",
+      "styleBold": "غامق",
+      "styleElegant": "أنيق",
+      "styleNeon": "نيون"
+    },
+    "seed": {
+      "label": "التحكم في البذرة",
+      "input": "قيمة البذرة",
+      "inputPlaceholder": "اترك فارغًا للعشوائية",
+      "randomButton": "🎲 عشوائي",
+      "lockButton": "🔒 قفل",
+      "locked": "البذرة مقفولة لإعادة التوليد",
+      "note": "البذور تجميلية في Gemini (قيود النموذج)"
+    },
+    "colorPalette": {
+      "label": "قفل لوحة الألوان",
+      "addColor": "+ إضافة لون",
+      "maxColors": "حتى 4 ألوان",
+      "selectedColors": "الألوان المحددة"
+    },
+    "reference": {
+      "label": "صورة مرجعية",
+      "uploadTab": "تحميل ملف",
+      "urlTab": "لصق رابط",
+      "noneTab": "بدون",
+      "comingSoon": "قريباً",
+      "dragDrop": "اسحب وأفلت صورة هنا",
+      "urlInput": "ألصق رابط الصورة",
+      "influenceType": "نوع التأثير",
+      "colorPalette": "لوحة الألوان",
+      "composition": "التكوين",
+      "style": "النمط",
+      "all": "الكل",
+      "strength": "القوة"
+    },
+    "audience": {
+      "label": "الجمهور المستهدف",
+      "general": "🌍 عام",
+      "kids": "👶 أطفال",
+      "teens": "🧑 مراهقون",
+      "professional": "💼 احترافي",
+      "premium": "💎 متميز",
+      "gaming": "🎮 الألعاب",
+      "nature": "🌿 الطبيعة",
+      "art": "🎨 فن",
+      "abstract": "🔮 مجرد",
+      "note": "يؤثر على نمط التوليد للفئات المستهدفة"
+    },
+    "readiness": {
+      "title": "الجاهزية",
+      "promptWritten": "تم كتابة الوصف",
+      "aspectRatioSelected": "تم تحديد نسبة الأبعاد",
+      "styleSelected": "تم تحديد النمط",
+      "sufficientCredits": "رصيد كافي",
+      "qualitySet": "تم تعيين الجودة",
+      "ready": "جاهز للتوليد",
+      "notReady": "صحح العناصر أعلاه للتوليد"
+    },
+    "generateModal": {
+      "title": "جاري توليد خلفية الشاشة",
+      "step1": "جاري تحليل الوصف...",
+      "step2": "جاري الإرسال إلى Gemini API...",
+      "step3": "جاري توليد الصورة...",
+      "step4": "جاري التحميل إلى Cloudinary...",
+      "step5": "تم! ✨"
+    },
+    "recentOutputs": {
+      "title": "الإخراجات الأخيرة",
+      "empty": "لم يتم توليد صور بعد",
+      "viewAll": "عرض الكل ←",
+      "download": "تحميل",
+      "favorite": "تحديد كمفضل"
+    },
+    "tips": {
+      "title": "نصائح خلفية الشاشة",
+      "tip1": "استخدم الصفات الوصفية (نابض بالحياة، هادئ، درامي) لتحديد المزاج",
+      "tip2": "حدد الألوان والأنماط والتكوين (بسيط، هندسي، مجرد)",
+      "tip3": "أضف تفاصيل الإضاءة (الساعة الذهبية، الظلال الناعمة، ضوء النهار الساطع)",
+      "tip4": "قم بتضمين المزاج أو الشعور (حيوي، سلمي، غامض)",
+      "tip5": "اذكر مراجع الأسلوب (سايبربانك، بسيط، عتيق، حديث)"
+    }
   }
 }

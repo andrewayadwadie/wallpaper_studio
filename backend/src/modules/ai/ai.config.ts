@@ -1,10 +1,16 @@
 export const STYLES = [
-  { id: 'minimalist', label: 'Minimalist' },
+  { id: 'cinematic', label: 'Cinematic' },
+  { id: 'anime', label: 'Anime' },
   { id: 'abstract', label: 'Abstract' },
   { id: 'nature', label: 'Nature' },
+  { id: 'cosmic', label: 'Cosmic' },
   { id: 'dark', label: 'Dark' },
   { id: 'neon', label: 'Neon' },
-  { id: 'vintage', label: 'Vintage' },
+  { id: 'watercolor', label: 'Watercolor' },
+  { id: 'urban', label: 'Urban' },
+  { id: 'minimal', label: 'Minimal' },
+  { id: 'pastel', label: 'Pastel' },
+  { id: 'cyberpunk', label: 'Cyberpunk' },
 ] as const
 
 export type StyleId = (typeof STYLES)[number]['id']

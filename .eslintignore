@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+.yarn/
+.pnp
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+coverage/
+.turbo/
+
+# Generated files
+.generate/
+generated/
+prisma/generated/
+
+# Source maps
+*.map
+
+# Minified files
+*.min.js
+
+# IDE
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Monorepo specific
+backend/prisma/migrations/
+backend/node_modules/
+frontend/node_modules/
+
+# Package files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb

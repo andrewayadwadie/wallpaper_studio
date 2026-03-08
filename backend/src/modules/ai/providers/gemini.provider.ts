@@ -15,7 +15,10 @@ export class GeminiProvider implements ImageGenerationProvider {
 
   async generate(params: GenerateParams): Promise<GenerateResult> {
     const { prompt, style } = params
-    const enrichedPrompt = `${prompt}, style: ${style}, high quality wallpaper`
+    // Compose final prompt with style, negative keywords, and wallpaper suffix
+    const negativeKeywords = 'Avoid: faces, text, watermark, logo, UI elements, blurry, low quality, distorted, cropped'
+    const wallpaperSuffix = 'no text, no UI elements, full bleed image, suitable for mobile wallpaper, high quality'
+    const enrichedPrompt = `${prompt}, style: ${style}, ${negativeKeywords}, ${wallpaperSuffix}`
 
     // DEV MOCK: skip real API call when GEMINI_DEV_MOCK=true
     if (process.env['GEMINI_DEV_MOCK'] === 'true') {
