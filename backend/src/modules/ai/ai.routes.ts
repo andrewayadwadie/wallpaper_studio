@@ -9,4 +9,9 @@ export async function aiRoutes(app: FastifyInstance) {
   app.get('/styles', { preHandler: [verifyToken] }, aiController.getStyles)
   app.get('/sizes', { preHandler: [verifyToken] }, aiController.getSizes)
   app.get('/providers', { preHandler: [verifyToken] }, aiController.getProviders)
+
+  // Reference image endpoints
+  app.post('/reference-upload', { preHandler: [verifyToken] }, aiController.uploadReference)
+  app.post('/reference-url', { preHandler: [verifyToken] }, aiController.submitReferenceUrl)
+  app.get('/reference/:id/preview', { preHandler: [verifyToken] }, aiController.getReferencePreview)
 }

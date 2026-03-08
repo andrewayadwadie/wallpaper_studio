@@ -3,6 +3,7 @@ import fastifyCookie from '@fastify/cookie'
 import fastifyCors from '@fastify/cors'
 import fastifyHelmet from '@fastify/helmet'
 import fastifyJwt from '@fastify/jwt'
+import fastifyMultipart from '@fastify/multipart'
 import fastifyRateLimit from '@fastify/rate-limit'
 import { env } from './shared/config/env.js'
 import { redis } from './shared/lib/redis.js'
@@ -40,6 +41,11 @@ export async function buildApp() {
       data: null,
       message: 'Too many requests. Please try again later.',
     }),
+  })
+
+  // Multipart file upload (for reference images, 5 MB limit)
+  await app.register(fastifyMultipart, {
+    limits: { fileSize: 5 * 1024 * 1024 },
   })
 
   // Cookie support (for httpOnly refresh token)

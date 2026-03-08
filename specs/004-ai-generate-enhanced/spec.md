@@ -19,6 +19,9 @@ Upgrade the AI image generation page from a basic form into a professional wallp
 
 - Q: Do quality tiers consume different amounts of daily quota? -> A: Display-only. 1 generation = 1 quota regardless of quality tier. No backend quota changes needed.
 - Q: When batch count exceeds remaining quota, should the system refuse or generate partial? -> A: Pre-check and refuse. Show "Insufficient credits" if remaining quota < batch count.
+- Q: How should the Reference Image influence AI generation? -> A: Send the reference image to Gemini multimodal to auto-describe its style/colors/composition, then merge that description into the generation prompt.
+- Q: Should the 37 styles be displayed as a flat list or grouped by category? -> A: Grouped by 6 categories with collapsible section headers.
+- Q: Where should the reference image be processed? -> A: Client uploads file to a backend endpoint; backend stores temporarily and processes with Gemini multimodal during generation.
 
 ---
 
@@ -43,7 +46,7 @@ A content creator opens the AI Generate page, writes a detailed prompt, selects 
 
 ### User Story 2 — Batch Generation (Priority: P2)
 
-A creator wants 4 variations of the same prompt. They select batch count 4, click Generate, and the system calls the API 4 times sequentially showing "Generating 2/4..." progress. All results are shown as thumbnails they can browse.
+A creator wants 4 variations of the same prompt. They select batch count 4, click Generate, and the system calls the API 4 times sequentially showing "Generating 2/4..." progress. All results are shown in the preview area and saved to history.
 
 **Why this priority**: Batch generation multiplies productivity and is a key differentiator.
 
@@ -52,7 +55,7 @@ A creator wants 4 variations of the same prompt. They select batch count 4, clic
 **Acceptance Scenarios**:
 
 1. **Given** batch is set to 4, **When** Generate is clicked, **Then** the modal shows "Generating 1/4", then "2/4", etc. as each completes.
-2. **Given** batch completes, **When** all images are done, **Then** the most recent image shows in the main preview and all 4 appear in Recent Outputs.
+2. **Given** batch completes, **When** all images are done, **Then** the most recent image shows in the main preview and all 4 are saved to generation history.
 3. **Given** one image in a batch fails, **When** the batch continues, **Then** the failure is noted but remaining images still generate.
 
 ---
@@ -90,19 +93,36 @@ A creator targeting teens selects the Teens audience chip and High quality. The 
 
 ---
 
-### User Story 5 — Stats, Quota, and Readiness Feedback (Priority: P3)
+### User Story 5 — Stats & Quota Feedback (Priority: P3)
 
-A creator opens the page and immediately sees their daily stats (total generated, credits used, quality score, avg. time), the quota bar with countdown to midnight reset, and a readiness checklist in the sidebar that updates live as they fill the form.
+A creator opens the page and immediately sees their daily stats (total generated, credits used, quality score, avg. time) and the quota bar with countdown to midnight reset.
 
 **Why this priority**: Feedback and transparency improve the experience but do not block generation.
 
-**Independent Test**: Open the page — stats row shows 4 cards populated from API data, quota bar reflects today's usage, readiness checklist shows red dot for missing prompt.
+**Independent Test**: Open the page — stats row shows 4 cards populated from API data, quota bar reflects today's usage.
 
 **Acceptance Scenarios**:
 
 1. **Given** the page loads, **When** quota data is fetched, **Then** the progress bar fills proportionally and the countdown shows "Resets in Xh Ym".
-2. **Given** no style is selected, **When** the readiness checklist renders, **Then** "Style selected" shows a red indicator.
-3. **Given** all required fields are filled, **When** the checklist updates, **Then** all items show green indicators.
+2. **Given** the stats row renders, **When** data is available, **Then** all 4 cards show current values.
+
+---
+
+### User Story 6 — Reference Image Influence (Priority: P3)
+
+A creator uploads a reference image (or pastes a URL) to guide the AI generation. The system sends the image to Gemini multimodal to extract a description of its style, colors, and composition, then merges that description into the generation prompt.
+
+**Why this priority**: Reference-based generation adds creative control but is an enhancement over text-only prompting.
+
+**Independent Test**: Upload a sunset photo, select "Color Palette" influence type, generate — confirm the prompt includes color/style descriptors extracted from the reference image.
+
+**Acceptance Scenarios**:
+
+1. **Given** the Reference Image section shows three tabs (Upload File, Paste URL, None), **When** the user selects "Upload File", **Then** a file picker or drag-and-drop zone appears.
+2. **Given** the user uploads an image file, **When** the file is accepted, **Then** a thumbnail preview is shown with a remove button.
+3. **Given** the user selects "Paste URL" and enters a valid image URL, **When** the URL is validated, **Then** a thumbnail preview loads from the URL.
+4. **Given** a reference image is set and influence type is selected, **When** Generate is clicked, **Then** the system sends the reference image to Gemini multimodal, extracts relevant descriptors, and merges them into the generation prompt.
+5. **Given** the user selects an influence type (Color Palette / Composition / Style / All), **When** the AI description is generated, **Then** only the relevant aspects are included in the prompt.
 
 ---
 
@@ -115,6 +135,8 @@ A creator opens the page and immediately sees their daily stats (total generated
 - What happens when the device preset is selected? The aspect ratio card updates to match the nearest supported ratio.
 - What happens when the user selects "Custom" ratio? Width and height pixel inputs appear inline.
 - What happens if AI Enhance is clicked on an empty prompt? The button does nothing (or shows a brief inline hint).
+- What happens if the reference image upload fails or the URL is invalid? An error message is shown inline and the reference is cleared; generation can proceed without it.
+- What happens if the reference image exceeds the size limit? The upload is rejected with a message indicating the maximum allowed file size.
 
 ---
 
@@ -124,15 +146,15 @@ A creator opens the page and immediately sees their daily stats (total generated
 
 **Prompt & Description**
 - **FR-001**: The prompt textarea MUST enforce a 500-character maximum with a live character counter showing "X / 500".
-- **FR-002**: The character counter MUST change color: neutral (0–399), yellow warning (400–479), red danger (480–500).
+- **FR-002**: The character counter MUST change color: neutral (0-399), yellow warning (400-479), red danger (480-500).
 - **FR-003**: The "AI Enhance" button MUST append a hardcoded professional suffix to the existing prompt text when clicked (only if prompt is non-empty).
 - **FR-004**: The prompt checklist MUST auto-update in real-time based on prompt content (length >= 20 chars, keywords indicating subject and mood).
 - **FR-005**: The system MUST always inject these into the Gemini request without user input: negative keywords ("faces, text, watermark, logo, UI elements, blurry, low quality, distorted, cropped") and quality suffix ("no text, no UI elements, full bleed image, suitable for mobile wallpaper, high quality").
 
 **Visual Style**
-- **FR-006**: The style selector MUST display exactly 12 styles as chips with emoji + label: Cinematic, Anime, Abstract, Nature, Cosmic, Dark, Neon, Watercolor, Urban, Minimal, Pastel, Cyberpunk.
+- **FR-006**: The style selector MUST display 37 styles grouped by 6 collapsible category sections (Original, Cultural & Historical, Artistic & Historical, Scientific & Technical, Specialized Nature, Modern & Innovative) with emoji + label chips inside each section.
 - **FR-007**: Only one style MUST be selectable at a time; selected chip is visually highlighted.
-- **FR-008**: The `ai.config.ts` styles list MUST be updated to include all 12 styles.
+- **FR-008**: The `ai.config.ts` styles list MUST include all 37 styles with id, label, and emoji fields.
 
 **Aspect Ratio & Device Presets**
 - **FR-009**: The aspect ratio picker MUST show 4 visual cards: 9:16 (default), 1:1, 16:9, Custom.
@@ -152,9 +174,17 @@ A creator opens the page and immediately sees their daily stats (total generated
 - **FR-016**: The Advanced Options section MUST be collapsible via a toggle/click on the section header.
 - **FR-017**: Text in Image toggle MUST reveal text input, position selector (Top/Center/Bottom), and text style selector (Minimal/Bold/Elegant/Neon) when enabled.
 - **FR-018**: Enabled text overlay MUST be appended to the prompt in the format: "include text '[text]' positioned at [position] in [style] style".
-- **FR-019**: Seed control MUST include a number input, a random-seed button (fills with 0–999999 random), and a lock button (preserves seed across regenerations).
+- **FR-019**: Seed control MUST include a number input, a random-seed button (fills with 0-999999 random), and a lock button (preserves seed across regenerations).
 - **FR-020**: Color Palette Lock MUST allow up to 4 colors via native color picker swatches; selected colors MUST be appended to the prompt as "dominant colors: #hex, #hex".
-- **FR-021**: Reference Image section MUST show three tabs (Upload File, Paste URL, None); Upload and URL tabs MUST display a "Coming Soon" badge and be non-functional.
+
+**Reference Image**
+- **FR-021**: The Reference Image section MUST show three tabs: Upload File, Paste URL, None (default).
+- **FR-036**: Upload File tab MUST accept image files (JPEG, PNG, WebP) up to 5 MB via file picker or drag-and-drop. The file MUST be uploaded to a dedicated backend endpoint that stores it temporarily.
+- **FR-037**: Paste URL tab MUST accept a valid image URL and display a thumbnail preview upon validation. The URL MUST be sent to the backend for processing.
+- **FR-038**: When a reference image is provided, the backend MUST send it to Gemini multimodal to auto-describe its visual characteristics (style, colors, composition, mood) and merge relevant descriptors into the generation prompt.
+- **FR-039**: The user MUST be able to select an influence type (Color Palette, Composition, Style, All) to filter which aspects of the AI-extracted description are merged into the generation prompt.
+- **FR-040**: A strength slider (Low / Medium / High) MUST control how prominently the reference description is weighted in the final prompt.
+- **FR-041**: A thumbnail preview of the selected/uploaded reference image MUST be shown with a remove/clear button.
 
 **Target Audience**
 - **FR-022**: The audience selector MUST show 9 chips (General, Kids, Teens, Professional, Premium, Gaming, Nature, Art, Abstract) with single selection.
@@ -164,17 +194,9 @@ A creator opens the page and immediately sees their daily stats (total generated
 - **FR-024**: A stats row MUST show 4 cards: Total Generated (from history API), Credits Used (from quota API), Avg. Quality Score (static 94%), Avg. Generation Time (tracked locally in session).
 - **FR-025**: A quota bar card MUST show a progress bar (used/limit) and a countdown timer to midnight reset.
 
-**Readiness Check**
-- **FR-026**: The sidebar MUST contain a readiness checklist with live-updating indicators for: prompt written, aspect ratio selected, style selected, sufficient credits, quality set.
-
 **Generate Animation**
-- **FR-027**: Clicking Generate MUST display a full-screen modal with an animated progress bar cycling through steps: "Analyzing prompt..." → "Sending to Gemini API..." → "Generating image..." → "Uploading to Cloudinary..." → "Done!".
+- **FR-027**: Clicking Generate MUST display a full-screen modal with an animated progress bar cycling through steps: "Analyzing prompt..." -> "Sending to Gemini API..." -> "Generating image..." -> "Uploading to Cloudinary..." -> "Done!".
 - **FR-028**: The modal MUST close automatically after the final step completes.
-
-**Recent Outputs Mini Gallery**
-- **FR-029**: The sidebar MUST show the 6 most recent generated images as a 3x2 thumbnail grid.
-- **FR-030**: Hovering a thumbnail MUST reveal download and favorite icon overlays.
-- **FR-031**: A "View all" link MUST scroll to or toggle the full history panel.
 
 **Wallpaper Tips Panel**
 - **FR-032**: A static tips card MUST appear in the sidebar with 5 professional wallpaper creation tips (read-only).
@@ -185,10 +207,11 @@ A creator opens the page and immediately sees their daily stats (total generated
 
 ### Key Entities
 
-- **GenerationRequest**: prompt (enhanced), style, size (from ratio), quality suffix, audience tag, text overlay, seed, color palette, batchCount
+- **GenerationRequest**: prompt (enhanced), style (one of 37), size (from ratio), quality suffix, audience tag, text overlay, seed, color palette, batchCount, referenceImage (optional)
 - **GenerationSession**: tracks batch progress, per-session avg generation time
 - **QuotaState**: used, limit, remaining, resetsAt (drives stats row + quota bar)
-- **HistoryItem**: existing entity from SPEC 003, used for mini gallery and total count
+- **HistoryItem**: existing entity from SPEC 003, used for total count
+- **ReferenceImage**: source (file | url), data (File object or URL string), influenceType (colorPalette | composition | style | all), strength (low | medium | high)
 
 ---
 
@@ -197,33 +220,35 @@ A creator opens the page and immediately sees their daily stats (total generated
 ### Measurable Outcomes
 
 - **SC-001**: Content creators can configure and submit a generation request (including style, ratio, quality, and audience) in under 60 seconds from page load.
-- **SC-002**: The readiness checklist accurately reflects form state with zero lag — updates are synchronous with user input.
-- **SC-003**: Batch generation of 4 images completes with correct sequential progress display and all 4 results saved to history.
-- **SC-004**: The character counter and AI Enhance button work correctly across all prompt lengths (0 to 500 chars).
-- **SC-005**: All 12 styles appear in the selector and the correct style value is sent with every generation request.
-- **SC-006**: The generate animation modal appears within 100ms of clicking Generate and closes within 1 second of the API response arriving.
-- **SC-007**: Advanced options (text overlay, seed, color palette) correctly modify the final prompt sent to the AI provider — verifiable by inspecting network requests.
-- **SC-008**: The stats row and quota bar populate from real API data on every page load; the countdown timer updates every minute.
+- **SC-002**: Batch generation of 4 images completes with correct sequential progress display and all 4 results saved to history.
+- **SC-003**: The character counter and AI Enhance button work correctly across all prompt lengths (0 to 500 chars).
+- **SC-004**: All 37 styles appear in the selector grouped by category, and the correct style value is sent with every generation request.
+- **SC-005**: The generate animation modal appears within 100ms of clicking Generate and closes within 1 second of the API response arriving.
+- **SC-006**: Advanced options (text overlay, seed, color palette, reference image) correctly modify the final prompt sent to the AI provider — verifiable by inspecting network requests.
+- **SC-007**: The stats row and quota bar populate from real API data on every page load; the countdown timer updates every minute.
+- **SC-008**: Reference image upload/URL flow works end-to-end: image is sent to Gemini multimodal, description is extracted, and relevant aspects are merged into the generation prompt based on selected influence type.
 
 ---
 
 ## Assumptions
 
-- **A-001**: The existing SPEC 003 backend (generate endpoint, quota endpoint, history endpoint, styles config) is fully functional — this spec only extends the frontend and makes minor backend prompt-injection changes.
+- **A-001**: The existing SPEC 003 backend (generate endpoint, quota endpoint, history endpoint, styles config) is fully functional — this spec extends the frontend and adds reference image processing on the backend.
 - **A-002**: "Average Quality Score" is displayed as a static 94% placeholder; no quality scoring API exists yet.
 - **A-003**: "Average Generation Time" is computed from durations measured in the current browser session only — not persisted.
 - **A-004**: The color picker uses the native browser `<input type="color">` — no third-party color picker library is introduced.
 - **A-005**: Seed control is cosmetic in Gemini (Gemini 2.5 Flash does not support deterministic seed) — the seed value is noted in the prompt metadata only.
-- **A-006**: Reference Image (Upload/URL) is marked "Coming Soon" and does not send any data to the API.
+- **A-006**: Reference Image is uploaded to a backend endpoint (or URL is sent). The backend uses Gemini multimodal (text + image input) to generate a description, which is then filtered by influence type and merged into the image generation prompt. The reference image is NOT passed directly to Imagen.
 - **A-007**: All new i18n keys are added to both `en/common.json` and `ar/common.json` under the existing `aiGenerate` namespace.
-- **A-008**: The 12 backend style IDs use lowercase slugs: cinematic, anime, abstract, nature, cosmic, dark, neon, watercolor, urban, minimal, pastel, cyberpunk.
+- **A-008**: The 37 backend style IDs use lowercase slugs organized in 6 categories: Original (12), Cultural & Historical (5), Artistic & Historical (5), Scientific & Technical (5), Specialized Nature (4), Modern & Innovative (5).
+- **A-009**: Reference image file uploads are limited to 5 MB and accepted formats are JPEG, PNG, and WebP.
 
 ---
 
 ## Out of Scope
 
 - Safe Zone Preview (phone frame overlay)
-- Reference image actual AI processing
 - Persistent favorite color palettes (saved across sessions)
 - Real quality tier differentiation at the API level (all map to same Gemini model)
 - Push notifications or email when batch generation completes
+- Readiness Check sidebar section (removed per user request)
+- Recent Outputs mini gallery sidebar section (removed per user request)

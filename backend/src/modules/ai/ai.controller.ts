@@ -1,8 +1,15 @@
+import fs from 'fs'
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import { AppError } from '../../shared/errors/AppError.js'
 import { aiService } from './ai.service.js'
 import { aiRepository } from './ai.repository.js'
-import { GenerateRequestSchema, HistoryQuerySchema } from './ai.schema.js'
+import {
+  GenerateRequestSchema,
+  HistoryQuerySchema,
+  ReferenceUrlSchema,
+  REFERENCE_MAX_SIZE,
+  REFERENCE_ALLOWED_MIMES,
+} from './ai.schema.js'
 import { STYLES, SIZES, PROVIDERS } from './ai.config.js'
 
 export const aiController = {
@@ -79,5 +86,87 @@ export const aiController = {
       data: PROVIDERS,
       message: 'Providers retrieved',
     })
+  },
+
+  // --- Reference Image Handlers ---
+
+  async uploadReference(request: FastifyRequest, reply: FastifyReply) {
+    const file = await request.file()
+    if (!file) {
+      return reply.status(400).send({
+        success: false,
+        data: null,
+        message: 'No file provided',
+      })
+    }
+
+    // Validate MIME type
+    if (!REFERENCE_ALLOWED_MIMES.includes(file.mimetype as typeof REFERENCE_ALLOWED_MIMES[number])) {
+      return reply.status(400).send({
+        success: false,
+        data: null,
+        message: `Invalid file type. Allowed: ${REFERENCE_ALLOWED_MIMES.join(', ')}`,
+      })
+    }
+
+    // Read file buffer
+    const chunks: Buffer[] = []
+    for await (const chunk of file.file) {
+      chunks.push(chunk)
+    }
+    const buffer = Buffer.concat(chunks)
+
+    // Validate file size
+    if (buffer.length > REFERENCE_MAX_SIZE) {
+      return reply.status(413).send({
+        success: false,
+        data: null,
+        message: `File too large. Maximum size: ${REFERENCE_MAX_SIZE / (1024 * 1024)} MB`,
+      })
+    }
+
+    const result = await aiService.storeReferenceFile(buffer, file.mimetype, buffer.length)
+
+    return reply.status(200).send({
+      success: true,
+      data: result,
+      message: 'Reference image uploaded',
+    })
+  },
+
+  async submitReferenceUrl(request: FastifyRequest, reply: FastifyReply) {
+    const parsed = ReferenceUrlSchema.safeParse(request.body)
+    if (!parsed.success) {
+      return reply.status(400).send({
+        success: false,
+        data: null,
+        message: 'Invalid URL',
+      })
+    }
+
+    const result = await aiService.storeReferenceUrl(parsed.data.url)
+
+    return reply.status(200).send({
+      success: true,
+      data: result,
+      message: 'Reference URL accepted',
+    })
+  },
+
+  async getReferencePreview(request: FastifyRequest, reply: FastifyReply) {
+    const { id } = request.params as { id: string }
+
+    const filePath = aiService.getReferencePreviewPath(id)
+    if (!filePath) {
+      return reply.status(404).send({
+        success: false,
+        data: null,
+        message: 'Reference not found',
+      })
+    }
+
+    const mimeType = aiService.getReferenceMimeType(id) ?? 'image/jpeg'
+    const stream = fs.createReadStream(filePath)
+    return reply.type(mimeType).send(stream)
   },
 }

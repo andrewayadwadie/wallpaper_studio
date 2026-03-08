@@ -1,7 +1,7 @@
 # Data Model: AI Image Generation Enhanced UI
 
 **Feature**: 004-ai-generate-enhanced
-**Date**: 2026-03-08
+**Date**: 2026-03-08 (updated)
 
 ---
 
@@ -12,9 +12,9 @@
 | Field | Type | Constraints | Notes |
 |-------|------|------------|-------|
 | id | UUID | PK, auto-generated | |
-| userId | UUID | FK → User.id, NOT NULL | |
+| userId | UUID | FK -> User.id, NOT NULL | |
 | prompt | String | NOT NULL, max 500 | User's original prompt |
-| style | String | NOT NULL | One of 12 style slugs |
+| style | String | NOT NULL | One of 37 style slugs |
 | size | String | NOT NULL | e.g., "1080x1920" |
 | provider | Provider (enum) | NOT NULL | GEMINI or NANO_BANANA |
 | cloudinaryUrl | String | NOT NULL | Hosted image URL |
@@ -23,7 +23,7 @@
 | createdAt | DateTime | auto | |
 | updatedAt | DateTime | auto | |
 
-**No database migration needed.** The `style` field stores whatever string the frontend sends — old values (minimalist, vintage) remain valid historical data.
+**No database migration needed.** The `style` field stores whatever string the frontend sends — old values remain valid historical data.
 
 ---
 
@@ -53,6 +53,21 @@ Extends the existing React Hook Form state. All new fields are composed into the
 | seed.value | number \| null | null | Appends seed metadata to prompt |
 | seed.locked | boolean | false | Preserves seed across regenerations |
 | colorPalette | string[] | [] | Appends "dominant colors: ..." to prompt |
+| referenceImage | ReferenceImageState \| null | null | Uploaded/URL reference for backend processing |
+
+### ReferenceImageState
+
+Tracks the reference image selection in the form.
+
+| Field | Type | Default | Notes |
+|-------|------|---------|-------|
+| source | "file" \| "url" \| "none" | "none" | Active tab selection |
+| referenceId | string \| null | null | Backend-assigned ID from upload endpoint |
+| previewUrl | string \| null | null | Thumbnail URL for display |
+| file | File \| null | null | Local file object (before upload) |
+| url | string \| null | null | User-entered URL |
+| influenceType | "colorPalette" \| "composition" \| "style" \| "all" | "all" | Which aspects to extract |
+| strength | "low" \| "medium" \| "high" | "medium" | How strongly to weight the reference |
 
 ### GenerationSession
 
@@ -94,6 +109,7 @@ Already exists via `useAiFormData().quota`. Enhanced display.
 
 The final prompt sent to the API is composed from multiple form fields:
 
+**Frontend (buildEnrichedPrompt)**:
 ```
 [user prompt]
 [+ quality suffix (if High or Ultra HD)]
@@ -103,8 +119,9 @@ The final prompt sent to the API is composed from multiple form fields:
 [+ "seed: {seed}" (if seed provided)]
 ```
 
-The provider then adds:
+**Backend (provider-level)**:
 ```
+[+ reference image description (if referenceId provided, filtered by influenceType + strength)]
 [+ "style: {style}, high quality wallpaper"]
 [+ negative keywords: "Avoid: faces, text, watermark, ..."]
 [+ wallpaper suffix: "no text, no UI elements, full bleed image, ..."]
@@ -117,24 +134,22 @@ The provider then adds:
 ### Generation Flow
 
 ```
-IDLE → PRE_CHECK → GENERATING → UPLOADING → COMPLETE
-                  ↘ ERROR (per-image, batch continues)
-                                           ↘ ERROR (upload failed)
+IDLE -> PRE_CHECK -> GENERATING -> UPLOADING -> COMPLETE
+                   \-> ERROR (per-image, batch continues)
+                                          \-> ERROR (upload failed)
 ```
 
 ### Batch Flow
 
 ```
-IDLE → QUOTA_CHECK → [GENERATING_1 → COMPLETE_1] → [GENERATING_2 → COMPLETE_2] → ... → BATCH_DONE
-                   ↘ INSUFFICIENT_CREDITS (abort)
+IDLE -> QUOTA_CHECK -> [GENERATING_1 -> COMPLETE_1] -> [GENERATING_2 -> COMPLETE_2] -> ... -> BATCH_DONE
+                    \-> INSUFFICIENT_CREDITS (abort)
 ```
 
-### Readiness Checklist States
+### Reference Image Flow
 
-| Check Item | Green When | Red When |
-|------------|-----------|----------|
-| Prompt written | prompt.length >= 20 | prompt.length < 20 |
-| Aspect ratio selected | Always (has default 9:16) | Never (always selected) |
-| Style selected | style !== "" | style === "" |
-| Sufficient credits | quota.remaining >= batchCount | quota.remaining < batchCount |
-| Quality set | Always (has default "high") | Never (always set) |
+```
+NONE -> UPLOADING -> UPLOADED (has referenceId) -> GENERATION_WITH_REF -> CLEANUP
+     \-> URL_SET -> GENERATION_WITH_REF -> CLEANUP
+     \-> UPLOAD_ERROR (show error, allow retry)
+```

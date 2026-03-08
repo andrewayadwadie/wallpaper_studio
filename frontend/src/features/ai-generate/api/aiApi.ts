@@ -30,6 +30,8 @@ export interface QuotaData {
 export interface StyleItem {
   id: string
   label: string
+  emoji: string
+  category: string
 }
 
 export interface SizeItem {

@@ -38,18 +38,19 @@ export const fieldValidators = {
 
   style: (style: string): string | undefined => {
     const validStyles = [
-      'cinematic',
-      'anime',
-      'abstract',
-      'nature',
-      'cosmic',
-      'dark',
-      'neon',
-      'watercolor',
-      'urban',
-      'minimal',
-      'pastel',
-      'cyberpunk',
+      // Original
+      'cinematic', 'anime', 'abstract', 'nature', 'cosmic', 'dark',
+      'neon', 'watercolor', 'urban', 'minimal', 'pastel', 'cyberpunk',
+      // Cultural & Historical
+      'islamic-geometric', 'japanese-ukiyo-e', 'ancient-egypt', 'bauhaus', 'mandala',
+      // Artistic & Historical
+      'art-nouveau', 'expressionism', 'surrealism', 'renaissance', 'risograph',
+      // Scientific & Technical
+      'biopunk', 'wireframe', 'astrophotography', 'quantum', 'glitch-art',
+      // Specialized Nature
+      'dark-forest', 'oceanpunk', 'primordial-earth', 'wabi-sabi',
+      // Modern & Innovative
+      'glassmorphism', 'liquid-chrome', 'lofi', 'tarot', 'vaporwave',
     ]
     if (!style || !validStyles.includes(style)) {
       return 'Please select a valid style'

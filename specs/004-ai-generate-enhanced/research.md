@@ -2,25 +2,27 @@
 
 **Feature**: 004-ai-generate-enhanced
 **Date**: 2026-03-08
-**Status**: Complete
+**Status**: Complete (updated with reference image decisions)
 
 ---
 
-## R1: Prompt Enrichment Strategy (Backend)
+## R1: Prompt Enrichment Strategy (Backend + Frontend Split)
 
-**Decision**: Inject negative keywords and quality/wallpaper suffixes at the provider level (`gemini.provider.ts`), not in the service layer.
+**Decision**: Frontend composes the user-visible enriched prompt (quality suffix, audience tag, color palette, text overlay, seed). Backend appends system-level injections (negative keywords, wallpaper suffix) and reference image description at the provider level.
 
-**Rationale**: The enrichment is provider-specific (Gemini doesn't have a native negative prompt parameter — everything goes into the text prompt). Keeping it in the provider isolates the logic and makes it easy to implement differently for Nano Banana when that provider is activated.
+**Rationale**: Frontend handles user-visible prompt composition so users can understand what's sent. Backend handles provider-specific injections that should not be user-editable. Reference image description is backend-only since the Gemini multimodal API call happens server-side.
 
-**Alternatives Considered**:
-- Service-layer enrichment: Rejected because different providers may need different enrichment formats.
-- Controller-layer enrichment: Rejected — violates Clean Layered Architecture (controllers should not contain business logic).
-
-**Implementation**:
-- Negative keywords appended: `"Avoid: faces, text, watermark, logo, UI elements, blurry, low quality, distorted, cropped."`
-- Wallpaper suffix appended: `"no text, no UI elements, full bleed image, suitable for mobile wallpaper, high quality"`
-- Quality tier suffix appended based on `qualitySuffix` param: Standard (none), High (`"ultra-detailed, 8K resolution"`), Ultra HD (`"photorealistic, ultra-detailed, 16K resolution, award-winning photography"`)
-- Text overlay, audience, and color palette are appended to the user prompt before it reaches the provider.
+**Prompt composition order**:
+1. User prompt text (frontend)
+2. Quality tier suffix (frontend)
+3. Target audience tag (frontend)
+4. Color palette colors (frontend)
+5. Text overlay instruction (frontend)
+6. Seed metadata (frontend)
+7. Reference image description (backend, filtered by influence type + strength)
+8. Style keyword (backend)
+9. Negative keywords (backend)
+10. Wallpaper optimization suffix (backend)
 
 ---
 
@@ -28,120 +30,140 @@
 
 **Decision**: Sequential API calls managed by a custom hook with progress state, using a `for` loop with `await` inside.
 
-**Rationale**: The spec explicitly requires sequential generation (FR-013). Parallel calls would overwhelm the API quota and make progress tracking impossible. The generation modal needs to show "Generating X/N..." which requires knowing when each call completes.
-
-**Alternatives Considered**:
-- Backend batch endpoint: Rejected — would require new API route, SSE/WebSocket for progress, and complicates error handling. The frontend loop approach reuses the existing single-image endpoint.
-- `Promise.all`: Rejected — spec requires sequential, and parallel would consume quota atomically without progress feedback.
+**Rationale**: The spec explicitly requires sequential generation (FR-013). Parallel calls would overwhelm the API quota and make progress tracking impossible. The modal needs to show "Generating X/N..." which requires knowing when each call completes.
 
 **Implementation**:
-- New `useBatchGenerate` hook (or extend `useGenerateImage`) that:
-  1. Pre-checks quota via `GET /quota` (FR-035)
-  2. Opens the generation modal with total count
-  3. Loops `batchCount` times, calling `POST /generate` sequentially
-  4. Updates modal progress after each call
-  5. Collects results (successes + failures)
-  6. On failure: logs error, increments failure count, continues to next image
-  7. On completion: closes modal, shows results in preview + recent outputs
+- Extend `useGenerateImage` hook or create `useBatchGenerate`:
+  1. Pre-check quota via `GET /quota` (FR-035)
+  2. Open generation modal with total count
+  3. Loop `batchCount` times, calling `POST /generate` sequentially
+  4. Update modal progress after each call
+  5. Collect results (successes + failures)
+  6. On failure: log error, increment failure count, continue
+  7. On completion: close modal, show latest result in preview
 
 ---
 
-## R3: Form State Management Strategy
+## R3: Reference Image Processing Pipeline
 
-**Decision**: Extend the existing React Hook Form setup in `AiGeneratePage.tsx` with new fields. All new fields are frontend-only form state — they modify the prompt string before submission.
+**Decision**: Client uploads image to a dedicated backend endpoint. Backend stores temporarily, sends to Gemini multimodal to extract a description, then merges filtered descriptors into the generation prompt before calling Imagen.
 
-**Rationale**: React Hook Form is already in use and handles validation + state. Adding fields to the same form instance keeps everything synchronized. The "prompt enrichment" fields (audience, quality, text overlay, colors, seed) are composed into the final prompt string at submission time — not sent as separate API fields.
+**Pipeline**:
+1. Frontend uploads file via `multipart/form-data` to `POST /api/v1/ai/reference-upload`
+2. Backend validates (JPEG/PNG/WebP, <=5MB), stores in temp directory with UUID filename
+3. Backend returns `{ referenceId, previewUrl }` for frontend thumbnail display
+4. During generation, backend reads temp file, sends to Gemini multimodal with structured prompt
+5. Backend filters description based on influence type (colorPalette/composition/style/all)
+6. Strength weighting applied (low=brief, medium=moderate, high=detailed)
+7. Filtered description prepended to user prompt before Imagen call
+8. Temp file deleted after processing
 
-**Alternatives Considered**:
-- Separate Zustand store for advanced options: Rejected — would split form state across two systems, making validation and submission harder.
-- Sending all fields as separate API params: Rejected — would require backend schema changes for fields that are ultimately just prompt text. The spec says these modify the prompt.
-
-**Implementation**:
-- New form fields registered with React Hook Form: `audience`, `quality`, `batchCount`, `textOverlay.enabled`, `textOverlay.text`, `textOverlay.position`, `textOverlay.style`, `seed.value`, `seed.locked`, `colorPalette[]`, `customWidth`, `customHeight`, `devicePreset`
-- `buildEnrichedPrompt()` utility function composes the final prompt from base prompt + all modifier fields
-- The existing `GenerateRequest` API interface stays the same (prompt, style, size, provider) — enrichment happens client-side before the API call
-
----
-
-## R4: Style Configuration Update
-
-**Decision**: Update `ai.config.ts` to include all 12 styles with lowercase slug IDs. Update the Zod schema enum to match.
-
-**Rationale**: The spec (FR-006, FR-008, A-008) explicitly requires 12 styles with specific IDs.
-
-**Implementation**:
-- Current 6 styles: minimalist, abstract, nature, dark, neon, vintage
-- New 12 styles: cinematic, anime, abstract, nature, cosmic, dark, neon, watercolor, urban, minimal, pastel, cyberpunk
-- Note: `minimalist` → `minimal`, `vintage` removed, 8 new styles added
-- Backend Zod enum updated to match
-- Frontend StyleSelector updated with emoji + label chips
-- **Migration concern**: Existing generated images in DB have old style values (minimalist, vintage). These are historical records — no migration needed. The style field is just metadata.
+**Alternatives considered**:
+- Client-side Base64 in request body (rejected: bloats JSON payload)
+- Cloudinary upload (rejected: unnecessary storage for ephemeral references)
 
 ---
 
-## R5: Aspect Ratio & Device Preset Mapping
+## R4: Gemini Multimodal Model for Image Description
 
-**Decision**: Replace the current 4-option size selector with a 4-option aspect ratio picker (9:16, 1:1, 16:9, Custom) plus a device preset dropdown that auto-selects the nearest ratio.
+**Decision**: Use `gemini-2.5-flash` for multimodal (text + image) description extraction. Separate from the Imagen model used for image generation.
 
-**Rationale**: The spec (FR-009, FR-010, FR-011) redefines the size selection UX. Users think in ratios and devices, not pixels.
+**Rationale**: `gemini-2.5-flash` supports multimodal input (text + image) and is fast/cheap. The current code uses `gemini-2.5-flash-image` for image *generation* (output). For image *analysis* (vision input), use `gemini-2.5-flash`.
 
-**Implementation**:
-- Aspect ratio cards map to existing size values: 9:16 → "1080x1920", 1:1 → "1080x1080", 16:9 → "1920x1080"
-- Custom ratio: shows width/height inputs, constructs a `{width}x{height}` size string
-- Device presets map to nearest ratio:
-  - iPhone 16 Pro Max (1320×2868) → 9:16
-  - iPhone 15 (1179×2556) → 9:16
-  - iPhone 14 (1170×2532) → 9:16
-  - iPhone SE (750×1334) → 9:16
-  - Samsung S24 Ultra (1440×3120) → 9:16
-  - Samsung S24 (1080×2340) → 9:16
-  - Samsung A54 (1080×2340) → 9:16
-  - Google Pixel 9 Pro (1280×2856) → 9:16
-  - Google Pixel 8 (1080×2400) → 9:16
-- The `size` field sent to API remains one of the existing values (no backend change needed for sizes)
+**SDK Pattern** (`@google/genai`):
+```typescript
+import { GoogleGenAI, createPartFromBase64 } from '@google/genai'
 
----
+const ai = new GoogleGenAI({ apiKey })
+const imagePart = createPartFromBase64(base64String, 'image/jpeg')
 
-## R6: Generation Animation Modal
+const result = await ai.models.generateContent({
+  model: 'gemini-2.5-flash',
+  contents: [{
+    role: 'user',
+    parts: [
+      { text: 'Analyze this image and describe: visual style, dominant colors, composition, and mood.' },
+      imagePart,
+    ]
+  }]
+})
+const description = result.candidates?.[0]?.content?.parts?.find(p => p.text)?.text
+```
 
-**Decision**: Full-screen overlay modal with CSS animation, managed by local React state in the page component.
-
-**Rationale**: The modal (FR-027, FR-028) needs to show animated progress steps and close automatically. It's tightly coupled to the generation flow and doesn't need global state.
-
-**Alternatives Considered**:
-- Shadcn Dialog: Could work but the full-screen animated design is custom enough to warrant a dedicated component.
-- Portal-based modal: Unnecessary complexity — a fixed-position div with z-index is sufficient.
-
-**Implementation**:
-- `GenerateModal.tsx` component with props: `isOpen`, `currentStep`, `totalSteps`, `batchIndex`, `batchTotal`
-- 5 progress steps: "Analyzing prompt..." → "Sending to Gemini API..." → "Generating image..." → "Uploading to Cloudinary..." → "Done!"
-- CSS transitions for step progression
-- Auto-close after 1s on "Done!" step
-- For batch: shows "Generating X/N..." alongside step text
+**Key notes**:
+- Use `createPartFromBase64(data, mimeType)` helper for file buffers
+- `fileData.fileUri` only accepts `gs://` URIs, NOT arbitrary HTTPS URLs
+- For URL references: fetch image server-side, then send as inline base64
+- Do NOT use `responseModalities: ['IMAGE']` — that's for generation only
 
 ---
 
-## R7: Quota Pre-check for Batch (FR-035)
+## R5: Style Categorization (37 Styles)
 
-**Decision**: Frontend pre-checks `GET /quota` before starting batch. If `remaining < batchCount`, disable Generate button with "Insufficient credits" message.
+**Decision**: 37 styles organized into 6 collapsible category groups in the UI, each style with id, label, and emoji.
 
-**Rationale**: The spec clarification (Session 2026-03-08) specifies refuse-entire-batch, not partial generation.
+**Categories**:
+- Original (12): cinematic, anime, abstract, nature, cosmic, dark, neon, watercolor, urban, minimal, pastel, cyberpunk
+- Cultural & Historical (5): islamic-geometric, japanese-ukiyo-e, ancient-egypt, bauhaus, mandala
+- Artistic & Historical (5): art-nouveau, expressionism, surrealism, renaissance, risograph
+- Scientific & Technical (5): biopunk, wireframe, astrophotography, quantum, glitch-art
+- Specialized Nature (4): dark-forest, oceanpunk, primordial-earth, wabi-sabi
+- Modern & Innovative (5): glassmorphism, liquid-chrome, lofi, tarot, vaporwave
 
-**Implementation**:
-- The readiness checklist already watches quota (FR-026 "sufficient credits")
-- Add comparison: `quota.remaining >= batchCount` → credits sufficient
-- Generate button disabled state includes this check
-- Tooltip/message: "Insufficient credits — need {batchCount}, have {remaining}"
+**Backend**: `ai.config.ts` with `category` field added to each style for frontend grouping.
 
 ---
 
-## R8: i18n Key Strategy
+## R6: File Upload Handling (Fastify)
 
-**Decision**: Add all new keys under the existing `aiGenerate` namespace in both `en/common.json` and `ar/common.json`. Group keys by component section.
+**Decision**: Use `@fastify/multipart` for file upload handling.
 
-**Rationale**: Constitution V (Localization-First) requires all UI strings externalized. The existing namespace structure is well-organized.
+**Constraints**:
+- Max file size: 5 MB
+- Accepted MIME types: `image/jpeg`, `image/png`, `image/webp`
+- Temp storage: `os.tmpdir()/wallpaper-studio-refs/` with UUID filenames
+- Cleanup: after generation completes or after 1 hour TTL
 
-**Implementation**:
-- New key groups: `stats.*`, `quotaBar.*`, `prompt.*`, `aspectRatio.*`, `batch.*`, `quality.*`, `advanced.*`, `textOverlay.*`, `seed.*`, `colorPalette.*`, `reference.*`, `audience.*`, `readiness.*`, `generateModal.*`, `recentOutputs.*`, `tips.*`
-- Arabic translations provided for all keys
-- Approximately 80 new keys total
+---
+
+## R7: Strength Slider Implementation
+
+**Decision**: Three discrete levels (Low / Medium / High) mapped to prompt weighting.
+
+- **Low**: "slightly inspired by: [brief 1-sentence extract]"
+- **Medium**: "inspired by: [2-3 sentence description]"
+- **High**: "strongly influenced by: [full detailed description]"
+
+The strength controls how much of the Gemini multimodal description is included and how prominently it's positioned in the final prompt.
+
+---
+
+## R8: Aspect Ratio & Device Preset Mapping
+
+**Decision**: 4-option aspect ratio picker + device preset dropdown. Device presets map to nearest supported ratio.
+
+**Mapping**:
+- All listed phones map to 9:16 (most are tall-format smartphones)
+- Custom ratio: shows width/height inputs, constructs `{width}x{height}` size string
+- The `size` field sent to API remains one of the existing values
+
+---
+
+## R9: Stats Data Sources
+
+| Card | Source | Real-time? |
+|------|--------|-----------|
+| Total Generated | History API count | Per page load |
+| Credits Used | Quota API (used/limit) | Per page load |
+| Avg Quality Score | Static 94% | N/A (placeholder) |
+| Avg Generation Time | Session-local `performance.now()` | In-memory only |
+
+---
+
+## R10: Generation Animation Modal
+
+**Decision**: Full-screen overlay with CSS animation, managed by local React state.
+
+**Steps**: "Analyzing prompt..." -> "Sending to Gemini API..." -> "Generating image..." -> "Uploading to Cloudinary..." -> "Done!"
+
+Auto-close 1s after "Done!" step. For batch: shows "Generating X/N..." alongside step text.

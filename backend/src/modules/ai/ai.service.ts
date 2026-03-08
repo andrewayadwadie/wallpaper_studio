@@ -1,4 +1,7 @@
 import crypto from 'crypto'
+import fs from 'fs'
+import path from 'path'
+import os from 'os'
 import { Provider } from '@prisma/client'
 import { redis } from '../../shared/lib/redis.js'
 import { cloudinary } from '../../shared/lib/cloudinary.js'
@@ -14,9 +17,33 @@ import type { GenerateRequest } from './ai.schema.js'
 const DAILY_LIMIT = 50
 const WARN_THRESHOLD = 40
 const CACHE_TTL = 300 // 5 minutes in seconds
+const REFERENCE_TTL_MS = 60 * 60 * 1000 // 1 hour
 
 const geminiProvider = new GeminiProvider()
 const nanoBananaProvider = new NanaBananaProvider()
+
+// In-memory store for reference image metadata
+const referenceStore = new Map<string, {
+  type: 'file' | 'url'
+  filePath?: string
+  url?: string
+  mimeType: string
+  size: number | null
+  createdAt: number
+}>()
+
+// Cleanup expired references periodically
+setInterval(() => {
+  const now = Date.now()
+  for (const [id, ref] of referenceStore) {
+    if (now - ref.createdAt > REFERENCE_TTL_MS) {
+      if (ref.filePath) {
+        fs.unlink(ref.filePath, () => {})
+      }
+      referenceStore.delete(id)
+    }
+  }
+}, 5 * 60 * 1000) // Check every 5 minutes
 
 function buildCacheKey(req: GenerateRequest): string {
   const hash = crypto
@@ -53,6 +80,113 @@ export const aiService = {
     }
   },
 
+  // --- Reference Image Methods ---
+
+  async storeReferenceFile(fileBuffer: Buffer, mimeType: string, fileSize: number): Promise<{
+    referenceId: string
+    previewUrl: string
+    mimeType: string
+    size: number
+  }> {
+    const referenceId = crypto.randomUUID()
+    const ext = mimeType === 'image/png' ? '.png' : mimeType === 'image/webp' ? '.webp' : '.jpg'
+    const filePath = path.join(os.tmpdir(), `ref-${referenceId}${ext}`)
+
+    await fs.promises.writeFile(filePath, fileBuffer)
+
+    referenceStore.set(referenceId, {
+      type: 'file',
+      filePath,
+      mimeType,
+      size: fileSize,
+      createdAt: Date.now(),
+    })
+
+    logger.info({ msg: 'Reference image stored', referenceId, mimeType, size: fileSize })
+
+    return {
+      referenceId,
+      previewUrl: `/api/v1/ai/reference/${referenceId}/preview`,
+      mimeType,
+      size: fileSize,
+    }
+  },
+
+  async storeReferenceUrl(url: string): Promise<{
+    referenceId: string
+    previewUrl: string
+    mimeType: string
+    size: null
+  }> {
+    const referenceId = crypto.randomUUID()
+
+    referenceStore.set(referenceId, {
+      type: 'url',
+      url,
+      mimeType: 'image/jpeg', // Will be determined at fetch time
+      size: null,
+      createdAt: Date.now(),
+    })
+
+    logger.info({ msg: 'Reference URL stored', referenceId, url })
+
+    return {
+      referenceId,
+      previewUrl: url,
+      mimeType: 'image/jpeg',
+      size: null,
+    }
+  },
+
+  async getReferenceData(referenceId: string): Promise<{ buffer: Buffer; mimeType: string } | null> {
+    const ref = referenceStore.get(referenceId)
+    if (!ref) return null
+
+    if (ref.type === 'file' && ref.filePath) {
+      try {
+        const buffer = await fs.promises.readFile(ref.filePath)
+        return { buffer, mimeType: ref.mimeType }
+      } catch {
+        return null
+      }
+    }
+
+    if (ref.type === 'url' && ref.url) {
+      try {
+        const response = await fetch(ref.url)
+        if (!response.ok) return null
+        const arrayBuf = await response.arrayBuffer()
+        const contentType = response.headers.get('content-type') ?? 'image/jpeg'
+        return { buffer: Buffer.from(arrayBuf), mimeType: contentType }
+      } catch {
+        return null
+      }
+    }
+
+    return null
+  },
+
+  getReferencePreviewPath(referenceId: string): string | null {
+    const ref = referenceStore.get(referenceId)
+    if (!ref || ref.type !== 'file' || !ref.filePath) return null
+    return ref.filePath
+  },
+
+  getReferenceMimeType(referenceId: string): string | null {
+    const ref = referenceStore.get(referenceId)
+    return ref?.mimeType ?? null
+  },
+
+  cleanupReference(referenceId: string) {
+    const ref = referenceStore.get(referenceId)
+    if (ref?.filePath) {
+      fs.unlink(ref.filePath, () => {})
+    }
+    referenceStore.delete(referenceId)
+  },
+
+  // --- Generation ---
+
   async generateImage(userId: string, dto: GenerateRequest) {
     // 1. Check Redis cache for duplicate request
     const cacheKey = buildCacheKey(dto)
@@ -67,11 +201,10 @@ export const aiService = {
     const quotaKey = buildQuotaKey(userId)
     const count = await redis.incr(quotaKey)
     if (count === 1) {
-      // Set expiry to midnight on first increment
       await redis.expireat(quotaKey, await getMidnightUnixTimestamp())
     }
     if (count > DAILY_LIMIT) {
-      await redis.decr(quotaKey) // Roll back
+      await redis.decr(quotaKey)
       const midnight = new Date()
       midnight.setHours(24, 0, 0, 0)
       throw new AppError(
@@ -81,24 +214,48 @@ export const aiService = {
       )
     }
 
-    // 3. Select provider
+    // 3. Reference image description (if provided)
+    let finalPrompt = dto.prompt
+    if (dto.referenceId) {
+      try {
+        const refData = await this.getReferenceData(dto.referenceId)
+        if (refData) {
+          const description = await geminiProvider.describeImage(refData.buffer, refData.mimeType)
+          if (description) {
+            const influenceType = dto.influenceType ?? 'all'
+            const strength = dto.strength ?? 'medium'
+            const filtered = filterDescription(description, influenceType)
+            const weighted = applyStrengthWeighting(filtered, strength)
+            finalPrompt = `${weighted}. ${finalPrompt}`
+            logger.info({ msg: 'Reference description merged', referenceId: dto.referenceId, influenceType, strength })
+          }
+        }
+      } catch (err) {
+        // Graceful degradation: proceed without reference
+        logger.warn({ msg: 'Reference image processing failed, proceeding without', error: err instanceof Error ? err.message : String(err) })
+      } finally {
+        // Cleanup reference after generation
+        this.cleanupReference(dto.referenceId)
+      }
+    }
+
+    // 4. Select provider
     const provider = dto.provider === 'gemini' ? geminiProvider : nanoBananaProvider
     const aspectRatio = getAspectRatio(dto.size as Parameters<typeof getAspectRatio>[0])
 
-    // 4. Generate image
+    // 5. Generate image
     let base64Image: string
     let mimeType: string
     try {
-      const result = await provider.generate({ prompt: dto.prompt, aspectRatio, style: dto.style })
+      const result = await provider.generate({ prompt: finalPrompt, aspectRatio, style: dto.style })
       base64Image = result.base64Image
       mimeType = result.mimeType
     } catch (err) {
-      // Roll back quota on generation failure
       await redis.decr(quotaKey)
       throw err
     }
 
-    // 5. Upload to Cloudinary
+    // 6. Upload to Cloudinary
     let cloudinaryUrl: string
     let cloudinaryId: string
     try {
@@ -113,14 +270,13 @@ export const aiService = {
       cloudinaryUrl = uploadResult.secure_url
       cloudinaryId = uploadResult.public_id
     } catch (err: unknown) {
-      // Roll back quota on upload failure
       await redis.decr(quotaKey)
       const message = err instanceof Error ? err.message : String(err)
       logger.error({ msg: 'Cloudinary upload failed', error: message, userId })
       throw new AppError('Image upload failed. Please try again.', 502, 'UPLOAD_FAILED')
     }
 
-    // 6. Persist to DB
+    // 7. Persist to DB
     const prismaProvider = dto.provider === 'gemini' ? Provider.GEMINI : Provider.NANO_BANANA
     const record = await aiRepository.create({
       userId,
@@ -135,7 +291,7 @@ export const aiService = {
 
     logger.info({ msg: 'AI image generated', userId, provider: dto.provider, recordId: record.id })
 
-    // 7. Cache the result
+    // 8. Cache the result
     const cacheValue = JSON.stringify({ id: record.id, cloudinaryUrl })
     await redis.setex(cacheKey, CACHE_TTL, cacheValue)
 
@@ -168,4 +324,46 @@ export const aiService = {
       limit,
     }
   },
+}
+
+/** Filter description by influence type */
+function filterDescription(description: string, influenceType: string): string {
+  if (influenceType === 'all') return description
+
+  // Parse description into sections and extract relevant parts
+  const lower = description.toLowerCase()
+  const sentences = description.split(/[.!?]+/).filter(Boolean)
+
+  const colorKeywords = ['color', 'hue', 'tone', 'palette', 'warm', 'cool', 'vibrant', 'muted', 'saturated', 'shade']
+  const compositionKeywords = ['composition', 'layout', 'framing', 'perspective', 'depth', 'foreground', 'background', 'symmetr', 'balance']
+  const styleKeywords = ['style', 'artistic', 'technique', 'texture', 'brush', 'render', 'aesthetic', 'mood', 'atmosphere']
+
+  const keywords =
+    influenceType === 'colorPalette' ? colorKeywords :
+    influenceType === 'composition' ? compositionKeywords :
+    styleKeywords
+
+  const filtered = sentences.filter((s) =>
+    keywords.some((k) => s.toLowerCase().includes(k))
+  )
+
+  return filtered.length > 0 ? filtered.join('. ') + '.' : description
+}
+
+/** Apply strength weighting to description */
+function applyStrengthWeighting(description: string, strength: string): string {
+  const sentences = description.split(/[.!?]+/).filter(Boolean)
+
+  switch (strength) {
+    case 'low':
+      // Only first sentence / brief summary
+      return `Reference hint: ${sentences.slice(0, 1).join('. ')}.`
+    case 'high':
+      // Full description with emphasis
+      return `Strong reference influence: ${description}`
+    case 'medium':
+    default:
+      // Moderate — first 2-3 sentences
+      return `Reference influence: ${sentences.slice(0, 3).join('. ')}.`
+  }
 }

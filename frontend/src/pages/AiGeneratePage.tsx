@@ -1,11 +1,15 @@
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Download, RefreshCw, PlusSquare, History } from 'lucide-react'
+import { Download, PlusSquare, History } from 'lucide-react'
 import { GenerationForm, type GenerationFormValues } from '@/features/ai-generate/components/GenerationForm'
 import { GeneratedImagePreview } from '@/features/ai-generate/components/GeneratedImagePreview'
 import { AddToAppModal } from '@/features/ai-generate/components/AddToAppModal'
-import { GenerationHistory } from '@/features/ai-generate/components/GenerationHistory'
-import { useGenerateImage, useAiFormData } from '@/features/ai-generate/hooks/useGenerateImage'
+import { GenerateModal } from '@/features/ai-generate/components/GenerateModal'
+import { StatsRow } from '@/features/ai-generate/components/StatsRow'
+import { QuotaBar } from '@/features/ai-generate/components/QuotaBar'
+import { useAiFormData } from '@/features/ai-generate/hooks/useGenerateImage'
+import { useBatchGenerate } from '@/features/ai-generate/hooks/useBatchGenerate'
+import { buildEnrichedPrompt } from '@/features/ai-generate/utils/buildEnrichedPrompt'
 import type { GeneratedImageData, HistoryItem } from '@/features/ai-generate/api/aiApi'
 
 function downloadImage(url: string, id: string) {
@@ -18,41 +22,82 @@ function downloadImage(url: string, id: string) {
   document.body.removeChild(a)
 }
 
+const DEFAULT_FORM: GenerationFormValues = {
+  prompt: '',
+  style: '',
+  size: '1080x1920',
+  provider: 'gemini',
+  quality: 'high',
+  audience: 'general',
+  batchCount: 1,
+  colorPalette: [],
+  textOverlay: { enabled: false, text: '', position: 'bottom', style: 'minimal' },
+  seed: { value: null, locked: false },
+}
+
 export default function AiGeneratePage() {
   const { t } = useTranslation()
   const [generatedImage, setGeneratedImage] = useState<GeneratedImageData | null>(null)
-  const [lastFormValues, setLastFormValues] = useState<GenerationFormValues | undefined>()
+  const [formValues, setFormValues] = useState<GenerationFormValues>(DEFAULT_FORM)
   const [isAddToAppOpen, setIsAddToAppOpen] = useState(false)
   const [addToAppImageId, setAddToAppImageId] = useState('')
   const [successMessage, setSuccessMessage] = useState('')
   const [generationTimes, setGenerationTimes] = useState<number[]>([])
 
-  const generateMutation = useGenerateImage()
-  const { styles, sizes, providers, categories, quota, isLoading: isLoadingOptions } = useAiFormData()
+  const batch = useBatchGenerate()
+  const { styles, providers, categories, quota, isLoading: isLoadingOptions } = useAiFormData()
 
-  // Calculate average generation time
   const avgGenerationTime = useMemo(() => {
     if (generationTimes.length === 0) return 0
     return Math.round(generationTimes.reduce((a, b) => a + b, 0) / generationTimes.length)
   }, [generationTimes])
 
-  function handleSubmit(values: GenerationFormValues) {
-    setLastFormValues(values)
-    const startTime = performance.now()
-    generateMutation.mutate(values, {
-      onSuccess: (data) => {
-        const endTime = performance.now()
-        const duration = Math.round(endTime - startTime)
-        setGenerationTimes((prev) => [...prev, duration])
-        setGeneratedImage(data)
-        setSuccessMessage(t('aiGenerate.toast.generateSuccess'))
-        setTimeout(() => setSuccessMessage(''), 3000)
-      },
-    })
-  }
+  const handleFormChange = useCallback((partial: Partial<GenerationFormValues>) => {
+    setFormValues((prev) => ({ ...prev, ...partial }))
+  }, [])
 
-  function handleRegenerate() {
-    if (lastFormValues) handleSubmit(lastFormValues)
+  async function handleSubmit(values: GenerationFormValues) {
+    const enrichedPrompt = buildEnrichedPrompt({
+      prompt: values.prompt,
+      quality: values.quality ?? 'high',
+      audience: values.audience,
+      colorPalette: values.colorPalette,
+      textOverlay: values.textOverlay,
+      seed: values.seed,
+    })
+
+    const request = {
+      prompt: enrichedPrompt,
+      style: values.style,
+      size: values.size,
+      provider: values.provider,
+      category: values.category,
+      referenceId: values.referenceId,
+      influenceType: values.influenceType,
+      strength: values.strength,
+    }
+
+    const batchCount = values.batchCount ?? 1
+    const startTime = performance.now()
+
+    const { results } = await batch.generate(request, batchCount)
+
+    const duration = Math.round(performance.now() - startTime)
+    if (results.length > 0) {
+      setGenerationTimes((prev) => [...prev, duration])
+      setGeneratedImage(results[results.length - 1])
+      setSuccessMessage(
+        batchCount > 1
+          ? t('aiGenerate.toast.generateSuccess') + ` (${results.length}/${batchCount})`
+          : t('aiGenerate.toast.generateSuccess'),
+      )
+      setTimeout(() => setSuccessMessage(''), 3000)
+    }
+
+    // Reset seed if not locked
+    if (!values.seed?.locked) {
+      setFormValues((prev) => ({ ...prev, seed: { value: null, locked: false } }))
+    }
   }
 
   function handleDownload(image: GeneratedImageData | HistoryItem) {
@@ -85,74 +130,46 @@ export default function AiGeneratePage() {
         </div>
       )}
 
-      {/* Error from generate mutation */}
-      {generateMutation.isError && (
+      {/* Error */}
+      {batch.errors.length > 0 && (
         <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3">
           <p className="text-sm text-red-400">
-            {generateMutation.error?.message ?? t('aiGenerate.toast.generateError')}
+            {batch.errors[0]?.message ?? t('aiGenerate.toast.generateError')}
           </p>
         </div>
       )}
 
-      {/* Stats row (placeholder for future components: StatsRow, QuotaBar) */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-brand-card rounded-lg border border-brand-border p-4">
-          <p className="text-brand-muted text-sm">{t('aiGenerate.stats.totalGenerated')}</p>
-          <p className="text-white text-2xl font-bold mt-2">0</p>
-        </div>
-        <div className="bg-brand-card rounded-lg border border-brand-border p-4">
-          <p className="text-brand-muted text-sm">{t('aiGenerate.stats.creditsUsed')}</p>
-          <p className="text-white text-2xl font-bold mt-2">{quota?.used || 0}/{quota?.limit || 50}</p>
-        </div>
-        <div className="bg-brand-card rounded-lg border border-brand-border p-4">
-          <p className="text-brand-muted text-sm">{t('aiGenerate.stats.avgQualityScore')}</p>
-          <p className="text-white text-2xl font-bold mt-2">94%</p>
-        </div>
-        <div className="bg-brand-card rounded-lg border border-brand-border p-4">
-          <p className="text-brand-muted text-sm">{t('aiGenerate.stats.avgGenerationTime')}</p>
-          <p className="text-white text-2xl font-bold mt-2">{avgGenerationTime}ms</p>
-        </div>
-      </div>
+      {/* Stats row */}
+      <StatsRow
+        quota={quota}
+        historyTotal={quota?.used ?? 0}
+        avgGenerationTime={avgGenerationTime}
+      />
 
-      {/* Quota bar (placeholder) */}
-      {quota && (
-        <div className="bg-brand-card rounded-lg border border-brand-border p-4">
-          <p className="text-brand-muted text-sm mb-3">{t('aiGenerate.quotaBar.title')}</p>
-          <div className="w-full bg-brand-sidebar rounded-full h-2 overflow-hidden">
-            <div
-              className={`h-full transition-colors ${
-                quota.remaining === 0 ? 'bg-red-500' : quota.remaining <= 10 ? 'bg-yellow-500' : 'bg-brand-cyan'
-              }`}
-              style={{ width: `${(quota.used / quota.limit) * 100}%` }}
-            />
-          </div>
-          <p className="text-white text-sm mt-2">
-            {quota.used}/{quota.limit} {t('aiGenerate.quotaBar.title')}
-          </p>
-        </div>
-      )}
+      {/* Quota bar */}
+      {quota && <QuotaBar quota={quota} />}
 
-      {/* Main content: form + preview + sidebar */}
+      {/* Main content: form + sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left: Form */}
         <div className="lg:col-span-2">
           <div className="bg-brand-card rounded-2xl border border-brand-border p-6">
             <GenerationForm
               styles={styles}
-              sizes={sizes}
               providers={providers}
               categories={categories}
               quota={quota}
               isLoadingOptions={isLoadingOptions}
-              isGenerating={generateMutation.isPending}
+              isGenerating={batch.isGenerating}
               onSubmit={handleSubmit}
-              defaultValues={lastFormValues}
+              formValues={formValues}
+              onFormChange={handleFormChange}
             />
           </div>
 
-          {/* Preview + actions below form on mobile */}
+          {/* Preview on mobile */}
           <div className="mt-6 lg:hidden space-y-4">
-            {generateMutation.isPending ? (
+            {batch.isGenerating ? (
               <div className="rounded-xl border border-brand-border bg-brand-card overflow-hidden animate-pulse">
                 <div className="w-full h-64 bg-brand-sidebar" />
               </div>
@@ -163,7 +180,7 @@ export default function AiGeneratePage() {
               />
             )}
 
-            {generatedImage && !generateMutation.isPending && (
+            {generatedImage && !batch.isGenerating && (
               <div className="flex gap-2 flex-wrap">
                 <button
                   onClick={() => handleAddToApp(generatedImage)}
@@ -183,11 +200,11 @@ export default function AiGeneratePage() {
           </div>
         </div>
 
-        {/* Right: Sidebar with preview, readiness, recent outputs, tips */}
+        {/* Right: Sidebar */}
         <div className="space-y-4">
-          {/* Preview on desktop only */}
+          {/* Preview on desktop */}
           <div className="hidden lg:block">
-            {generateMutation.isPending ? (
+            {batch.isGenerating ? (
               <div className="rounded-xl border border-brand-border bg-brand-card overflow-hidden animate-pulse">
                 <div className="w-full h-64 bg-brand-sidebar" />
               </div>
@@ -198,7 +215,7 @@ export default function AiGeneratePage() {
               />
             )}
 
-            {generatedImage && !generateMutation.isPending && (
+            {generatedImage && !batch.isGenerating && (
               <div className="flex gap-2 mt-4">
                 <button
                   onClick={() => handleAddToApp(generatedImage)}
@@ -217,23 +234,6 @@ export default function AiGeneratePage() {
             )}
           </div>
 
-          {/* Readiness checklist (placeholder) */}
-          <div className="bg-brand-card rounded-lg border border-brand-border p-4">
-            <h3 className="text-white font-semibold mb-3">{t('aiGenerate.readiness.title')}</h3>
-            <div className="space-y-2 text-sm">
-              <p className="text-brand-muted">✓ {t('aiGenerate.readiness.promptWritten')}</p>
-              <p className="text-brand-muted">✓ {t('aiGenerate.readiness.aspectRatioSelected')}</p>
-              <p className="text-red-400">✗ {t('aiGenerate.readiness.styleSelected')}</p>
-              <p className="text-brand-muted">✓ {t('aiGenerate.readiness.qualitySet')}</p>
-            </div>
-          </div>
-
-          {/* Recent outputs (placeholder) */}
-          <div className="bg-brand-card rounded-lg border border-brand-border p-4">
-            <h3 className="text-white font-semibold mb-3">{t('aiGenerate.recentOutputs.title')}</h3>
-            <p className="text-brand-muted text-sm">{t('aiGenerate.recentOutputs.empty')}</p>
-          </div>
-
           {/* Tips card */}
           <div className="bg-brand-card rounded-lg border border-brand-border p-4">
             <h3 className="text-white font-semibold mb-3">{t('aiGenerate.tips.title')}</h3>
@@ -245,6 +245,15 @@ export default function AiGeneratePage() {
           </div>
         </div>
       </div>
+
+      {/* Generate modal */}
+      <GenerateModal
+        isOpen={batch.isGenerating}
+        isComplete={batch.isComplete}
+        onClose={() => batch.reset()}
+        batchIndex={batch.currentIndex}
+        batchTotal={batch.totalCount}
+      />
 
       {/* Add to App modal */}
       <AddToAppModal

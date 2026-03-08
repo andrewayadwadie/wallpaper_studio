@@ -1,7 +1,7 @@
 # API Contracts: AI Image Generation Enhanced UI
 
 **Feature**: 004-ai-generate-enhanced
-**Date**: 2026-03-08
+**Date**: 2026-03-08 (updated with reference image endpoint)
 
 ---
 
@@ -11,26 +11,30 @@
 
 **Auth**: Required (Bearer token)
 
-**Request Body** (unchanged schema):
+**Request Body** (updated — added optional referenceId):
 ```json
 {
   "prompt": "string (1-500 chars, required)",
-  "style": "string (enum, required)",
+  "style": "string (enum of 37 styles, required)",
   "size": "string (enum, required)",
   "provider": "string (enum, required)",
-  "category": "string (UUID, optional)"
+  "category": "string (UUID, optional)",
+  "referenceId": "string (UUID, optional — from reference-upload endpoint)",
+  "influenceType": "string (enum: colorPalette|composition|style|all, optional — required if referenceId)",
+  "strength": "string (enum: low|medium|high, optional — default medium)"
 }
 ```
 
-**Style Enum Change** (backend update):
-- Before: `minimalist | abstract | nature | dark | neon | vintage`
-- After: `cinematic | anime | abstract | nature | cosmic | dark | neon | watercolor | urban | minimal | pastel | cyberpunk`
+**Style Enum** (37 styles):
+`cinematic | anime | abstract | nature | cosmic | dark | neon | watercolor | urban | minimal | pastel | cyberpunk | islamic-geometric | japanese-ukiyo-e | ancient-egypt | bauhaus | mandala | art-nouveau | expressionism | surrealism | renaissance | risograph | biopunk | wireframe | astrophotography | quantum | glitch-art | dark-forest | oceanpunk | primordial-earth | wabi-sabi | glassmorphism | liquid-chrome | lofi | tarot | vaporwave`
 
 **Behavior Change**: The provider now enriches the prompt with:
-1. Quality/wallpaper suffix: `"no text, no UI elements, full bleed image, suitable for mobile wallpaper, high quality"`
-2. Negative keywords: `"Avoid: faces, text, watermark, logo, UI elements, blurry, low quality, distorted, cropped."`
+1. Reference image description (if referenceId provided): extracted via Gemini multimodal, filtered by influenceType, weighted by strength
+2. Style keyword: `"style: {style}"`
+3. Negative keywords: `"Avoid: faces, text, watermark, logo, UI elements, blurry, low quality, distorted, cropped."`
+4. Wallpaper suffix: `"no text, no UI elements, full bleed image, suitable for mobile wallpaper, high quality"`
 
-**Note**: The frontend composes the prompt before sending. The `prompt` field arriving at the API already contains audience tags, color palette, text overlay, quality tier suffix, and seed metadata. The backend adds only the provider-level enrichment listed above.
+**Note**: The frontend composes the prompt before sending. The `prompt` field arriving at the API already contains audience tags, color palette, text overlay, quality tier suffix, and seed metadata. The backend adds provider-level enrichment and reference image description.
 
 **Response** (unchanged):
 ```json
@@ -50,11 +54,96 @@
 }
 ```
 
-**Error Responses** (unchanged):
+**Error Responses**:
 - `400` — Content policy violation (`CONTENT_POLICY`)
 - `422` — Validation failed (invalid style/size/provider)
 - `429` — Quota exceeded (`QUOTA_EXCEEDED`)
 - `502` — AI provider error (`AI_PROVIDER_ERROR`) or upload failed (`UPLOAD_FAILED`)
+
+---
+
+### POST /api/v1/ai/reference-upload (NEW)
+
+**Auth**: Required (Bearer token)
+
+**Request**: `multipart/form-data`
+- `file`: Image file (JPEG, PNG, WebP), max 5 MB
+
+**Validation**:
+- MIME type must be `image/jpeg`, `image/png`, or `image/webp`
+- File size must be <= 5 MB
+- Only one file accepted per request
+
+**Response** (success):
+```json
+{
+  "success": true,
+  "data": {
+    "referenceId": "uuid",
+    "previewUrl": "/api/v1/ai/reference/uuid/preview",
+    "mimeType": "image/jpeg",
+    "size": 1234567
+  },
+  "message": "Reference image uploaded"
+}
+```
+
+**Error Responses**:
+- `400` — Invalid file type or no file provided
+- `413` — File too large (> 5 MB)
+- `500` — Storage error
+
+**Notes**:
+- File stored in temp directory with UUID filename
+- Auto-cleanup after 1 hour or after generation completes
+- The returned `referenceId` is passed to `POST /generate` to trigger multimodal processing
+
+---
+
+### POST /api/v1/ai/reference-url (NEW)
+
+**Auth**: Required (Bearer token)
+
+**Request Body**:
+```json
+{
+  "url": "string (valid image URL, required)"
+}
+```
+
+**Validation**:
+- URL must be a valid HTTP/HTTPS URL
+- URL must point to an image (validated by content-type header check)
+
+**Response** (success):
+```json
+{
+  "success": true,
+  "data": {
+    "referenceId": "uuid",
+    "previewUrl": "string (the original URL)",
+    "mimeType": "image/jpeg",
+    "size": null
+  },
+  "message": "Reference URL accepted"
+}
+```
+
+**Error Responses**:
+- `400` — Invalid URL or not an image
+- `502` — URL unreachable
+
+**Notes**:
+- Backend fetches the image during generation (not at upload time)
+- The URL is stored temporarily alongside the referenceId
+
+---
+
+### GET /api/v1/ai/reference/:id/preview (NEW)
+
+**Auth**: Required
+
+**Response**: Raw image bytes with appropriate Content-Type header. Used by frontend for thumbnail display of uploaded files.
 
 ---
 
@@ -77,11 +166,7 @@
 }
 ```
 
-**Frontend Usage Change**: Previously displayed as a simple warning. Now drives:
-- Stats row "Credits Used" card
-- Quota progress bar + countdown timer
-- Readiness checklist "sufficient credits" check
-- Batch pre-check: `remaining >= batchCount`
+**Frontend Usage**: Drives stats row, quota bar, batch pre-check.
 
 ---
 
@@ -98,17 +183,7 @@
 {
   "success": true,
   "data": {
-    "items": [
-      {
-        "id": "uuid",
-        "cloudinaryUrl": "https://...",
-        "prompt": "string",
-        "style": "string",
-        "size": "string",
-        "provider": "gemini",
-        "createdAt": "ISO-8601"
-      }
-    ],
+    "items": [...],
     "total": 42,
     "page": 1,
     "limit": 20
@@ -117,9 +192,7 @@
 }
 ```
 
-**Frontend Usage Change**: Previously used only for the full history panel. Now also drives:
-- Stats row "Total Generated" card (`total` field)
-- Recent Outputs mini gallery (first 6 items from page 1)
+**Frontend Usage**: Stats row "Total Generated" card.
 
 ---
 
@@ -127,23 +200,15 @@
 
 **Auth**: Required
 
-**Response Change**:
+**Response** (updated — 37 styles with emoji and category):
 ```json
 {
   "success": true,
   "data": [
-    { "id": "cinematic", "label": "Cinematic" },
-    { "id": "anime", "label": "Anime" },
-    { "id": "abstract", "label": "Abstract" },
-    { "id": "nature", "label": "Nature" },
-    { "id": "cosmic", "label": "Cosmic" },
-    { "id": "dark", "label": "Dark" },
-    { "id": "neon", "label": "Neon" },
-    { "id": "watercolor", "label": "Watercolor" },
-    { "id": "urban", "label": "Urban" },
-    { "id": "minimal", "label": "Minimal" },
-    { "id": "pastel", "label": "Pastel" },
-    { "id": "cyberpunk", "label": "Cyberpunk" }
+    { "id": "cinematic", "label": "Cinematic", "emoji": "🎬", "category": "original" },
+    { "id": "anime", "label": "Anime", "emoji": "🌸", "category": "original" },
+    { "id": "islamic-geometric", "label": "Islamic Geometric", "emoji": "🕌", "category": "cultural" },
+    ...
   ],
   "message": "Styles retrieved"
 }
@@ -154,46 +219,20 @@
 ### GET /api/v1/ai/sizes
 
 **Auth**: Required
-
-**Response** (unchanged — 4 sizes remain the same):
-```json
-{
-  "success": true,
-  "data": [
-    { "id": "1080x1920", "label": "Portrait", "width": 1080, "height": 1920, "aspectRatio": "9:16" },
-    { "id": "1080x1080", "label": "Square", "width": 1080, "height": 1080, "aspectRatio": "1:1" },
-    { "id": "1920x1080", "label": "Landscape", "width": 1920, "height": 1080, "aspectRatio": "16:9" },
-    { "id": "2160x3840", "label": "4K", "width": 2160, "height": 3840, "aspectRatio": "9:16" }
-  ],
-  "message": "Sizes retrieved"
-}
-```
+**Response**: Unchanged (4 sizes).
 
 ---
 
 ### GET /api/v1/ai/providers
 
 **Auth**: Required
-
-**Response** (unchanged):
-```json
-{
-  "success": true,
-  "data": [
-    { "id": "gemini", "label": "Gemini Pro", "available": true },
-    { "id": "nanoBanana", "label": "Nano Banana 2", "available": false }
-  ],
-  "message": "Providers retrieved"
-}
-```
+**Response**: Unchanged (gemini + nanoBanana stub).
 
 ---
 
 ## Frontend-Only Contracts (no API involvement)
 
 ### Prompt Composition Contract
-
-The frontend builds the final prompt string from form state before calling `POST /generate`:
 
 ```typescript
 function buildEnrichedPrompt(form: GenerationFormState): string {
@@ -232,13 +271,11 @@ function buildEnrichedPrompt(form: GenerationFormState): string {
 
 ### AI Enhance Contract
 
-When "AI Enhance" button is clicked on a non-empty prompt:
-
 ```typescript
 const AI_ENHANCE_SUFFIX = ', professional wallpaper photography, masterful composition, stunning visual impact, award-winning digital art'
 ```
 
-Append `AI_ENHANCE_SUFFIX` to existing prompt text (respecting 500-char limit — truncate suffix if needed).
+Append to existing prompt (respecting 500-char limit).
 
 ### Device Preset Mapping
 

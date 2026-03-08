@@ -1,68 +1,82 @@
 import { useTranslation } from 'react-i18next'
-import { useForm, Controller } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
 import { Loader2 } from 'lucide-react'
+import { PromptInput } from './PromptInput'
 import { StyleSelector } from './StyleSelector'
-import { SizeSelector } from './SizeSelector'
+import { AspectRatioPicker } from './AspectRatioPicker'
+import { BatchSelector } from './BatchSelector'
+import { QualitySelector } from './QualitySelector'
+import { AudienceSelector } from './AudienceSelector'
+import { AdvancedOptions } from './AdvancedOptions'
+import { TextOverlayControl } from './TextOverlayControl'
+import { SeedControl } from './SeedControl'
+import { ColorPaletteControl } from './ColorPaletteControl'
+import { ReferenceImageControl } from './ReferenceImageControl'
 import { ProviderToggle } from './ProviderToggle'
 import { Skeleton } from '@/shared/components/Skeleton'
-import type { StyleItem, SizeItem, ProviderItem, QuotaData } from '../api/aiApi'
+import type { StyleItem, ProviderItem, QuotaData } from '../api/aiApi'
 
-const formSchema = z.object({
-  prompt: z.string().min(1, 'validation.promptRequired').max(500),
-  style: z.string().min(1, 'validation.styleRequired'),
-  size: z.string().min(1, 'validation.sizeRequired'),
-  provider: z.string().min(1, 'validation.providerRequired'),
-  category: z.string().optional(),
-})
-
-export type GenerationFormValues = z.infer<typeof formSchema>
+export interface GenerationFormValues {
+  prompt: string
+  style: string
+  size: string
+  provider: string
+  category?: string
+  quality?: 'standard' | 'high' | 'ultra'
+  audience?: string
+  batchCount?: number
+  colorPalette?: string[]
+  textOverlay?: {
+    enabled: boolean
+    text: string
+    position: 'top' | 'center' | 'bottom'
+    style: 'minimal' | 'bold' | 'elegant' | 'neon'
+  }
+  seed?: {
+    value: number | null
+    locked: boolean
+  }
+  referenceId?: string
+  influenceType?: string
+  strength?: string
+}
 
 interface GenerationFormProps {
   styles: StyleItem[]
-  sizes: SizeItem[]
   providers: ProviderItem[]
   categories: { id: string; name: string }[]
   quota: QuotaData | undefined
   isLoadingOptions: boolean
   isGenerating: boolean
   onSubmit: (values: GenerationFormValues) => void
-  defaultValues?: Partial<GenerationFormValues>
+  formValues: GenerationFormValues
+  onFormChange: (values: Partial<GenerationFormValues>) => void
 }
 
 export function GenerationForm({
   styles,
-  sizes,
   providers,
   categories,
   quota,
   isLoadingOptions,
   isGenerating,
   onSubmit,
-  defaultValues,
+  formValues,
+  onFormChange,
 }: GenerationFormProps) {
   const { t } = useTranslation()
 
-  const {
-    register,
-    handleSubmit,
-    control,
-    watch,
-    formState: { errors },
-  } = useForm<GenerationFormValues>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      provider: providers.find((p) => p.available)?.id ?? 'gemini',
-      ...defaultValues,
-    },
-  })
-
-  const promptValue = watch('prompt') ?? ''
   const quotaExceeded = quota ? quota.remaining === 0 : false
+  const batchCount = formValues.batchCount ?? 1
+  const insufficientCredits = quota ? batchCount > quota.remaining : false
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!formValues.prompt || !formValues.style || !formValues.size) return
+    onSubmit(formValues)
+  }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+    <form onSubmit={handleSubmit} className="space-y-5">
       {/* Quota warning */}
       {quota && quota.warning && !quotaExceeded && (
         <div className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 px-4 py-3">
@@ -78,71 +92,66 @@ export function GenerationForm({
       )}
 
       {/* Prompt */}
-      <div>
-        <label className="block text-sm font-medium text-white mb-1.5">
-          {t('aiGenerate.form.promptLabel')}
-        </label>
-        <textarea
-          {...register('prompt')}
-          rows={4}
-          placeholder={t('aiGenerate.form.promptPlaceholder')}
-          className="w-full px-4 py-3 rounded-lg bg-brand-sidebar border border-brand-border text-white placeholder:text-brand-muted text-sm resize-none focus:outline-none focus:border-brand-cyan/50 transition-colors"
-        />
-        <div className="flex justify-between mt-1">
-          {errors.prompt ? (
-            <p className="text-xs text-red-400">{t(`aiGenerate.${errors.prompt.message}`)}</p>
-          ) : (
-            <span />
-          )}
-          <p className="text-xs text-brand-muted">
-            {t('aiGenerate.form.promptHint', { count: promptValue.length })}
-          </p>
-        </div>
-      </div>
+      <PromptInput
+        value={formValues.prompt ?? ''}
+        onChange={(prompt) => onFormChange({ prompt })}
+      />
 
       {/* Style */}
-      <div>
-        <label className="block text-sm font-medium text-white mb-1.5">
-          {t('aiGenerate.form.styleLabel')}
-        </label>
-        <Controller
-          name="style"
-          control={control}
-          render={({ field }) => (
-            <StyleSelector
-              value={field.value}
-              onChange={field.onChange}
-              styles={styles}
-              isLoading={isLoadingOptions}
-            />
-          )}
-        />
-        {errors.style && (
-          <p className="text-xs text-red-400 mt-1">{t(`aiGenerate.${errors.style.message}`)}</p>
-        )}
-      </div>
+      <StyleSelector
+        value={formValues.style ?? ''}
+        onChange={(style) => onFormChange({ style })}
+        styles={styles}
+        isLoading={isLoadingOptions}
+      />
 
-      {/* Size */}
-      <div>
-        <label className="block text-sm font-medium text-white mb-1.5">
-          {t('aiGenerate.form.sizeLabel')}
-        </label>
-        <Controller
-          name="size"
-          control={control}
-          render={({ field }) => (
-            <SizeSelector
-              value={field.value}
-              onChange={field.onChange}
-              sizes={sizes}
-              isLoading={isLoadingOptions}
-            />
-          )}
+      {/* Aspect Ratio / Size */}
+      <AspectRatioPicker
+        value={formValues.size ?? '1080x1920'}
+        onChange={(size) => onFormChange({ size })}
+      />
+
+      {/* Quality */}
+      <QualitySelector
+        value={formValues.quality ?? 'high'}
+        onChange={(quality) => onFormChange({ quality })}
+      />
+
+      {/* Batch */}
+      <BatchSelector
+        value={formValues.batchCount ?? 1}
+        onChange={(batchCount) => onFormChange({ batchCount })}
+        remaining={quota?.remaining}
+      />
+
+      {/* Audience */}
+      <AudienceSelector
+        value={formValues.audience ?? 'general'}
+        onChange={(audience) => onFormChange({ audience })}
+      />
+
+      {/* Advanced Options */}
+      <AdvancedOptions>
+        <TextOverlayControl
+          value={formValues.textOverlay ?? { enabled: false, text: '', position: 'bottom', style: 'minimal' }}
+          onChange={(textOverlay) => onFormChange({ textOverlay })}
         />
-        {errors.size && (
-          <p className="text-xs text-red-400 mt-1">{t(`aiGenerate.${errors.size.message}`)}</p>
-        )}
-      </div>
+        <SeedControl
+          value={formValues.seed ?? { value: null, locked: false }}
+          onChange={(seed) => onFormChange({ seed })}
+        />
+        <ColorPaletteControl
+          colors={formValues.colorPalette ?? []}
+          onChange={(colorPalette) => onFormChange({ colorPalette })}
+        />
+        <ReferenceImageControl
+          onReferenceChange={(data) => onFormChange({
+            referenceId: data.referenceId,
+            influenceType: data.influenceType,
+            strength: data.strength,
+          })}
+        />
+      </AdvancedOptions>
 
       {/* Provider */}
       <div>
@@ -152,27 +161,22 @@ export function GenerationForm({
         {isLoadingOptions ? (
           <Skeleton className="h-10 w-full rounded-lg" />
         ) : (
-          <Controller
-            name="provider"
-            control={control}
-            render={({ field }) => (
-              <ProviderToggle
-                value={field.value}
-                onChange={field.onChange}
-                providers={providers}
-              />
-            )}
+          <ProviderToggle
+            value={formValues.provider ?? 'gemini'}
+            onChange={(provider) => onFormChange({ provider })}
+            providers={providers}
           />
         )}
       </div>
 
-      {/* Category */}
+      {/* Category (optional — for saving to app) */}
       <div>
         <label className="block text-sm font-medium text-white mb-1.5">
           {t('aiGenerate.form.categoryLabel')}
         </label>
         <select
-          {...register('category')}
+          value={formValues.category ?? ''}
+          onChange={(e) => onFormChange({ category: e.target.value || undefined })}
           className="w-full px-4 py-2.5 rounded-lg bg-brand-sidebar border border-brand-border text-white text-sm focus:outline-none focus:border-brand-cyan/50 transition-colors"
         >
           <option value="">{t('aiGenerate.form.noCategoryOption')}</option>
@@ -187,7 +191,7 @@ export function GenerationForm({
       {/* Submit */}
       <button
         type="submit"
-        disabled={isGenerating || quotaExceeded}
+        disabled={isGenerating || quotaExceeded || insufficientCredits || !formValues.prompt || !formValues.style}
         className="w-full py-3 px-6 rounded-lg bg-brand-cyan text-brand-bg font-semibold text-sm flex items-center justify-center gap-2 hover:bg-brand-cyan/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
       >
         {isGenerating && <Loader2 className="w-4 h-4 animate-spin" />}

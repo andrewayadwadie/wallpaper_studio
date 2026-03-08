@@ -1,6 +1,7 @@
-import { GoogleGenAI } from '@google/genai'
+import { GoogleGenAI, createPartFromBase64 } from '@google/genai'
 import { AppError } from '../../../shared/errors/AppError.js'
 import { env } from '../../../shared/config/env.js'
+import { logger } from '../../../shared/utils/logger.js'
 import type { ImageGenerationProvider, GenerateParams, GenerateResult } from './provider.interface.js'
 
 export class GeminiProvider implements ImageGenerationProvider {
@@ -63,6 +64,51 @@ export class GeminiProvider implements ImageGenerationProvider {
     return {
       base64Image: part.inlineData.data,
       mimeType: (part.inlineData.mimeType as string) ?? 'image/png',
+    }
+  }
+
+  /**
+   * Describe an image using Gemini multimodal (gemini-2.5-flash).
+   * Returns a text description of the image's style, colors, composition, and mood.
+   */
+  async describeImage(imageBuffer: Buffer, mimeType: string): Promise<string | null> {
+    // DEV MOCK
+    if (process.env['GEMINI_DEV_MOCK'] === 'true') {
+      return 'Warm sunset color palette with orange, gold, and deep purple tones. Dramatic composition with horizon line at lower third. Atmospheric style with soft gradients and ambient lighting. Peaceful and contemplative mood.'
+    }
+
+    try {
+      const base64 = imageBuffer.toString('base64')
+      const imagePart = createPartFromBase64(base64, mimeType)
+
+      const response = await this.ai.models.generateContent({
+        model: 'gemini-2.5-flash',
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              imagePart,
+              {
+                text: 'Analyze this image and provide a concise description covering: 1) Color palette (dominant colors, tones, warmth), 2) Composition (layout, perspective, depth, focal points), 3) Style (artistic technique, texture, rendering), 4) Mood/atmosphere. Keep it under 200 words. Focus on visual characteristics useful for recreating a similar wallpaper.',
+              },
+            ],
+          },
+        ],
+      })
+
+      const text = response.candidates?.[0]?.content?.parts?.[0]?.text
+      if (!text) {
+        logger.warn({ msg: 'Gemini multimodal returned no text description' })
+        return null
+      }
+
+      return text
+    } catch (err) {
+      logger.error({
+        msg: 'Gemini describeImage failed',
+        error: err instanceof Error ? err.message : String(err),
+      })
+      return null
     }
   }
 }
