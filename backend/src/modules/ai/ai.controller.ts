@@ -168,6 +168,9 @@ export const aiController = {
     if (!assignment) {
       return reply.status(404).send({ success: false, data: null, message: 'Generated image not found' })
     }
+    if (assignment === 'DUPLICATE') {
+      return reply.status(409).send({ success: false, data: null, message: 'Image already assigned to this category' })
+    }
 
     return reply.status(201).send({
       success: true,

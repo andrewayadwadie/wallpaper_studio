@@ -1,4 +1,4 @@
-import { PrismaClient, Provider } from '@prisma/client'
+import { PrismaClient, Provider, Prisma } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
@@ -57,20 +57,27 @@ export const aiRepository = {
     // Use "ai-{id}" as synthetic unsplashId (max 50 chars, UUID is 36 + "ai-" = 39)
     const unsplashId = `ai-${image.id}`
 
-    return prisma.imageAssignment.create({
-      data: {
-        unsplashId,
-        imageUrl: image.cloudinaryUrl,
-        thumbUrl: image.cloudinaryUrl,
-        photographerName: 'AI Generated',
-        photographerUrl: 'https://cloudinary.com',
-        description: image.prompt.slice(0, 1000),
-        width,
-        height,
-        isTopRated,
-        categoryId,
-        assignedById: userId,
-      },
-    })
+    try {
+      return await prisma.imageAssignment.create({
+        data: {
+          unsplashId,
+          imageUrl: image.cloudinaryUrl,
+          thumbUrl: image.cloudinaryUrl,
+          photographerName: 'AI Generated',
+          photographerUrl: 'https://cloudinary.com',
+          description: image.prompt.slice(0, 1000),
+          width,
+          height,
+          isTopRated,
+          categoryId,
+          assignedById: userId,
+        },
+      })
+    } catch (err) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+        return 'DUPLICATE' as const
+      }
+      throw err
+    }
   },
 }
