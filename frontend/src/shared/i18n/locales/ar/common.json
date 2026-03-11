@@ -98,6 +98,76 @@
       "noCategories": "لا فئات — أضف فئة إلى هذا التطبيق أولاً"
     }
   },
+  "manage": {
+    "pageTitle": "التطبيقات والفئات",
+    "pageSubtitle": "أدر التطبيقات والفئات وصورها",
+    "noAppSelected": "اختر تطبيقاً لعرض فئاته",
+    "app": {
+      "addNew": "إضافة تطبيق جديد",
+      "editApp": "تعديل التطبيق",
+      "deleteApp": "حذف التطبيق",
+      "deleteAppConfirm": "سيؤدي هذا إلى حذف التطبيق وجميع فئاته وصوره نهائياً.",
+      "deleteAppConfirmWithCount": "سيؤدي هذا إلى حذف {{categories}} فئة و {{images}} صورة نهائياً.",
+      "platform": {
+        "android": "أندرويد",
+        "ios": "iOS",
+        "both": "أندرويد و iOS"
+      },
+      "categories": "{{count}} فئات",
+      "form": {
+        "name": "اسم التطبيق",
+        "namePlaceholder": "أدخل اسم التطبيق",
+        "description": "الوصف",
+        "descriptionPlaceholder": "وصف اختياري",
+        "platform": "المنصة",
+        "platformPlaceholder": "اختر المنصة"
+      },
+      "errors": {
+        "duplicateName": "يوجد تطبيق بهذا الاسم بالفعل"
+      }
+    },
+    "category": {
+      "addNew": "إضافة فئة",
+      "editCategory": "تعديل الفئة",
+      "deleteCategory": "حذف الفئة",
+      "deleteConfirmWithImages": "سيؤدي هذا إلى حذف هذه الفئة و {{count}} صورة نهائياً.",
+      "deleteConfirmEmpty": "سيؤدي هذا إلى حذف هذه الفئة الفارغة نهائياً.",
+      "images": "{{count}} صور",
+      "form": {
+        "name": "اسم الفئة",
+        "namePlaceholder": "أدخل اسم الفئة",
+        "displayOrder": "ترتيب العرض"
+      },
+      "errors": {
+        "duplicateName": "توجد فئة بهذا الاسم في هذا التطبيق بالفعل"
+      }
+    },
+    "image": {
+      "topRated": "الأعلى تقييماً",
+      "edit": "تعديل الصورة",
+      "delete": "حذف الصورة",
+      "move": "نقل إلى فئة",
+      "photographer": "صورة بواسطة {{name}}",
+      "loadMore": "تحميل المزيد",
+      "noImages": "لا توجد صور في هذه الفئة بعد",
+      "editImage": "تعديل الصورة",
+      "deleteConfirm": "سيؤدي هذا إلى إزالة الصورة من هذه الفئة نهائياً.",
+      "form": {
+        "topRated": "تحديد كأعلى تقييماً",
+        "targetCategory": "نقل إلى فئة"
+      },
+      "errors": {
+        "crossAppMove": "لا يمكن نقل الصورة إلى فئة في تطبيق مختلف",
+        "duplicateAssignment": "هذه الصورة مضافة بالفعل إلى الفئة المستهدفة"
+      }
+    },
+    "confirm": {
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "save": "حفظ",
+      "create": "إنشاء"
+    }
+  },
   "aiGenerate": {
     "pageTitle": "توليد الصور بالذكاء الاصطناعي",
     "form": {
@@ -116,7 +186,8 @@
       "generating": "جارٍ التوليد...",
       "regenerate": "إعادة التوليد",
       "download": "تنزيل",
-      "addToApp": "إضافة إلى التطبيق"
+      "addToApp": "إضافة إلى التطبيق",
+      "backToGenerate": "العودة إلى التوليد"
     },
     "preview": {
       "title": "الصورة المولّدة",

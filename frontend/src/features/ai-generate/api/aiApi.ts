@@ -115,18 +115,18 @@ const aiApi = {
   },
 
   async getApps(): Promise<{ id: string; name: string }[]> {
-    const { data } = await api.get<{ success: boolean; data: { id: string; name: string }[] }>(
+    const { data } = await api.get<{ success: boolean; data: { apps: { id: string; name: string }[] } }>(
       '/api/v1/apps',
     )
-    return data.data
+    return data.data.apps
   },
 
-  async getCategories(): Promise<{ id: string; name: string }[]> {
+  async getCategoriesForApp(appId: string): Promise<{ id: string; name: string }[]> {
     const { data } = await api.get<{
       success: boolean
-      data: { id: string; name: string }[]
-    }>('/api/v1/categories')
-    return data.data
+      data: { categories: { id: string; name: string }[] }
+    }>(`/api/v1/apps/${appId}/categories`)
+    return data.data.categories
   },
 }
 

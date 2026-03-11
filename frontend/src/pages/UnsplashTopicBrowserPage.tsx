@@ -40,30 +40,21 @@ export default function UnsplashTopicBrowserPage() {
   const topicPhotos = usePhotosByTopic(mode === 'topic' ? selectedTopicId : null)
   const searchResults = useUnsplashSearch(mode === 'search' ? searchQuery : '')
 
-  const handleTopicSelect = useCallback(
-    (topicId: string) => {
-      setSelectedTopicId(topicId)
-      setMode('topic')
-      setSearchQuery('')
-      topicPhotos.reset()
-    },
-    [topicPhotos],
-  )
+  const handleTopicSelect = useCallback((topicId: string) => {
+    setSelectedTopicId(topicId)
+    setMode('topic')
+    setSearchQuery('')
+  }, [])
 
-  const handleSearch = useCallback(
-    (query: string) => {
-      setSearchQuery(query)
-      setMode('search')
-      searchResults.reset()
-    },
-    [searchResults],
-  )
+  const handleSearch = useCallback((query: string) => {
+    setSearchQuery(query)
+    setMode('search')
+  }, [])
 
   const handleSearchClear = useCallback(() => {
     setSearchQuery('')
     setMode('topic')
-    searchResults.reset()
-  }, [searchResults])
+  }, [])
 
   const handlePhotoClick = useCallback((photo: UnsplashPhoto) => {
     setSelectedPhotoId(photo.id)

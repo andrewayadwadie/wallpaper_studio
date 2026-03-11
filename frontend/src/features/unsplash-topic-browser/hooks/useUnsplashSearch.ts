@@ -7,16 +7,18 @@ export function useUnsplashSearch(query: string) {
   const [accumulatedPhotos, setAccumulatedPhotos] = useState<UnsplashPhoto[]>([])
   const [totalPages, setTotalPages] = useState(0)
 
+  // Reset accumulated state whenever the search query changes
+  useEffect(() => {
+    setPage(1)
+    setAccumulatedPhotos([])
+    setTotalPages(0)
+  }, [query])
+
   const { data, isFetching, isError, error } = useQuery({
     queryKey: ['unsplash-search', query, page],
-    queryFn: async () => {
-      if (!query.trim()) {
-        return { photos: [] as UnsplashPhoto[], total: 0, totalPages: 0, page: 1, perPage: 20 }
-      }
-      return searchPhotos(query, page)
-    },
+    queryFn: () => searchPhotos(query, page),
     enabled: !!query.trim(),
-    staleTime: 3 * 60 * 1000,
+    staleTime: 0,
   })
 
   // TanStack Query v5: onSuccess removed — accumulate results via useEffect

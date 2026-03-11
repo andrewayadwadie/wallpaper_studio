@@ -1,8 +1,9 @@
 import { useState, useMemo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Download, PlusSquare, History } from 'lucide-react'
+import { Download, PlusSquare, History, ArrowLeft } from 'lucide-react'
 import { GenerationForm, type GenerationFormValues } from '@/features/ai-generate/components/GenerationForm'
 import { GeneratedImagePreview } from '@/features/ai-generate/components/GeneratedImagePreview'
+import { GenerationHistory } from '@/features/ai-generate/components/GenerationHistory'
 import { AddToAppModal } from '@/features/ai-generate/components/AddToAppModal'
 import { GenerateModal } from '@/features/ai-generate/components/GenerateModal'
 import { StatsRow } from '@/features/ai-generate/components/StatsRow'
@@ -39,6 +40,7 @@ export default function AiGeneratePage() {
   const { t } = useTranslation()
   const [generatedImage, setGeneratedImage] = useState<GeneratedImageData | null>(null)
   const [formValues, setFormValues] = useState<GenerationFormValues>(DEFAULT_FORM)
+  const [showHistory, setShowHistory] = useState(false)
   const [isAddToAppOpen, setIsAddToAppOpen] = useState(false)
   const [addToAppImageId, setAddToAppImageId] = useState('')
   const [successMessage, setSuccessMessage] = useState('')
@@ -115,11 +117,11 @@ export default function AiGeneratePage() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-white">{t('aiGenerate.pageTitle')}</h1>
         <button
-          onClick={() => setGeneratedImage(null)}
+          onClick={() => setShowHistory((h) => !h)}
           className="flex items-center gap-2 px-4 py-2 rounded-lg border border-brand-border text-brand-muted hover:text-white hover:border-white/20 text-sm transition-colors"
         >
-          <History className="w-4 h-4" />
-          {t('aiGenerate.history.title')}
+          {showHistory ? <ArrowLeft className="w-4 h-4" /> : <History className="w-4 h-4" />}
+          {showHistory ? t('aiGenerate.buttons.backToGenerate') : t('aiGenerate.history.title')}
         </button>
       </div>
 
@@ -149,8 +151,16 @@ export default function AiGeneratePage() {
       {/* Quota bar */}
       {quota && <QuotaBar quota={quota} />}
 
+      {/* History view */}
+      {showHistory && (
+        <GenerationHistory
+          onAddToApp={handleAddToApp}
+          onDownload={handleDownload}
+        />
+      )}
+
       {/* Main content: form + sidebar */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {!showHistory && <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left: Form */}
         <div className="lg:col-span-2">
           <div className="bg-brand-card rounded-2xl border border-brand-border p-6">
@@ -244,7 +254,7 @@ export default function AiGeneratePage() {
             </div>
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Generate modal */}
       <GenerateModal

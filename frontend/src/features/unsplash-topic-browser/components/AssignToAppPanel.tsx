@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery } from '@tanstack/react-query'
 import { fetchApps, type AppWithCategories } from '../api/unsplashTopicApi'
+import { listCategories } from '@/features/apps-management/api/appsManagementApi'
 import { useAssignImage } from '../hooks/useAssignImage'
 import type { UnsplashPhoto } from '../api/unsplashTopicApi'
 
@@ -22,8 +23,13 @@ export function AssignToAppPanel({ photo, onSuccess }: AssignToAppPanelProps) {
     staleTime: 5 * 60 * 1000,
   })
 
-  const selectedApp = apps.find((a) => a.id === selectedAppId)
-  const categories = selectedApp?.categories ?? []
+  const { data: categoriesData = [] } = useQuery({
+    queryKey: ['categories', selectedAppId],
+    queryFn: () => listCategories(selectedAppId),
+    enabled: !!selectedAppId,
+    staleTime: 5 * 60 * 1000,
+  })
+  const categories = categoriesData
 
   const { mutate, isPending, isDuplicate, isError } = useAssignImage()
 

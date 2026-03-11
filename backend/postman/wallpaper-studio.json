@@ -623,6 +623,453 @@
       ]
     },
     {
+      "name": "Apps CRUD",
+      "item": [
+        {
+          "name": "POST Create App",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Nature App\",\"description\":\"Beautiful nature wallpapers\",\"platform\":\"both\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET List Apps",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps"
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET Single App",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                ":id"
+              ]
+            },
+            "variable": [
+              {
+                "key": "id",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PATCH Update App",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Updated Nature App\",\"platform\":\"ios\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                ":id"
+              ]
+            },
+            "variable": [
+              {
+                "key": "id",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE Delete App",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                ":id"
+              ]
+            },
+            "variable": [
+              {
+                "key": "id",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories CRUD",
+      "item": [
+        {
+          "name": "POST Create Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Forests\",\"displayOrder\":1}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/:appId/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                ":appId",
+                "categories"
+              ]
+            },
+            "variable": [
+              {
+                "key": "appId",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "name": "GET List Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/:appId/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                ":appId",
+                "categories"
+              ]
+            },
+            "variable": [
+              {
+                "key": "appId",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PATCH Update Category",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Forests 2.0\",\"displayOrder\":2}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/:appId/categories/:categoryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                ":appId",
+                "categories",
+                ":categoryId"
+              ]
+            },
+            "variable": [
+              {
+                "key": "appId",
+                "value": "",
+                "type": "string"
+              },
+              {
+                "key": "categoryId",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE Delete Category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/:appId/categories/:categoryId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                ":appId",
+                "categories",
+                ":categoryId"
+              ]
+            },
+            "variable": [
+              {
+                "key": "appId",
+                "value": "",
+                "type": "string"
+              },
+              {
+                "key": "categoryId",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "item": [
+        {
+          "name": "GET Category Images",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/:appId/categories/:categoryId/images?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                ":appId",
+                "categories",
+                ":categoryId",
+                "images"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "variable": [
+              {
+                "key": "appId",
+                "value": "",
+                "type": "string"
+              },
+              {
+                "key": "categoryId",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "name": "PATCH Update Image",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"isTopRated\":true,\"categoryId\":\"\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/content/images/:imageId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "content",
+                "images",
+                ":imageId"
+              ]
+            },
+            "variable": [
+              {
+                "key": "imageId",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        {
+          "name": "DELETE Delete Image",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/content/images/:imageId",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "content",
+                "images",
+                ":imageId"
+              ]
+            },
+            "variable": [
+              {
+                "key": "imageId",
+                "value": "",
+                "type": "string"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "Apps",
       "item": [
         {

@@ -33,12 +33,6 @@ export function useAiFormData() {
     staleTime: Infinity,
   })
 
-  const categoriesQuery = useQuery({
-    queryKey: ['categories'],
-    queryFn: () => aiApi.getCategories(),
-    staleTime: 5 * 60 * 1000, // 5 min
-  })
-
   const quotaQuery = useQuery({
     queryKey: ['ai-quota'],
     queryFn: () => aiApi.getQuota(),
@@ -49,12 +43,11 @@ export function useAiFormData() {
     styles: stylesQuery.data ?? [],
     sizes: sizesQuery.data ?? [],
     providers: providersQuery.data ?? [],
-    categories: categoriesQuery.data ?? [],
+    categories: [] as { id: string; name: string }[],
     quota: quotaQuery.data,
     isLoading:
       stylesQuery.isLoading ||
       sizesQuery.isLoading ||
-      providersQuery.isLoading ||
-      categoriesQuery.isLoading,
+      providersQuery.isLoading,
   }
 }

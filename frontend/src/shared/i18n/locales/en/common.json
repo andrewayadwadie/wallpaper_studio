@@ -98,6 +98,76 @@
       "noCategories": "No categories — add a category to this app first"
     }
   },
+  "manage": {
+    "pageTitle": "Apps & Categories",
+    "pageSubtitle": "Manage mobile apps, categories, and their images",
+    "noAppSelected": "Select an app to view its categories",
+    "app": {
+      "addNew": "Add New App",
+      "editApp": "Edit App",
+      "deleteApp": "Delete App",
+      "deleteAppConfirm": "This will permanently delete the app and all its categories and images.",
+      "deleteAppConfirmWithCount": "This will permanently delete {{categories}} categories and {{images}} images.",
+      "platform": {
+        "android": "Android",
+        "ios": "iOS",
+        "both": "Android & iOS"
+      },
+      "categories": "{{count}} categories",
+      "form": {
+        "name": "App Name",
+        "namePlaceholder": "Enter app name",
+        "description": "Description",
+        "descriptionPlaceholder": "Optional description",
+        "platform": "Platform",
+        "platformPlaceholder": "Select platform"
+      },
+      "errors": {
+        "duplicateName": "An app with this name already exists"
+      }
+    },
+    "category": {
+      "addNew": "Add Category",
+      "editCategory": "Edit Category",
+      "deleteCategory": "Delete Category",
+      "deleteConfirmWithImages": "This will permanently delete this category and {{count}} image(s).",
+      "deleteConfirmEmpty": "This will permanently delete this empty category.",
+      "images": "{{count}} images",
+      "form": {
+        "name": "Category Name",
+        "namePlaceholder": "Enter category name",
+        "displayOrder": "Display Order"
+      },
+      "errors": {
+        "duplicateName": "A category with this name already exists in this app"
+      }
+    },
+    "image": {
+      "topRated": "Top Rated",
+      "edit": "Edit Image",
+      "delete": "Delete Image",
+      "move": "Move to Category",
+      "photographer": "Photo by {{name}}",
+      "loadMore": "Load More",
+      "noImages": "No images in this category yet",
+      "editImage": "Edit Image",
+      "deleteConfirm": "This will permanently remove the image from this category.",
+      "form": {
+        "topRated": "Mark as Top Rated",
+        "targetCategory": "Move to Category"
+      },
+      "errors": {
+        "crossAppMove": "Cannot move image to a category in a different app",
+        "duplicateAssignment": "This image is already assigned to the target category"
+      }
+    },
+    "confirm": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "save": "Save",
+      "create": "Create"
+    }
+  },
   "aiGenerate": {
     "pageTitle": "AI Image Generation",
     "form": {
@@ -116,7 +186,8 @@
       "generating": "Generating...",
       "regenerate": "Regenerate",
       "download": "Download",
-      "addToApp": "Add to App"
+      "addToApp": "Add to App",
+      "backToGenerate": "Back to Generate"
     },
     "preview": {
       "title": "Generated Image",

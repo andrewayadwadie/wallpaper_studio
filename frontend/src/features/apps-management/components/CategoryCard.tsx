@@ -1,0 +1,91 @@
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { ChevronDown, ChevronRight, Pencil, Trash2 } from 'lucide-react'
+import { Button } from '@/shared/components/ui/button'
+import { Badge } from '@/shared/components/ui/badge'
+import type { CategorySummary } from '../api/appsManagementApi'
+import { DeleteConfirmDialog } from './DeleteConfirmDialog'
+import { useDeleteCategory } from '../hooks/useDeleteCategory'
+import { ImageGrid } from './ImageGrid'
+
+interface CategoryCardProps {
+  category: CategorySummary
+  appId: string
+  onEdit: () => void
+}
+
+export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
+  const { t } = useTranslation()
+  const [expanded, setExpanded] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
+  const deleteCategory = useDeleteCategory(appId)
+
+  const imageCount = category._count.imageAssignments
+
+  return (
+    <>
+      <div className="rounded-lg border border-white/10 bg-brand-sidebar overflow-hidden">
+        <div className="flex items-center gap-2 p-3">
+          <Button
+            size="icon"
+            variant="ghost"
+            className="h-6 w-6 shrink-0 text-brand-muted"
+            onClick={() => setExpanded((v) => !v)}
+          >
+            {expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+          </Button>
+
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="font-medium text-white text-sm truncate">{category.name}</span>
+              <Badge className="text-[10px] bg-brand-sidebar border-white/10 text-brand-muted shrink-0">
+                #{category.displayOrder}
+              </Badge>
+            </div>
+            <p className="text-xs text-brand-muted mt-0.5">
+              {t('manage.category.images', { count: imageCount })}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0">
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-7 w-7 text-brand-muted hover:text-white"
+              onClick={onEdit}
+            >
+              <Pencil className="h-3.5 w-3.5" />
+            </Button>
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-7 w-7 text-brand-muted hover:text-red-400"
+              onClick={() => setDeleteOpen(true)}
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </Button>
+          </div>
+        </div>
+
+        {expanded && (
+          <div className="border-t border-white/10 px-3 pb-3">
+            <ImageGrid appId={appId} categoryId={category.id} isExpanded={expanded} />
+          </div>
+        )}
+      </div>
+
+      <DeleteConfirmDialog
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        title={t('manage.category.deleteCategory')}
+        description={
+          imageCount > 0
+            ? t('manage.category.deleteConfirmWithImages', { count: imageCount })
+            : t('manage.category.deleteConfirmEmpty')
+        }
+        onConfirm={() => deleteCategory.mutate(category.id, { onSuccess: () => setDeleteOpen(false) })}
+        isLoading={deleteCategory.isPending}
+      />
+    </>
+  )
+}

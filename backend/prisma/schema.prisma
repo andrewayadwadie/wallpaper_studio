@@ -16,6 +16,12 @@ enum Provider {
   NANO_BANANA
 }
 
+enum Platform {
+  ANDROID
+  IOS
+  BOTH
+}
+
 model User {
   id                  String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   email               String            @unique
@@ -55,11 +61,12 @@ model App {
   id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name        String     @db.VarChar(100)
   description String?    @db.VarChar(500)
+  platform    Platform   @default(BOTH)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
   categories  Category[]
 
-  @@index([name])
+  @@unique([name])
   @@map("apps")
 }
 
@@ -67,12 +74,15 @@ model Category {
   id               String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name             String            @db.VarChar(100)
   appId            String            @db.Uuid
+  displayOrder     Int               @default(0)
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
   app              App               @relation(fields: [appId], references: [id], onDelete: Cascade)
   imageAssignments ImageAssignment[]
 
+  @@unique([name, appId])
   @@index([appId])
+  @@index([displayOrder])
   @@map("categories")
 }
 
@@ -113,4 +123,17 @@ model RefreshToken {
   @@index([userId])
   @@index([tokenHash])
   @@map("refresh_tokens")
+}
+
+model AuditLog {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId      String   @db.Uuid
+  action       String   @db.VarChar(100)
+  resourceType String   @db.VarChar(50)
+  resourceId   String   @db.Uuid
+  createdAt    DateTime @default(now())
+
+  @@index([actorId])
+  @@index([createdAt(sort: Desc)])
+  @@map("audit_logs")
 }

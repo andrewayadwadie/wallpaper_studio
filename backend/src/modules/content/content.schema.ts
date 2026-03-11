@@ -14,3 +14,14 @@ export const AssignImageSchema = z.object({
 })
 
 export type AssignImageBody = z.infer<typeof AssignImageSchema>
+
+export const UpdateImageSchema = z
+  .object({
+    isTopRated: z.boolean().optional(),
+    categoryId: z.string().uuid().optional(),
+  })
+  .refine((data) => data.isTopRated !== undefined || data.categoryId !== undefined, {
+    message: 'At least one field (isTopRated or categoryId) is required',
+  })
+
+export type UpdateImageBody = z.infer<typeof UpdateImageSchema>

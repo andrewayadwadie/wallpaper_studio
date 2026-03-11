@@ -13,6 +13,7 @@ const LoginPage = lazy(() => import('@/pages/LoginPage'))
 const DashboardHomePage = lazy(() => import('@/pages/DashboardHomePage'))
 const AiGeneratePage = lazy(() => import('@/pages/AiGeneratePage'))
 const UnsplashTopicBrowserPage = lazy(() => import('@/pages/UnsplashTopicBrowserPage'))
+const AppsManagementPage = lazy(() => import('@/pages/AppsManagementPage').then(m => ({ default: m.AppsManagementPageComponent })))
 const PlaceholderPage = lazy(() => import('@/pages/PlaceholderPage'))
 
 const PageLoader = () => (
@@ -108,7 +109,7 @@ const manageRoute = createRoute({
   path: '/manage',
   component: () => (
     <Suspense fallback={<PageLoader />}>
-      <PlaceholderPage name="Manage Apps" />
+      <AppsManagementPage />
     </Suspense>
   ),
 })

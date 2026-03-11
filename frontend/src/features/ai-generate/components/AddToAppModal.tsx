@@ -25,9 +25,9 @@ export function AddToAppModal({ isOpen, onClose, generatedImageId, onSuccess }: 
   })
 
   const categoriesQuery = useQuery({
-    queryKey: ['categories'],
-    queryFn: () => aiApi.getCategories(),
-    enabled: isOpen,
+    queryKey: ['categories', selectedAppId],
+    queryFn: () => aiApi.getCategoriesForApp(selectedAppId),
+    enabled: isOpen && !!selectedAppId,
   })
 
   const saveMutation = useMutation({
@@ -84,6 +84,7 @@ export function AddToAppModal({ isOpen, onClose, generatedImageId, onSuccess }: 
             value={selectedAppId}
             onChange={(e) => {
               setSelectedAppId(e.target.value)
+              setSelectedCategoryId('')
               setValidationError('')
             }}
             disabled={appsQuery.isLoading}
@@ -109,7 +110,7 @@ export function AddToAppModal({ isOpen, onClose, generatedImageId, onSuccess }: 
           <select
             value={selectedCategoryId}
             onChange={(e) => setSelectedCategoryId(e.target.value)}
-            disabled={categoriesQuery.isLoading}
+            disabled={!selectedAppId || categoriesQuery.isLoading}
             className="w-full px-4 py-2.5 rounded-lg bg-brand-sidebar border border-brand-border text-white text-sm focus:outline-none focus:border-brand-cyan/50 transition-colors"
           >
             <option value="">{t('aiGenerate.addToAppModal.categoryPlaceholder')}</option>
