@@ -1,0 +1,139 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+}
+
+enum Provider {
+  GEMINI
+  NANO_BANANA
+}
+
+enum Platform {
+  ANDROID
+  IOS
+  BOTH
+}
+
+model User {
+  id                  String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email               String            @unique
+  passwordHash        String
+  role                Role              @default(ADMIN)
+  failedLoginAttempts Int               @default(0)
+  lockedUntil         DateTime?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  refreshTokens       RefreshToken[]
+  generatedImages     GeneratedImage[]
+  imageAssignments    ImageAssignment[]
+
+  @@map("users")
+}
+
+model GeneratedImage {
+  id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String   @db.Uuid
+  prompt        String   @db.VarChar(500)
+  style         String   @db.VarChar(100)
+  size          String   @db.VarChar(50)
+  provider      Provider
+  cloudinaryUrl String
+  cloudinaryId  String
+  aspectRatio   String   @db.VarChar(10)
+  createdAt     DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([createdAt(sort: Desc)])
+  @@map("generated_images")
+}
+
+model App {
+  id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String     @db.VarChar(100)
+  description String?    @db.VarChar(500)
+  platform    Platform   @default(BOTH)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  categories  Category[]
+
+  @@unique([name])
+  @@map("apps")
+}
+
+model Category {
+  id               String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name             String            @db.VarChar(100)
+  appId            String            @db.Uuid
+  displayOrder     Int               @default(0)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  app              App               @relation(fields: [appId], references: [id], onDelete: Cascade)
+  imageAssignments ImageAssignment[]
+
+  @@unique([name, appId])
+  @@index([appId])
+  @@index([displayOrder])
+  @@map("categories")
+}
+
+model ImageAssignment {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  unsplashId       String   @db.VarChar(50)
+  imageUrl         String
+  thumbUrl         String
+  photographerName String   @db.VarChar(200)
+  photographerUrl  String
+  description      String?  @db.VarChar(1000)
+  width            Int
+  height           Int
+  isTopRated       Boolean  @default(false)
+  categoryId       String   @db.Uuid
+  assignedById     String   @db.Uuid
+  assignedAt       DateTime @default(now())
+
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  assignedBy User     @relation(fields: [assignedById], references: [id], onDelete: Cascade)
+
+  @@unique([unsplashId, categoryId])
+  @@index([categoryId])
+  @@index([isTopRated])
+  @@index([assignedAt(sort: Desc)])
+  @@map("image_assignments")
+}
+
+model RefreshToken {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tokenHash])
+  @@map("refresh_tokens")
+}
+
+model AuditLog {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorId      String   @db.Uuid
+  action       String   @db.VarChar(100)
+  resourceType String   @db.VarChar(50)
+  resourceId   String   @db.Uuid
+  createdAt    DateTime @default(now())
+
+  @@index([actorId])
+  @@index([createdAt(sort: Desc)])
+  @@map("audit_logs")
+}

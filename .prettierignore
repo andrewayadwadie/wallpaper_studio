@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.yarn/
+.pnp
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.cache/
+coverage/
+.turbo/
+
+# Lock files (prettier should not touch)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+bun.lockb
+
+# Source maps
+*.map
+
+# Minified files
+*.min.js
+*.min.css
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Generated files
+.generate/
+generated/
+
+# Monorepo specific
+backend/prisma/generated/
