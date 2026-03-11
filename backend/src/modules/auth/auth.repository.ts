@@ -53,3 +53,33 @@ export async function revokeAllUserTokens(userId: string): Promise<void> {
     data: { revokedAt: new Date() },
   })
 }
+
+export async function createUser(name: string, email: string, passwordHash: string): Promise<User> {
+  return prisma.user.create({
+    data: { name, email, passwordHash },
+  })
+}
+
+export async function updateUserEmail(userId: string, email: string): Promise<User> {
+  return prisma.user.update({
+    where: { id: userId },
+    data: { email },
+  })
+}
+
+export async function updateUserPassword(userId: string, passwordHash: string): Promise<User> {
+  return prisma.user.update({
+    where: { id: userId },
+    data: { passwordHash },
+  })
+}
+
+export async function deleteUserById(userId: string): Promise<User> {
+  return prisma.user.delete({
+    where: { id: userId },
+  })
+}
+
+export async function findUserById(userId: string): Promise<User | null> {
+  return prisma.user.findUnique({ where: { id: userId } })
+}

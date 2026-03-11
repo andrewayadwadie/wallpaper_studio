@@ -1,0 +1,555 @@
+{
+  "info": {
+    "name": "Wallpaper Studio — Mobile App",
+    "description": "# Wallpaper Studio Mobile App API\n\nRead-only collection for mobile app integration.\n\n## Quick Start\n1. Set accessToken from Admin Login\n2. Run List All Apps → appId auto-captured\n3. Run List App Categories → categoryId auto-captured\n4. Run Get Category Images\n5. Run Get Top-Rated Images\n\n## Response Envelope\n{\"success\":true,\"data\":{...},\"message\":\"OK\"}\n\n## Image Sources\n- unsplash: Unsplash photos with photographer credit\n- ai: AI-generated via Cloudinary\n- upload: Admin device uploads",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "appId",
+      "value": "550e8400-e29b-41d4-a716-446655440001",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "660e8400-e29b-41d4-a716-446655440001",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Apps",
+      "item": [
+        {
+          "name": "GET All Apps",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps?platform=both&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps"
+              ],
+              "query": [
+                {
+                  "key": "platform",
+                  "value": "both"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "## List All Apps\n\nReturns all registered apps with platform and category count.\n\n### Response Fields\n| Field | Type | Description |\n|-------|------|-------------|\n| id | UUID | App identifier |\n| name | string | Display name |\n| platform | enum | ANDROID, IOS, or BOTH |\n| _count.categories | number | Category count |\n\n### Test Script\nSets {{appId}} to first app ID.\n\n### Errors\n- 401: Invalid token"
+          },
+          "description": "Retrieve all apps in the system with optional platform filtering and pagination.\n\n**Purpose**: Get a list of all wallpaper apps for mobile app integration.\n\n**Parameters**:\n- `platform` (optional): Filter by platform: 'android', 'ios', or 'both'\n- `page` (optional): Page number for pagination (default: 1)\n- `limit` (optional): Items per page (default: 20, max: 100)\n\n**Response Codes**:\n- `200 OK`: List of apps returned successfully\n- `400 Bad Request`: Invalid query parameters (e.g., negative page, limit > 100)\n- `500 Internal Server Error`: Database error\n\n**Response Shape**:\n```json\n{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n      \"name\": \"Nature Wallpapers\",\n      \"platform\": \"both\",\n      \"categoryCount\": 3,\n      \"isActive\": true,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    }\n  ],\n  \"message\": \"Apps retrieved successfully\"\n}\n```\n\n**Test Script**: Captures first app's ID into appId environment variable.",
+          "response": [
+            {
+              "name": "Get All Apps Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/apps?platform=both&page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "apps"
+                  ],
+                  "query": [
+                    {
+                      "key": "platform",
+                      "value": "both"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "status": {
+                "code": 200,
+                "name": "OK"
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n      \"name\": \"Nature Wallpapers\",\n      \"platform\": \"both\",\n      \"categoryCount\": 3,\n      \"isActive\": true,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440002\",\n      \"name\": \"Abstract Art\",\n      \"platform\": \"both\",\n      \"categoryCount\": 3,\n      \"isActive\": true,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    }\n  ],\n  \"message\": \"Apps retrieved successfully\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response has correct envelope structure\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response).to.have.property('success');\n    pm.expect(response).to.have.property('data');\n    pm.expect(response).to.have.property('message');\n});\n\npm.test(\"Capture first appId\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response.success).to.eql(true);\n    pm.expect(response.data).to.be.an('array').that.is.not.empty;\n\n    var appId = response.data[0].id;\n    pm.environment.set(\"appId\", appId);\n\n    console.log(\"Captured appId:\", appId);\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Single App",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/{{appId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}"
+              ]
+            }
+          },
+          "description": "Retrieve a single app by ID.\n\n**Purpose**: Get detailed information about a specific app.\n\n**Parameters**:\n- `id` (path): App identifier (UUID)\n\n**Response Codes**:\n- `200 OK`: App retrieved successfully\n- `400 Bad Request`: Invalid UUID format\n- `404 Not Found`: App does not exist\n\n**Response Shape**:\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"name\": \"Nature Wallpapers\",\n    \"description\": \"Beautiful nature photography wallpapers from around the world\",\n    \"platform\": \"both\",\n    \"categoryCount\": 3,\n    \"isActive\": true,\n    \"createdAt\": \"2026-03-11T10:00:00Z\",\n    \"updatedAt\": \"2026-03-11T10:00:00Z\"\n  },\n  \"message\": \"App retrieved successfully\"\n}\n```\n\n**Note**: Uses `{{appId}}` environment variable from previous request.",
+          "response": [
+            {
+              "name": "Get Single App Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/apps/{{appId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "apps",
+                    "{{appId}}"
+                  ]
+                }
+              },
+              "status": {
+                "code": 200,
+                "name": "OK"
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"name\": \"Nature Wallpapers\",\n    \"description\": \"Beautiful nature photography wallpapers from around the world\",\n    \"platform\": \"both\",\n    \"categoryCount\": 3,\n    \"isActive\": true,\n    \"createdAt\": \"2026-03-11T10:00:00Z\",\n    \"updatedAt\": \"2026-03-11T10:00:00Z\"\n  },\n  \"message\": \"App retrieved successfully\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response has correct envelope structure\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response).to.have.property('success');\n    pm.expect(response).to.have.property('data');\n    pm.expect(response).to.have.property('message');\n});\n\npm.test(\"Validate app details\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response.success).to.eql(true);\n    pm.expect(response.data).to.have.property('id');\n    pm.expect(response.data).to.have.property('name');\n    pm.expect(response.data).to.have.property('platform');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "GET App Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "description": "Retrieve all categories for a specific app, ordered by display order.\n\n**Purpose**: Get categories belonging to an app for browsing wallpapers.\n\n**Parameters**:\n- `appId` (path): App identifier (UUID)\n- `page` (optional): Page number for pagination (default: 1)\n- `limit` (optional): Items per page (default: 20, max: 100)\n\n**Response Codes**:\n- `200 OK`: Categories retrieved successfully\n- `400 Bad Request`: Invalid UUID or query parameters\n- `404 Not Found`: App does not exist\n\n**Response Shape**:\n```json\n{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"660e8400-e29b-41d4-a716-446655440001\",\n      \"name\": \"Landscapes\",\n      \"appId\": \"550e8400-e29b-41d4-a716-446655440001\",\n      \"displayOrder\": 1,\n      \"imageCount\": 15,\n      \"isActive\": true,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    }\n  ],\n  \"message\": \"Categories retrieved successfully\"\n}\n```\n\n**Test Script**: Captures first category's ID into categoryId environment variable.",
+          "response": [
+            {
+              "name": "Get App Categories Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "apps",
+                    "{{appId}}",
+                    "categories"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "status": {
+                "code": 200,
+                "name": "OK"
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"660e8400-e29b-41d4-a716-446655440001\",\n      \"name\": \"Landscapes\",\n      \"appId\": \"550e8400-e29b-41d4-a716-446655440001\",\n      \"displayOrder\": 1,\n      \"imageCount\": 15,\n      \"isActive\": true,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    },\n    {\n      \"id\": \"660e8400-e29b-41d4-a716-446655440002\",\n      \"name\": \"Wildlife\",\n      \"appId\": \"550e8400-e29b-41d4-a716-446655440001\",\n      \"displayOrder\": 2,\n      \"imageCount\": 12,\n      \"isActive\": true,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    }\n  ],\n  \"message\": \"Categories retrieved successfully\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response has correct envelope structure\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response).to.have.property('success');\n    pm.expect(response).to.have.property('data');\n    pm.expect(response).to.have.property('message');\n});\n\npm.test(\"Capture first categoryId\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response.success).to.eql(true);\n    pm.expect(response.data).to.be.an('array').that.is.not.empty;\n\n    var categoryId = response.data[0].id;\n    pm.environment.set(\"categoryId\", categoryId);\n\n    console.log(\"Captured categoryId:\", categoryId);\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Category Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/categories/{{categoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categories",
+                "{{categoryId}}"
+              ]
+            }
+          },
+          "description": "Retrieve a single category by ID.\n\n**Purpose**: Get detailed information about a specific category.\n\n**Parameters**:\n- `categoryId` (path): Category identifier (UUID)\n\n**Response Codes**:\n- `200 OK`: Category retrieved successfully\n- `400 Bad Request`: Invalid UUID format\n- `404 Not Found`: Category does not exist\n\n**Response Shape**:\n```json\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"660e8400-e29b-41d4-a716-446655440001\",\n    \"name\": \"Landscapes\",\n    \"appId\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"displayOrder\": 1,\n    \"imageCount\": 15,\n    \"isActive\": true,\n    \"createdAt\": \"2026-03-11T10:00:00Z\",\n    \"updatedAt\": \"2026-03-11T10:00:00Z\"\n  },\n  \"message\": \"Category retrieved successfully\"\n}\n```\n\n**Note**: Uses `{{categoryId}}` environment variable from previous request.",
+          "response": [
+            {
+              "name": "Get Category Detail Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/categories/{{categoryId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "categories",
+                    "{{categoryId}}"
+                  ]
+                }
+              },
+              "status": {
+                "code": 200,
+                "name": "OK"
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"660e8400-e29b-41d4-a716-446655440001\",\n    \"name\": \"Landscapes\",\n    \"appId\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"displayOrder\": 1,\n    \"imageCount\": 15,\n    \"isActive\": true,\n    \"createdAt\": \"2026-03-11T10:00:00Z\",\n    \"updatedAt\": \"2026-03-11T10:00:00Z\"\n  },\n  \"message\": \"Category retrieved successfully\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response has correct envelope structure\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response).to.have.property('success');\n    pm.expect(response).to.have.property('data');\n    pm.expect(response).to.have.property('message');\n});\n\npm.test(\"Validate category details\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response.success).to.eql(true);\n    pm.expect(response.data).to.have.property('id');\n    pm.expect(response.data).to.have.property('name');\n    pm.expect(response.data).to.have.property('displayOrder');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "item": [
+        {
+          "name": "GET Category Images (Paginated)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/categories/{{categoryId}}/images?page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categories",
+                "{{categoryId}}",
+                "images"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "description": "Retrieve paginated images for a category.\n\n**Purpose**: Get images belonging to a category with pagination support.\n\n**Parameters**:\n- `categoryId` (path): Category identifier (UUID)\n- `page` (optional): Page number for pagination (default: 1)\n- `limit` (optional): Items per page (default: 20, max: 100)\n\n**Response Codes**:\n- `200 OK`: Images retrieved successfully\n- `400 Bad Request`: Invalid UUID or query parameters (e.g., negative page, limit > 100)\n- `404 Not Found`: Category does not exist\n\n**Response Shape**:\n```json\n{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"770e8400-e29b-41d4-a716-446655440001\",\n      \"categoryId\": \"660e8400-e29b-41d4-a716-446655440001\",\n      \"url\": \"https://images.unsplash.com/photo1.jpg\",\n      \"thumbUrl\": \"https://images.unsplash.com/thumb1.jpg\",\n      \"source\": \"unsplash\",\n      \"isTopRated\": true,\n      \"width\": 1920,\n      \"height\": 1080,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    }\n  ],\n  \"message\": \"Images retrieved successfully\"\n}\n```\n\n**Note**: Uses `{{categoryId}}` environment variable from previous request.",
+          "response": [
+            {
+              "name": "Get Category Images Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/categories/{{categoryId}}/images?page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "categories",
+                    "{{categoryId}}",
+                    "images"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "status": {
+                "code": 200,
+                "name": "OK"
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"770e8400-e29b-41d4-a716-446655440001\",\n      \"categoryId\": \"660e8400-e29b-41d4-a716-446655440001\",\n      \"url\": \"https://images.unsplash.com/photo1.jpg\",\n      \"thumbUrl\": \"https://images.unsplash.com/thumb1.jpg\",\n      \"source\": \"unsplash\",\n      \"isTopRated\": true,\n      \"width\": 1920,\n      \"height\": 1080,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    },\n    {\n      \"id\": \"770e8400-e29b-41d4-a716-446655440002\",\n      \"categoryId\": \"660e8400-e29b-41d4-a716-446655440001\",\n      \"url\": \"https://images.unsplash.com/photo2.jpg\",\n      \"thumbUrl\": \"https://images.unsplash.com/thumb2.jpg\",\n      \"source\": \"unsplash\",\n      \"isTopRated\": false,\n      \"width\": 1920,\n      \"height\": 1080,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    }\n  ],\n  \"message\": \"Images retrieved successfully\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response has correct envelope structure\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response).to.have.property('success');\n    pm.expect(response).to.have.property('data');\n    pm.expect(response).to.have.property('message');\n});\n\npm.test(\"Validate images response\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response.success).to.eql(true);\n    pm.expect(response.data).to.be.an('array');\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET Top Rated Images",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/categories/{{categoryId}}/images?isTopRated=true&page=1&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "categories",
+                "{{categoryId}}",
+                "images"
+              ],
+              "query": [
+                {
+                  "key": "isTopRated",
+                  "value": "true"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "description": "Retrieve top-rated images for a category.\n\n**Purpose**: Get only the top-rated images for a category.\n\n**Parameters**:\n- `categoryId` (path): Category identifier (UUID)\n- `isTopRated` (required): Must be 'true' to filter top-rated images\n- `page` (optional): Page number for pagination (default: 1)\n- `limit` (optional): Items per page (default: 20, max: 100)\n\n**Response Codes**:\n- `200 OK`: Images retrieved successfully\n- `400 Bad Request`: Invalid UUID or query parameters\n- `404 Not Found`: Category does not exist\n\n**Response Shape**:\n```json\n{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"770e8400-e29b-41d4-a716-446655440001\",\n      \"categoryId\": \"660e8400-e29b-41d4-a716-446655440001\",\n      \"url\": \"https://images.unsplash.com/photo1.jpg\",\n      \"thumbUrl\": \"https://images.unsplash.com/thumb1.jpg\",\n      \"source\": \"unsplash\",\n      \"isTopRated\": true,\n      \"width\": 1920,\n      \"height\": 1080,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    }\n  ],\n  \"message\": \"Images retrieved successfully\"\n}\n```\n\n**Test Script**: Validates that all returned images have isTopRated: true.\n\n**Note**: Uses `{{categoryId}}` environment variable from previous request.",
+          "response": [
+            {
+              "name": "Get Top Rated Images Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/categories/{{categoryId}}/images?isTopRated=true&page=1&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "categories",
+                    "{{categoryId}}",
+                    "images"
+                  ],
+                  "query": [
+                    {
+                      "key": "isTopRated",
+                      "value": "true"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20"
+                    }
+                  ]
+                }
+              },
+              "status": {
+                "code": 200,
+                "name": "OK"
+              },
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"770e8400-e29b-41d4-a716-446655440001\",\n      \"categoryId\": \"660e8400-e29b-41d4-a716-446655440001\",\n      \"url\": \"https://images.unsplash.com/photo1.jpg\",\n      \"thumbUrl\": \"https://images.unsplash.com/thumb1.jpg\",\n      \"source\": \"unsplash\",\n      \"isTopRated\": true,\n      \"width\": 1920,\n      \"height\": 1080,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    },\n    {\n      \"id\": \"770e8400-e29b-41d4-a716-446655440003\",\n      \"categoryId\": \"660e8400-e29b-41d4-a716-446655440001\",\n      \"url\": \"https://images.unsplash.com/photo3.jpg\",\n      \"thumbUrl\": \"https://images.unsplash.com/thumb3.jpg\",\n      \"source\": \"unsplash\",\n      \"isTopRated\": true,\n      \"width\": 1920,\n      \"height\": 1080,\n      \"createdAt\": \"2026-03-11T10:00:00Z\"\n    }\n  ],\n  \"message\": \"Images retrieved successfully\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Response has correct envelope structure\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response).to.have.property('success');\n    pm.expect(response).to.have.property('data');\n    pm.expect(response).to.have.property('message');\n});\n\npm.test(\"Validate top-rated images\", function () {\n    var response = pm.response.json();\n\n    pm.expect(response.success).to.eql(true);\n    pm.expect(response.data).to.be.an('array');\n\n    // All images should have isTopRated: true\n    response.data.forEach(function (image) {\n        pm.expect(image.isTopRated).to.eql(true);\n    });\n});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

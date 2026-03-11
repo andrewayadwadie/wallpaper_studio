@@ -1,6 +1,6 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
-import { LoginRequestSchema } from './auth.schema.js'
-import { loginService, logoutService, refreshService } from './auth.service.js'
+import { LoginRequestSchema, RegisterAdminSchema, UpdateCredentialsSchema } from './auth.schema.js'
+import { loginService, logoutService, refreshService, registerAdmin, updateCredentials, deleteUser } from './auth.service.js'
 
 const REFRESH_COOKIE_NAME = 'refreshToken'
 const REFRESH_COOKIE_TTL = 7 * 24 * 60 * 60 // 7 days in seconds
@@ -73,6 +73,61 @@ export function createAuthController(app: FastifyInstance) {
         data: null,
         message: 'Logged out successfully',
       })
+    },
+
+    async register(request: FastifyRequest, reply: FastifyReply) {
+      const parsed = RegisterAdminSchema.safeParse(request.body)
+      if (!parsed.success) {
+        return reply.status(422).send({
+          success: false,
+          data: {
+            errors: parsed.error.issues.map((i) => ({
+              field: i.path.join('.'),
+              message: i.message,
+            })),
+          },
+          message: 'Validation failed',
+        })
+      }
+
+      const user = await registerAdmin(parsed.data, app)
+
+      return reply.status(201).send({
+        success: true,
+        data: user,
+        message: 'Admin account created successfully',
+      })
+    },
+
+    async updateCredentials(request: FastifyRequest, reply: FastifyReply) {
+      const parsed = UpdateCredentialsSchema.safeParse(request.body)
+      if (!parsed.success) {
+        return reply.status(422).send({
+          success: false,
+          data: {
+            errors: parsed.error.issues.map((i) => ({
+              field: i.path.join('.'),
+              message: i.message,
+            })),
+          },
+          message: 'Validation failed',
+        })
+      }
+
+      const user = await updateCredentials(request.user.sub, parsed.data)
+
+      return reply.status(200).send({
+        success: true,
+        data: user,
+        message: 'Credentials updated successfully',
+      })
+    },
+
+    async deleteUser(request: FastifyRequest, reply: FastifyReply) {
+      const { userId } = (request.params as { userId: string })
+      await deleteUser(userId, request.user.sub)
+
+      return reply.status(204).send()
     },
   }
 }

@@ -6,15 +6,20 @@ import { redis } from '../../shared/lib/redis.js'
 import { logger } from '../../shared/utils/logger.js'
 import {
   createRefreshToken,
+  createUser,
+  deleteUserById,
   findRefreshTokenByHash,
   findUserByEmail,
+  findUserById,
   incrementFailedAttempts,
   lockUserAccount,
   resetLoginAttempts,
   revokeAllUserTokens,
   revokeTokenById,
+  updateUserEmail,
+  updateUserPassword,
 } from './auth.repository.js'
-import type { LoginRequest, RefreshResponse, TokenResponse } from './auth.schema.js'
+import type { LoginRequest, RegisterAdminInput, UpdateCredentialsInput, RefreshResponse, TokenResponse } from './auth.schema.js'
 
 const MAX_FAILED_ATTEMPTS = 5
 const LOCKOUT_DURATION_MS = 15 * 60 * 1000 // 15 minutes
@@ -176,4 +181,71 @@ export async function logoutService(
     }
   }
   logger.info({ msg: 'Logout successful', userId })
+}
+
+export async function registerAdmin(
+  input: RegisterAdminInput,
+  app: FastifyInstance,
+): Promise<{ id: string; name: string; email: string; role: string; createdAt: Date }> {
+  const { name, email, password } = input
+
+  const existingUser = await findUserByEmail(email)
+  if (existingUser) {
+    throw AppError.conflict('Email already in use')
+  }
+
+  const passwordHash = await bcrypt.hash(password, 12)
+  const user = await createUser(name, email, passwordHash)
+
+  logger.info({ msg: 'Admin account created', userId: user.id, email })
+
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    createdAt: user.createdAt,
+  }
+}
+
+export async function updateCredentials(
+  userId: string,
+  input: UpdateCredentialsInput,
+): Promise<{ id: string; email: string; role: string; updatedAt: Date }> {
+  const { email, password } = input
+
+  if (email) {
+    const existingUser = await findUserByEmail(email)
+    if (existingUser && existingUser.id !== userId) {
+      throw AppError.conflict('Email already in use')
+    }
+    await updateUserEmail(userId, email)
+    logger.info({ msg: 'User email updated', userId, email })
+  }
+
+  if (password) {
+    const passwordHash = await bcrypt.hash(password, 12)
+    await updateUserPassword(userId, passwordHash)
+    logger.info({ msg: 'User password updated', userId })
+  }
+
+  const user = (await findUserById(userId))!
+  return {
+    id: user.id,
+    email: user.email,
+    role: user.role,
+    updatedAt: user.updatedAt,
+  }
+}
+
+export async function deleteUser(
+  userId: string,
+  requestingUserId: string,
+): Promise<void> {
+  if (userId === requestingUserId) {
+    throw AppError.conflict('Cannot delete your own account')
+  }
+
+  await deleteUserById(userId)
+  logger.info({ msg: 'User deleted', userId, deletedBy: requestingUserId })
 }

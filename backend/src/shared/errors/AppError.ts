@@ -28,6 +28,10 @@ export class AppError extends Error {
     return new AppError(message, 404, code)
   }
 
+  static conflict(message: string, code = 'CONFLICT') {
+    return new AppError(message, 409, code)
+  }
+
   static locked(message: string, code = 'ACCOUNT_LOCKED') {
     return new AppError(message, 423, code)
   }
