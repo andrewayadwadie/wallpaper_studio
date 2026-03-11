@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \":*)",
+      "Bash(\"c:/Users/Dell/Documents/claude/wallpaper_studio/backend/prisma/migrations/20260311120000_add_user_name_field/migration.sql\":*)",
+      "Bash(node backend/scripts/write-postman.js)",
+      "Bash(node scripts/write-postman.js)"
+    ]
+  }
+}
