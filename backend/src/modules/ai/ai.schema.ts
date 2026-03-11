@@ -41,6 +41,14 @@ export const ReferenceUrlSchema = z.object({
 
 export type ReferenceUrlRequest = z.infer<typeof ReferenceUrlSchema>
 
+export const SaveToAppSchema = z.object({
+  generatedImageId: z.string().uuid(),
+  categoryId: z.string().uuid(),
+  isTopRated: z.boolean().default(false),
+})
+
+export type SaveToAppRequest = z.infer<typeof SaveToAppSchema>
+
 // Multipart validation constants (used in controller)
 export const REFERENCE_MAX_SIZE = 5 * 1024 * 1024 // 5 MB
 export const REFERENCE_ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/webp'] as const

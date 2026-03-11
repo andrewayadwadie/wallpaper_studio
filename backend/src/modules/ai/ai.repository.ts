@@ -37,4 +37,40 @@ export const aiRepository = {
     ])
     return { items, total }
   },
+
+  async saveToApp(
+    generatedImageId: string,
+    userId: string,
+    categoryId: string,
+    isTopRated: boolean,
+  ) {
+    const image = await prisma.generatedImage.findFirst({
+      where: { id: generatedImageId, userId },
+    })
+    if (!image) return null
+
+    // Parse width/height from size string e.g. "1080x1920"
+    const [w, h] = image.size.split('x').map(Number)
+    const width = w ?? 1080
+    const height = h ?? 1920
+
+    // Use "ai-{id}" as synthetic unsplashId (max 50 chars, UUID is 36 + "ai-" = 39)
+    const unsplashId = `ai-${image.id}`
+
+    return prisma.imageAssignment.create({
+      data: {
+        unsplashId,
+        imageUrl: image.cloudinaryUrl,
+        thumbUrl: image.cloudinaryUrl,
+        photographerName: 'AI Generated',
+        photographerUrl: 'https://cloudinary.com',
+        description: image.prompt.slice(0, 1000),
+        width,
+        height,
+        isTopRated,
+        categoryId,
+        assignedById: userId,
+      },
+    })
+  },
 }

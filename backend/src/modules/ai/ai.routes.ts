@@ -4,6 +4,7 @@ import { aiController } from './ai.controller.js'
 
 export async function aiRoutes(app: FastifyInstance) {
   app.post('/generate', { preHandler: [verifyToken] }, aiController.generateImage)
+  app.post('/save-to-app', { preHandler: [verifyToken] }, aiController.saveToApp)
   app.get('/quota', { preHandler: [verifyToken] }, aiController.getQuota)
   app.get('/history', { preHandler: [verifyToken] }, aiController.getHistory)
   app.get('/styles', { preHandler: [verifyToken] }, aiController.getStyles)

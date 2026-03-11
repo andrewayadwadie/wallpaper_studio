@@ -34,9 +34,8 @@ export function AddToAppModal({ isOpen, onClose, generatedImageId, onSuccess }: 
     mutationFn: () =>
       aiApi.saveToApp({
         generatedImageId,
-        appId: selectedAppId,
         categoryId: selectedCategoryId,
-        topRated,
+        isTopRated: topRated,
       }),
     onSuccess: () => {
       onSuccess()

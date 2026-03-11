@@ -7,6 +7,7 @@ import {
   GenerateRequestSchema,
   HistoryQuerySchema,
   ReferenceUrlSchema,
+  SaveToAppSchema,
   REFERENCE_MAX_SIZE,
   REFERENCE_ALLOWED_MIMES,
 } from './ai.schema.js'
@@ -150,6 +151,28 @@ export const aiController = {
       success: true,
       data: result,
       message: 'Reference URL accepted',
+    })
+  },
+
+  async saveToApp(request: FastifyRequest, reply: FastifyReply) {
+    const parsed = SaveToAppSchema.safeParse(request.body)
+    if (!parsed.success) {
+      const issues = parsed.error.issues.map((i) => ({ field: i.path.join('.'), message: i.message }))
+      return reply.status(422).send({ success: false, data: { errors: issues }, message: 'Validation failed' })
+    }
+
+    const userId = request.user.sub
+    const { generatedImageId, categoryId, isTopRated } = parsed.data
+
+    const assignment = await aiRepository.saveToApp(generatedImageId, userId, categoryId, isTopRated)
+    if (!assignment) {
+      return reply.status(404).send({ success: false, data: null, message: 'Generated image not found' })
+    }
+
+    return reply.status(201).send({
+      success: true,
+      data: { id: assignment.id, categoryId: assignment.categoryId },
+      message: 'Image saved to app successfully',
     })
   },
 

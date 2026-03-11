@@ -67,9 +67,8 @@ export interface HistoryData {
 
 export interface SaveToAppRequest {
   generatedImageId: string
-  appId: string
   categoryId: string
-  topRated: boolean
+  isTopRated: boolean
 }
 
 const aiApi = {
@@ -111,7 +110,7 @@ const aiApi = {
   },
 
   async saveToApp(dto: SaveToAppRequest): Promise<void> {
-    await api.post('/api/v1/content/images', dto)
+    await api.post('/api/v1/ai/save-to-app', dto)
   },
 
   async getApps(): Promise<{ id: string; name: string }[]> {
