@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQuery, useMutation } from '@tanstack/react-query'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { X, Loader2 } from 'lucide-react'
 import aiApi from '../api/aiApi'
 
@@ -13,6 +13,7 @@ interface AddToAppModalProps {
 
 export function AddToAppModal({ isOpen, onClose, generatedImageId, onSuccess }: AddToAppModalProps) {
   const { t } = useTranslation()
+  const queryClient = useQueryClient()
   const [selectedAppId, setSelectedAppId] = useState('')
   const [selectedCategoryId, setSelectedCategoryId] = useState('')
   const [topRated, setTopRated] = useState(false)
@@ -38,6 +39,11 @@ export function AddToAppModal({ isOpen, onClose, generatedImageId, onSuccess }: 
         isTopRated: topRated,
       }),
     onSuccess: () => {
+      // Invalidate category counts and image grids so Manage Apps updates immediately
+      void queryClient.invalidateQueries({ queryKey: ['images', selectedCategoryId] })
+      void queryClient.invalidateQueries({ queryKey: ['categories'] })
+      void queryClient.invalidateQueries({ queryKey: ['apps'] })
+      void queryClient.invalidateQueries({ queryKey: ['apps-with-categories'] })
       onSuccess()
       onClose()
     },
