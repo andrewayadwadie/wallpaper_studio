@@ -19,7 +19,7 @@ export interface CategorySummary {
   appId: string
   createdAt: string
   updatedAt: string
-  _count: { imageAssignments: number }
+  _count: { imageAssignments: number; uploadedImages?: number }
 }
 
 export interface AppDetail extends AppSummary {

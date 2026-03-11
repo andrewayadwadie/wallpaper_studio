@@ -22,7 +22,7 @@ export async function listCategories(appId: string) {
   return prisma.category.findMany({
     where: { appId },
     orderBy: [{ displayOrder: 'asc' }, { createdAt: 'asc' }],
-    include: { _count: { select: { imageAssignments: true } } },
+    include: { _count: { select: { imageAssignments: true, uploadedImages: true } } },
   })
 }
 
@@ -31,7 +31,7 @@ export async function createCategory(appId: string, data: CreateCategoryBody) {
   try {
     return await prisma.category.create({
       data: { name: data.name, displayOrder: data.displayOrder, appId },
-      include: { _count: { select: { imageAssignments: true } } },
+      include: { _count: { select: { imageAssignments: true, uploadedImages: true } } },
     })
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
@@ -51,7 +51,7 @@ export async function updateCategory(appId: string, categoryId: string, data: Up
         ...(data.name !== undefined ? { name: data.name } : {}),
         ...(data.displayOrder !== undefined ? { displayOrder: data.displayOrder } : {}),
       },
-      include: { _count: { select: { imageAssignments: true } } },
+      include: { _count: { select: { imageAssignments: true, uploadedImages: true } } },
     })
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {

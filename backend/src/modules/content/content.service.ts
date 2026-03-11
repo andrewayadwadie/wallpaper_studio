@@ -96,9 +96,21 @@ export async function updateImage(imageId: string, data: UpdateImageBody) {
 }
 
 export async function deleteImage(imageId: string, actorId: string) {
-  const image = await prisma.imageAssignment.findUnique({ where: { id: imageId } })
-  if (!image) throw AppError.notFound('Image not found')
+  // Try imageAssignment first (Unsplash / AI-assigned images)
+  const assignment = await prisma.imageAssignment.findUnique({ where: { id: imageId } })
+  if (assignment) {
+    await prisma.imageAssignment.delete({ where: { id: imageId } })
+    await createAuditLog(actorId, 'DELETE_IMAGE', 'imageAssignment', imageId)
+    return
+  }
 
-  await prisma.imageAssignment.delete({ where: { id: imageId } })
-  await createAuditLog(actorId, 'DELETE_IMAGE', 'image', imageId)
+  // Fall back to uploadedImage (device-uploaded images)
+  const uploaded = await prisma.uploadedImage.findUnique({ where: { id: imageId } })
+  if (uploaded) {
+    await prisma.uploadedImage.delete({ where: { id: imageId } })
+    await createAuditLog(actorId, 'DELETE_IMAGE', 'uploadedImage', imageId)
+    return
+  }
+
+  throw AppError.notFound('Image not found')
 }
