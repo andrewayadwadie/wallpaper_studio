@@ -15,6 +15,13 @@ export const AssignImageSchema = z.object({
 
 export type AssignImageBody = z.infer<typeof AssignImageSchema>
 
+export const UploadImageSchema = z.object({
+  categoryId: z.string().uuid(),
+  isTopRated: z.preprocess((v) => v === 'true' || v === true, z.boolean()).default(false),
+})
+
+export type UploadImageBody = z.infer<typeof UploadImageSchema>
+
 export const UpdateImageSchema = z
   .object({
     isTopRated: z.boolean().optional(),

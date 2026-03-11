@@ -38,6 +38,7 @@ export interface ImageSummary {
   width: number
   height: number
   assignedAt: string
+  source?: 'unsplash' | 'ai' | 'upload'
 }
 
 export interface PaginatedImages {

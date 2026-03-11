@@ -168,6 +168,40 @@
       "create": "إنشاء"
     }
   },
+  "upload": {
+    "nav": "رفع ملف",
+    "pageTitle": "رفع صورة",
+    "pageSubtitle": "ارفع صورة من جهازك وخصصها لتطبيق وفئة",
+    "dropZone": {
+      "instruction": "اسحب الصورة وأفلتها هنا",
+      "or": "أو",
+      "browse": "تصفح الملفات",
+      "hint": "يدعم JPEG و PNG و WebP والمزيد — 10 ميغابايت كحد أقصى",
+      "multipleFiles": "ملف واحد فقط في كل مرة — سيتم استخدام الملف الأول"
+    },
+    "form": {
+      "app": "اختر التطبيق",
+      "appPlaceholder": "اختر تطبيقاً",
+      "category": "اختر الفئة",
+      "categoryPlaceholder": "اختر فئة",
+      "categoryEmpty": "لا توجد فئات بعد",
+      "topRated": "إضافة إلى المميزة",
+      "submit": "رفع الصورة",
+      "uploading": "جارٍ الرفع..."
+    },
+    "success": {
+      "title": "اكتمل الرفع!",
+      "viewInApp": "عرض في التطبيق",
+      "uploadAnother": "رفع صورة أخرى"
+    },
+    "error": {
+      "tooLarge": "حجم الملف كبير جداً — الحد الأقصى 10 ميغابايت",
+      "badType": "نوع الملف غير مدعوم",
+      "uploadFailed": "فشل الرفع — يرجى المحاولة مجدداً",
+      "categoryNotFound": "الفئة غير موجودة، يرجى إعادة الاختيار",
+      "storageUnavailable": "التخزين غير متاح، يرجى المحاولة لاحقاً"
+    }
+  },
   "aiGenerate": {
     "pageTitle": "توليد الصور بالذكاء الاصطناعي",
     "form": {

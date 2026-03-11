@@ -1,9 +1,37 @@
 import { PrismaClient, Prisma } from '@prisma/client'
 import { AppError } from '../../shared/errors/AppError.js'
 import { createAuditLog } from '../../shared/services/audit.service.js'
-import type { AssignImageBody, UpdateImageBody } from './content.schema.js'
+import { storeFile } from '../../shared/services/upload.service.js'
+import type { AssignImageBody, UpdateImageBody, UploadImageBody } from './content.schema.js'
 
 const prisma = new PrismaClient()
+
+export async function uploadImage(
+  body: UploadImageBody,
+  buffer: Buffer,
+  mimeType: string,
+  sizeBytes: number,
+  userId: string,
+) {
+  const category = await prisma.category.findUnique({ where: { id: body.categoryId } })
+  if (!category) {
+    throw new AppError('Category not found', 404, 'CATEGORY_NOT_FOUND')
+  }
+
+  const { storageUrl, thumbUrl } = await storeFile(buffer, mimeType, 'upload')
+
+  return prisma.uploadedImage.create({
+    data: {
+      userId,
+      categoryId: body.categoryId,
+      storageUrl,
+      thumbUrl,
+      mimeType,
+      sizeBytes,
+      isTopRated: body.isTopRated,
+    },
+  })
+}
 
 export async function assignImage(data: AssignImageBody, userId: string) {
   const category = await prisma.category.findUnique({ where: { id: data.categoryId } })

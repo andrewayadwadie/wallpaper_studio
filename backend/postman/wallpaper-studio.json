@@ -40,13 +40,13 @@
           },
           "response": [
             {
-              "name": "200 OK \u2014 Healthy",
+              "name": "200 OK — Healthy",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":{\"status\":\"ok\",\"timestamp\":\"2026-03-05T12:00:00.000Z\",\"uptime\":3600,\"services\":{\"database\":\"ok\",\"redis\":\"ok\"}},\"message\":\"Service is healthy\"}"
             },
             {
-              "name": "503 Service Unavailable \u2014 Degraded",
+              "name": "503 Service Unavailable — Degraded",
               "status": "Service Unavailable",
               "code": 503,
               "body": "{\"success\":false,\"data\":{\"status\":\"degraded\",\"timestamp\":\"2026-03-05T12:00:00.000Z\",\"uptime\":3600,\"services\":{\"database\":\"error\",\"redis\":\"ok\"}},\"message\":\"Service is degraded\"}"
@@ -101,19 +101,19 @@
           },
           "response": [
             {
-              "name": "200 OK \u2014 Login successful",
+              "name": "200 OK — Login successful",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":{\"accessToken\":\"eyJ...\",\"user\":{\"id\":\"uuid\",\"email\":\"admin@example.com\",\"role\":\"ADMIN\"}},\"message\":\"Login successful\"}"
             },
             {
-              "name": "401 Unauthorized \u2014 Invalid credentials",
+              "name": "401 Unauthorized — Invalid credentials",
               "status": "Unauthorized",
               "code": 401,
               "body": "{\"success\":false,\"data\":null,\"message\":\"Invalid email or password\"}"
             },
             {
-              "name": "423 Locked \u2014 Account locked",
+              "name": "423 Locked — Account locked",
               "status": "Locked",
               "code": 423,
               "body": "{\"success\":false,\"data\":{\"lockedUntil\":\"2026-03-05T14:30:00.000Z\",\"remainingSeconds\":847},\"message\":\"Account temporarily locked. Try again in 14 minutes.\"}"
@@ -140,13 +140,13 @@
           },
           "response": [
             {
-              "name": "200 OK \u2014 Token refreshed",
+              "name": "200 OK — Token refreshed",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":{\"accessToken\":\"eyJ...\"},\"message\":\"Token refreshed\"}"
             },
             {
-              "name": "401 Unauthorized \u2014 Session expired",
+              "name": "401 Unauthorized — Session expired",
               "status": "Unauthorized",
               "code": 401,
               "body": "{\"success\":false,\"data\":null,\"message\":\"Session expired. Please log in again.\"}"
@@ -178,7 +178,7 @@
           },
           "response": [
             {
-              "name": "200 OK \u2014 Logged out",
+              "name": "200 OK — Logged out",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":null,\"message\":\"Logged out successfully\"}"
@@ -223,7 +223,7 @@
           },
           "response": [
             {
-              "name": "200 OK \u2014 Generated",
+              "name": "200 OK — Generated",
               "status": "OK",
               "code": 200,
               "body": "{\"success\":true,\"data\":{\"id\":\"uuid\",\"cloudinaryUrl\":\"https://res.cloudinary.com/...\",\"prompt\":\"Neon city skyline...\",\"style\":\"neon\",\"size\":\"1080x1920\",\"provider\":\"gemini\",\"createdAt\":\"2026-03-06T12:00:00.000Z\",\"cached\":false},\"message\":\"Image generated successfully\"}"
@@ -616,6 +616,51 @@
                 "v1",
                 "content",
                 "images"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Upload Device Image",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/content/upload",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "content",
+                "upload"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                },
+                {
+                  "key": "categoryId",
+                  "value": "{{categoryId}}",
+                  "type": "text"
+                },
+                {
+                  "key": "isTopRated",
+                  "value": "false",
+                  "type": "text"
+                }
               ]
             }
           }
