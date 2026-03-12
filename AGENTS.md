@@ -23,6 +23,7 @@ npm test; npm run lint
 TypeScript 5.4+ (Backend: Node.js 20 LTS, Frontend: React 18): Follow standard conventions
 
 ## Recent Changes
+- 011-vercel-monorepo-deploy: Added TypeScript 5.4+ (Backend: Node.js 20 LTS, Frontend: React 18)
 
 - 009-postman-collections: Added TypeScript 5.4+ (Backend: Node.js 20 LTS, Frontend: React 18) + Fastify 4, Prisma 5, Zod, @fastify/jwt, bcrypt
 
