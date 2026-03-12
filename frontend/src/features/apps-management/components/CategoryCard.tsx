@@ -20,7 +20,7 @@ export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
   const [deleteOpen, setDeleteOpen] = useState(false)
   const deleteCategory = useDeleteCategory(appId)
 
-  const imageCount = category._count.imageAssignments
+  const imageCount = category._count.imageAssignments + (category._count.uploadedImages ?? 0)
 
   return (
     <>

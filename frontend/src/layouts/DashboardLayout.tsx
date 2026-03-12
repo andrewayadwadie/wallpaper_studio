@@ -9,7 +9,7 @@ export default function DashboardLayout() {
   return (
     <div className="min-h-screen bg-brand-bg flex">
       {/* Desktop sidebar (always visible ≥ md) */}
-      <div className="hidden md:flex flex-shrink-0 fixed inset-y-0 start-0 z-30 w-64">
+      <div className="hidden md:flex flex-shrink-0 fixed inset-y-0 start-0 z-30 w-16">
         <Sidebar />
       </div>
 
@@ -22,14 +22,14 @@ export default function DashboardLayout() {
             onClick={() => setDrawerOpen(false)}
           />
           {/* Drawer panel */}
-          <div className="fixed inset-y-0 start-0 z-50 w-64 md:hidden flex animate-in slide-in-from-start duration-300">
+          <div className="fixed inset-y-0 start-0 z-50 w-16 md:hidden flex animate-in slide-in-from-start duration-300">
             <Sidebar onClose={() => setDrawerOpen(false)} />
           </div>
         </>
       )}
 
       {/* Main area */}
-      <div className="flex flex-col flex-1 min-w-0 md:ms-64">
+      <div className="flex flex-col flex-1 min-w-0 md:ms-16">
         <div className="sticky top-0 z-20">
           <TopBar onMenuClick={() => setDrawerOpen(true)} />
         </div>

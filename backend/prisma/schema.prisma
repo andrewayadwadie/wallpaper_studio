@@ -24,6 +24,7 @@ enum Platform {
 
 model User {
   id                  String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name                String            @default("") @db.VarChar(200)
   email               String            @unique
   passwordHash        String
   role                Role              @default(ADMIN)
@@ -34,6 +35,7 @@ model User {
   refreshTokens       RefreshToken[]
   generatedImages     GeneratedImage[]
   imageAssignments    ImageAssignment[]
+  uploadedImages      UploadedImage[]
 
   @@map("users")
 }
@@ -79,6 +81,7 @@ model Category {
   updatedAt        DateTime          @updatedAt
   app              App               @relation(fields: [appId], references: [id], onDelete: Cascade)
   imageAssignments ImageAssignment[]
+  uploadedImages   UploadedImage[]
 
   @@unique([name, appId])
   @@index([appId])
@@ -109,6 +112,27 @@ model ImageAssignment {
   @@index([isTopRated])
   @@index([assignedAt(sort: Desc)])
   @@map("image_assignments")
+}
+
+model UploadedImage {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId     String   @db.Uuid
+  categoryId String   @db.Uuid
+  storageUrl String
+  thumbUrl   String
+  mimeType   String   @db.VarChar(100)
+  sizeBytes  Int
+  isTopRated Boolean  @default(false)
+  source     String   @default("upload") @db.VarChar(20)
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@index([categoryId])
+  @@index([userId])
+  @@index([createdAt(sort: Desc)])
+  @@map("uploaded_images")
 }
 
 model RefreshToken {

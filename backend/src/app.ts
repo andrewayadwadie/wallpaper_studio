@@ -1,3 +1,4 @@
+import path from 'path'
 import Fastify from 'fastify'
 import fastifyCookie from '@fastify/cookie'
 import fastifyCors from '@fastify/cors'
@@ -5,6 +6,7 @@ import fastifyHelmet from '@fastify/helmet'
 import fastifyJwt from '@fastify/jwt'
 import fastifyMultipart from '@fastify/multipart'
 import fastifyRateLimit from '@fastify/rate-limit'
+import fastifyStatic from '@fastify/static'
 import { env } from './shared/config/env.js'
 import { redis } from './shared/lib/redis.js'
 import { errorHandler } from './shared/middleware/errorHandler.js'
@@ -43,10 +45,18 @@ export async function buildApp() {
     }),
   })
 
-  // Multipart file upload (for reference images, 5 MB limit)
+  // Multipart file upload (10 MB global cap; individual handlers may enforce lower limits)
   await app.register(fastifyMultipart, {
-    limits: { fileSize: 5 * 1024 * 1024 },
+    limits: { fileSize: 10 * 1024 * 1024 },
   })
+
+  // Static file serving for local uploads (dev only)
+  if (env.STORAGE_PROVIDER === 'local') {
+    await app.register(fastifyStatic, {
+      root: path.resolve(env.UPLOAD_DIR),
+      prefix: '/uploads/',
+    })
+  }
 
   // Cookie support (for httpOnly refresh token)
   await app.register(fastifyCookie)

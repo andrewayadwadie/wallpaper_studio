@@ -1,6 +1,8 @@
 {
+  "brand": { "name": "Andrew's Studio", "tagline": "Wallpaper content management" },
+  "topBar": { "searchPlaceholder": "Search apps, categories, images..." },
   "app": {
-    "title": "Wallpaper Studio",
+    "title": "Andrew's Studio",
     "version": "v{{version}}"
   },
   "nav": {
@@ -30,8 +32,12 @@
     }
   },
   "home": {
-    "title": "Welcome to Wallpaper Studio",
-    "subtitle": "Manage your wallpaper content from one place"
+    "title": "Welcome to Andrew's Studio",
+    "subtitle": "Manage your wallpaper content from one place",
+    "featured": "Featured",
+    "seeAll": "See All",
+    "noApps": "No apps yet",
+    "categories": "categories"
   },
   "features": {
     "ai": {
@@ -166,6 +172,40 @@
       "delete": "Delete",
       "save": "Save",
       "create": "Create"
+    }
+  },
+  "upload": {
+    "nav": "Upload",
+    "pageTitle": "Upload Image",
+    "pageSubtitle": "Upload an image from your device and assign it to an app category",
+    "dropZone": {
+      "instruction": "Drag & drop an image here",
+      "or": "or",
+      "browse": "Browse files",
+      "hint": "Supports JPEG, PNG, WebP, GIF, HEIC and more — max 10 MB",
+      "multipleFiles": "Only one file at a time — using the first file"
+    },
+    "form": {
+      "app": "Select App",
+      "appPlaceholder": "Choose an app",
+      "category": "Select Category",
+      "categoryPlaceholder": "Choose a category",
+      "categoryEmpty": "No categories yet",
+      "topRated": "Mark as Top Rated",
+      "submit": "Upload Image",
+      "uploading": "Uploading..."
+    },
+    "success": {
+      "title": "Upload complete!",
+      "viewInApp": "View in App",
+      "uploadAnother": "Upload Another"
+    },
+    "error": {
+      "tooLarge": "File too large — max 10 MB",
+      "badType": "Unsupported file type",
+      "uploadFailed": "Upload failed — please try again",
+      "categoryNotFound": "Category not found, please reselect",
+      "storageUnavailable": "Storage unavailable, please try again later"
     }
   },
   "aiGenerate": {

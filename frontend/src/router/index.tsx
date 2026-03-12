@@ -14,6 +14,7 @@ const DashboardHomePage = lazy(() => import('@/pages/DashboardHomePage'))
 const AiGeneratePage = lazy(() => import('@/pages/AiGeneratePage'))
 const UnsplashTopicBrowserPage = lazy(() => import('@/pages/UnsplashTopicBrowserPage'))
 const AppsManagementPage = lazy(() => import('@/pages/AppsManagementPage').then(m => ({ default: m.AppsManagementPageComponent })))
+const DeviceUploadPage = lazy(() => import('@/pages/DeviceUploadPage'))
 const PlaceholderPage = lazy(() => import('@/pages/PlaceholderPage'))
 
 const PageLoader = () => (
@@ -99,7 +100,7 @@ const uploadRoute = createRoute({
   path: '/upload',
   component: () => (
     <Suspense fallback={<PageLoader />}>
-      <PlaceholderPage name="Device Upload" />
+      <DeviceUploadPage />
     </Suspense>
   ),
 })

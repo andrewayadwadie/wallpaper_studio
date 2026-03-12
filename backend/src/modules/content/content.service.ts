@@ -1,9 +1,37 @@
 import { PrismaClient, Prisma } from '@prisma/client'
 import { AppError } from '../../shared/errors/AppError.js'
 import { createAuditLog } from '../../shared/services/audit.service.js'
-import type { AssignImageBody, UpdateImageBody } from './content.schema.js'
+import { storeFile } from '../../shared/services/upload.service.js'
+import type { AssignImageBody, UpdateImageBody, UploadImageBody } from './content.schema.js'
 
 const prisma = new PrismaClient()
+
+export async function uploadImage(
+  body: UploadImageBody,
+  buffer: Buffer,
+  mimeType: string,
+  sizeBytes: number,
+  userId: string,
+) {
+  const category = await prisma.category.findUnique({ where: { id: body.categoryId } })
+  if (!category) {
+    throw new AppError('Category not found', 404, 'CATEGORY_NOT_FOUND')
+  }
+
+  const { storageUrl, thumbUrl } = await storeFile(buffer, mimeType, 'upload')
+
+  return prisma.uploadedImage.create({
+    data: {
+      userId,
+      categoryId: body.categoryId,
+      storageUrl,
+      thumbUrl,
+      mimeType,
+      sizeBytes,
+      isTopRated: body.isTopRated,
+    },
+  })
+}
 
 export async function assignImage(data: AssignImageBody, userId: string) {
   const category = await prisma.category.findUnique({ where: { id: data.categoryId } })
@@ -68,9 +96,21 @@ export async function updateImage(imageId: string, data: UpdateImageBody) {
 }
 
 export async function deleteImage(imageId: string, actorId: string) {
-  const image = await prisma.imageAssignment.findUnique({ where: { id: imageId } })
-  if (!image) throw AppError.notFound('Image not found')
+  // Try imageAssignment first (Unsplash / AI-assigned images)
+  const assignment = await prisma.imageAssignment.findUnique({ where: { id: imageId } })
+  if (assignment) {
+    await prisma.imageAssignment.delete({ where: { id: imageId } })
+    await createAuditLog(actorId, 'DELETE_IMAGE', 'imageAssignment', imageId)
+    return
+  }
 
-  await prisma.imageAssignment.delete({ where: { id: imageId } })
-  await createAuditLog(actorId, 'DELETE_IMAGE', 'image', imageId)
+  // Fall back to uploadedImage (device-uploaded images)
+  const uploaded = await prisma.uploadedImage.findUnique({ where: { id: imageId } })
+  if (uploaded) {
+    await prisma.uploadedImage.delete({ where: { id: imageId } })
+    await createAuditLog(actorId, 'DELETE_IMAGE', 'uploadedImage', imageId)
+    return
+  }
+
+  throw AppError.notFound('Image not found')
 }

@@ -1,4 +1,4 @@
-import { PrismaClient, Provider } from '@prisma/client'
+import { PrismaClient, Provider, Prisma } from '@prisma/client'
 
 const prisma = new PrismaClient()
 
@@ -36,5 +36,48 @@ export const aiRepository = {
       prisma.generatedImage.count({ where: { userId } }),
     ])
     return { items, total }
+  },
+
+  async saveToApp(
+    generatedImageId: string,
+    userId: string,
+    categoryId: string,
+    isTopRated: boolean,
+  ) {
+    const image = await prisma.generatedImage.findFirst({
+      where: { id: generatedImageId, userId },
+    })
+    if (!image) return null
+
+    // Parse width/height from size string e.g. "1080x1920"
+    const [w, h] = image.size.split('x').map(Number)
+    const width = w ?? 1080
+    const height = h ?? 1920
+
+    // Use "ai-{id}" as synthetic unsplashId (max 50 chars, UUID is 36 + "ai-" = 39)
+    const unsplashId = `ai-${image.id}`
+
+    try {
+      return await prisma.imageAssignment.create({
+        data: {
+          unsplashId,
+          imageUrl: image.cloudinaryUrl,
+          thumbUrl: image.cloudinaryUrl,
+          photographerName: 'AI Generated',
+          photographerUrl: 'https://cloudinary.com',
+          description: image.prompt.slice(0, 1000),
+          width,
+          height,
+          isTopRated,
+          categoryId,
+          assignedById: userId,
+        },
+      })
+    } catch (err) {
+      if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+        return 'DUPLICATE' as const
+      }
+      throw err
+    }
   },
 }

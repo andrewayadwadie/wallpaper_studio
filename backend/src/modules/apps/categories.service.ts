@@ -22,7 +22,7 @@ export async function listCategories(appId: string) {
   return prisma.category.findMany({
     where: { appId },
     orderBy: [{ displayOrder: 'asc' }, { createdAt: 'asc' }],
-    include: { _count: { select: { imageAssignments: true } } },
+    include: { _count: { select: { imageAssignments: true, uploadedImages: true } } },
   })
 }
 
@@ -31,7 +31,7 @@ export async function createCategory(appId: string, data: CreateCategoryBody) {
   try {
     return await prisma.category.create({
       data: { name: data.name, displayOrder: data.displayOrder, appId },
-      include: { _count: { select: { imageAssignments: true } } },
+      include: { _count: { select: { imageAssignments: true, uploadedImages: true } } },
     })
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
@@ -51,7 +51,7 @@ export async function updateCategory(appId: string, categoryId: string, data: Up
         ...(data.name !== undefined ? { name: data.name } : {}),
         ...(data.displayOrder !== undefined ? { displayOrder: data.displayOrder } : {}),
       },
-      include: { _count: { select: { imageAssignments: true } } },
+      include: { _count: { select: { imageAssignments: true, uploadedImages: true } } },
     })
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
@@ -78,18 +78,58 @@ export async function getCategoryImages(
   const category = await verifyCategory(appId, categoryId)
   if (!category) throw AppError.notFound('Category not found')
 
-  const [images, total] = await Promise.all([
+  const skip = (page - 1) * limit
+
+  const [imageAssignments, uploadedImgs] = await Promise.all([
     prisma.imageAssignment.findMany({
       where: { categoryId },
       orderBy: { assignedAt: 'desc' },
-      skip: (page - 1) * limit,
-      take: limit,
     }),
-    prisma.imageAssignment.count({ where: { categoryId } }),
+    prisma.uploadedImage.findMany({
+      where: { categoryId },
+      orderBy: { createdAt: 'desc' },
+    }),
   ])
 
+  const existingMapped = imageAssignments.map((img) => ({
+    id: img.id,
+    unsplashId: img.unsplashId,
+    imageUrl: img.imageUrl,
+    thumbUrl: img.thumbUrl,
+    photographerName: img.photographerName,
+    photographerUrl: img.photographerUrl,
+    description: img.description ?? null,
+    isTopRated: img.isTopRated,
+    width: img.width,
+    height: img.height,
+    assignedAt: img.assignedAt.toISOString(),
+    source: 'unsplash' as const,
+  }))
+
+  const uploadedMapped = uploadedImgs.map((u) => ({
+    id: u.id,
+    unsplashId: u.id,
+    imageUrl: u.storageUrl,
+    thumbUrl: u.thumbUrl,
+    photographerName: 'Device Upload',
+    photographerUrl: '',
+    description: null,
+    isTopRated: u.isTopRated,
+    width: 0,
+    height: 0,
+    assignedAt: u.createdAt.toISOString(),
+    source: 'upload' as const,
+  }))
+
+  const allImages = [...existingMapped, ...uploadedMapped].sort(
+    (a, b) => new Date(b.assignedAt).getTime() - new Date(a.assignedAt).getTime(),
+  )
+
+  const paginated = allImages.slice(skip, skip + limit)
+  const total = allImages.length
+
   return {
-    images,
+    images: paginated,
     pagination: {
       page,
       limit,

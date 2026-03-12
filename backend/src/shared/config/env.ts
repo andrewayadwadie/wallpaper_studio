@@ -19,6 +19,9 @@ const envSchema = z.object({
   NANO_BANANA_API_URL: z.string().default(''),
   // Unsplash image browser
   UNSPLASH_ACCESS_KEY: z.string().default(''),
+  // Storage provider for device uploads
+  STORAGE_PROVIDER: z.enum(['cloudinary', 'local']).default('cloudinary'),
+  UPLOAD_DIR: z.string().default('./uploads'),
 })
 
 const _parsed = envSchema.safeParse(process.env)
