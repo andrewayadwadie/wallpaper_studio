@@ -20,10 +20,10 @@
 
 **⚠️ CRITICAL**: Run before any other task — these files block all subsequent work.
 
-- [ ] T001 Create `vercel.json` at repository root with rewrite rules: `/api/*` → `/api/index.ts` and `/(.*)` → `/index.html`, configure output directory as `frontend/dist`, and set framework preset to None
-- [ ] T002 Create `backend/api/index.ts` serverless entry point that imports Fastify app from `backend/src/app.ts`, exports default handler accepting Vercel request/response, and preserves all middleware (Helmet, rate limiting, CORS)
-- [ ] T003 Update `backend/package.json` to add `postinstall` script: `"postinstall": "prisma generate"` for automatic Prisma client generation during Vercel builds
-- [ ] T004 Create `vercel.ignore` at repository root to exclude unnecessary files from deployment: `.git/`, `node_modules/`, `.env*`, `*.log`, `coverage/`, `.vscode/`, `.DS_Store`
+- [X] T001 Create `vercel.json` at repository root with rewrite rules: `/api/*` → `/api/index.ts` and `/(.*)` → `/index.html`, configure output directory as `frontend/dist`, and set framework preset to None
+- [X] T002 Create `backend/api/index.ts` serverless entry point that imports Fastify app from `backend/src/app.ts`, exports default handler accepting Vercel request/response, and preserves all middleware (Helmet, rate limiting, CORS)
+- [X] T003 Update `backend/package.json` to add `postinstall` script: `"postinstall": "prisma generate"` for automatic Prisma client generation during Vercel builds
+- [X] T004 Create `vercel.ignore` at repository root to exclude unnecessary files from deployment: `.git/`, `node_modules/`, `.env*`, `*.log`, `coverage/`, `.vscode/`, `.DS_Store`
 
 **Checkpoint**: `vercel.json`, `backend/api/index.ts`, and `backend/package.json` exist with correct configuration; `vercel.ignore` excludes build artifacts.
 
