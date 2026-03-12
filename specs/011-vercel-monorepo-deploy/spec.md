@@ -5,11 +5,15 @@
 **Status**: Draft
 **Input**: User description: "Configure project for deployment on Vercel via GitHub Integration. The goal is to enable automatic builds on git push. The project is a Monorepo with /frontend and /backend."
 
+## Clarifications
+
+### Session 2026-03-12
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Vercel Project Configuration (Priority: P1)
 
-DevOps engineer wants to configure the monorepo for automatic deployment to Vercel when pushing code to GitHub. The engineer needs to set up Vercel configuration files that route API requests to the backend Fastify server while serving the React frontend for all other requests.
+DevOps engineer wants to configure monorepo for automatic deployment to Vercel when pushing code to GitHub. The engineer needs to set up Vercel configuration files that route API requests to backend Fastify server while serving React frontend for all other requests.
 
 **Why this priority**: This is the foundation that enables all subsequent deployment automation. Without proper Vercel configuration, the monorepo cannot be deployed correctly.
 
@@ -17,7 +21,7 @@ DevOps engineer wants to configure the monorepo for automatic deployment to Verc
 
 **Acceptance Scenarios**:
 
-1. **Given** monorepo with `/frontend` and `/backend` directories, **When** Vercel configuration is applied, **Then** requests to `/api/*` are routed to the Fastify backend server
+1. **Given** monorepo with `/frontend` and `/backend` directories, **When** Vercel configuration is applied, **Then** requests to `/api/*` are routed to Fastify backend server
 2. **Given** Vercel configuration is active, **When** user visits any non-API route, **Then** React frontend application is served correctly
 3. **Given** configuration files are in place, **When** code is pushed to GitHub, **Then** Vercel automatically triggers a build and deployment
 
@@ -29,7 +33,7 @@ DevOps engineer needs to create a serverless entry point that allows Vercel's No
 
 **Why this priority**: Without a serverless-compatible entry point, Vercel cannot execute the backend. This is critical for the backend to function in the serverless environment.
 
-**Independent Test**: Engineer creates `backend/api/index.ts` that exports the Fastify app instance, commits the file, and Vercel successfully invokes the backend API endpoints.
+**Independent Test**: Engineer creates `backend/api/index.ts` that exports the Fastify app instance, commits the file, and Vercel successfully invokes backend API endpoints.
 
 **Acceptance Scenarios**:
 
@@ -43,13 +47,13 @@ DevOps engineer needs to create a serverless entry point that allows Vercel's No
 
 DevOps engineer needs to ensure Prisma generates the client automatically during the Vercel build process. This prevents runtime errors from missing Prisma client files.
 
-**Why this priority**: Prisma client must be generated before the application can interact with the database. If generation fails during build, the application will crash at runtime.
+**Why this priority**: The Prisma client must be generated before the application can interact with the database. If generation fails during build, the application will crash at runtime.
 
 **Independent Test**: Engineer updates `backend/package.json` with postinstall or build script, pushes to GitHub, and Vercel build completes successfully with Prisma client generated.
 
 **Acceptance Scenarios**:
 
-1. **Given** backend dependencies installed during Vercel build, **When** postinstall script runs, **Then** Prisma generates the client successfully
+1. **Given** backend dependencies installed during Vercel build, **When** postinstall script runs, **Then** Prisma generates client successfully
 2. **Given** Prisma schema changes, **When** new deployment occurs, **Then** updated Prisma client is used in the running application
 3. **Given** Vercel build process, **When** generation completes, **Then** no runtime errors related to missing Prisma client occur
 
@@ -61,19 +65,19 @@ DevOps engineer needs to configure all required environment variables in the Ver
 
 **Why this priority**: Without proper environment variables, the application cannot connect to databases, authenticate users, or validate requests. This is critical for the application to function.
 
-**Independent Test**: Engineer adds all required environment variables to Vercel Dashboard settings, triggers a deployment, and the application connects to database and authenticates successfully.
+**Independent Test**: Engineer adds all required environment variables to Vercel Dashboard settings, triggers a deployment, and application connects to database and authenticates successfully.
 
 **Acceptance Scenarios**:
 
-1. **Given** empty Vercel project environment, **When** engineer adds DATABASE_URL, **Then** application connects to the database on deployment
-2. **Given** environment variables configured, **When** application validates JWT tokens, **Then** authentication works correctly with the provided JWT_SECRET
+1. **Given** empty Vercel project environment, **When** engineer adds DATABASE_URL, **Then** application connects to database on deployment
+2. **Given** environment variables configured, **When** application validates JWT tokens, **Then** authentication works correctly with provided JWT_SECRET
 3. **Given** CORS_ORIGIN configured, **When** API receives requests, **Then** proper CORS headers are returned allowing frontend communication
 
 ---
 
 ### User Story 5 - Monorepo Build Configuration (Priority: P2)
 
-DevOps engineer needs to configure Vercel Dashboard settings to correctly build both the frontend and backend from the monorepo structure. This includes specifying the correct root directory, build commands, and output directories.
+DevOps engineer needs to configure Vercel Dashboard settings to correctly build both frontend and backend from the monorepo structure. This includes specifying the correct root directory, build commands, and output directories.
 
 **Why this priority**: Proper build settings are essential for Vercel to understand the monorepo structure and compile both parts correctly. Incorrect settings cause build failures.
 
@@ -98,7 +102,7 @@ DevOps engineer needs to configure Vercel Dashboard settings to correctly build 
 ### Functional Requirements
 
 - **FR-001**: System MUST provide Vercel configuration file at repository root that defines routing rules for monorepo
-- **FR-002**: System MUST route all requests matching `/api/*` pattern to the Fastify backend server
+- **FR-002**: System MUST route all requests matching `/api/*` pattern to Fastify backend server
 - **FR-003**: System MUST serve React frontend application for all requests not matching `/api/*` pattern
 - **FR-004**: System MUST provide serverless entry point that exports Fastify app instance for Vercel Node.js runtime
 - **FR-005**: Serverless entry point MUST import existing Fastify app from `backend/src/app.ts` without modifying core logic
@@ -126,14 +130,14 @@ DevOps engineer needs to configure Vercel Dashboard settings to correctly build 
 
 - **SC-001**: Vercel automatically triggers deployment within 2 minutes of pushing code to GitHub
 - **SC-002**: 100% of API requests to `/api/*` routes are correctly served by Fastify backend
-- **SC-003**: 100% of frontend page loads serve the React application without routing errors
+- **SC-003**: 100% of frontend page loads serve React application without routing errors
 - **SC-004**: Prisma client generation completes successfully on every build without manual intervention
 - **SC-005**: All required environment variables are documented and configurable in Vercel Dashboard
 - **SC-006**: Deployment completes successfully with zero build failures from Vercel configuration
 
 ### User Experience Outcomes
 
-- **UE-001**: DevOps engineer can configure Vercel deployment in under 30 minutes using the provided guide
+- **UE-001**: DevOps engineer can configure Vercel deployment in under 30 minutes using provided guide
 - **UE-002**: New team members can replicate deployment setup using documented steps
 - **UE-003**: Deployment process requires no manual intervention after initial configuration
 
