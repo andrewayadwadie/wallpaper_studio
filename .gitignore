@@ -45,3 +45,6 @@ coverage/
 # Temporary
 *.tmp
 *.temp
+
+.vercel
+.env*.local
