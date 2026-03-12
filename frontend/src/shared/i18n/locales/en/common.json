@@ -1,6 +1,8 @@
 {
+  "brand": { "name": "Andrew's Studio", "tagline": "Wallpaper content management" },
+  "topBar": { "searchPlaceholder": "Search apps, categories, images..." },
   "app": {
-    "title": "Wallpaper Studio",
+    "title": "Andrew's Studio",
     "version": "v{{version}}"
   },
   "nav": {
@@ -30,8 +32,12 @@
     }
   },
   "home": {
-    "title": "Welcome to Wallpaper Studio",
-    "subtitle": "Manage your wallpaper content from one place"
+    "title": "Welcome to Andrew's Studio",
+    "subtitle": "Manage your wallpaper content from one place",
+    "featured": "Featured",
+    "seeAll": "See All",
+    "noApps": "No apps yet",
+    "categories": "categories"
   },
   "features": {
     "ai": {

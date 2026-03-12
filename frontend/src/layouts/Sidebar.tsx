@@ -28,17 +28,16 @@ export function Sidebar({ onClose }: SidebarProps) {
   const location = useLocation()
 
   return (
-    <aside className="flex flex-col w-64 h-full bg-brand-sidebar border-e border-brand-border">
-      {/* Logo */}
-      <div className="flex items-center gap-3 px-5 py-5 border-b border-brand-border">
-        <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-gradient-to-br from-brand-purple to-brand-cyan flex items-center justify-center">
-          <span className="text-base font-bold text-white">W</span>
+    <aside className="flex flex-col w-16 h-full bg-brand-sidebar border-e border-brand-border">
+      {/* Monogram */}
+      <div className="flex items-center justify-center py-4 border-b border-brand-border">
+        <div className="w-8 h-8 rounded-lg bg-brand-input flex items-center justify-center flex-shrink-0">
+          <span className="text-white font-bold text-lg leading-none">A</span>
         </div>
-        <span className="text-white font-semibold text-sm">{t('app.title')}</span>
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+      <nav className="flex-1 flex flex-col items-center py-4 gap-1 overflow-y-auto">
         {NAV_ITEMS.map(({ key, path, icon: Icon }) => {
           const isActive =
             path === '/dashboard'
@@ -50,24 +49,22 @@ export function Sidebar({ onClose }: SidebarProps) {
               key={path}
               to={path}
               onClick={onClose}
+              aria-label={t(key)}
               className={cn(
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors',
+                'flex items-center justify-center w-10 h-10 rounded-lg transition-colors',
                 isActive
-                  ? 'bg-brand-cyan text-brand-bg'
-                  : 'text-brand-muted hover:text-white hover:bg-white/5',
+                  ? 'text-white'
+                  : 'text-brand-inactive hover:text-white',
               )}
             >
-              <Icon className="w-4 h-4 flex-shrink-0" />
-              <span>{t(key)}</span>
+              <Icon className="w-5 h-5" />
             </Link>
           )
         })}
       </nav>
 
-      {/* Footer */}
-      <div className="px-5 py-4 border-t border-brand-border">
-        <p className="text-xs text-brand-muted/60">{t('app.version', { version: '1.0.0' })}</p>
-      </div>
+      {/* Footer spacer */}
+      <div className="py-4 border-t border-brand-border" />
     </aside>
   )
 }

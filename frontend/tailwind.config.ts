@@ -8,16 +8,27 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          bg: '#0d0621',
-          sidebar: '#160d38',
-          card: '#1a1040',
+          bg: '#1A1A1A',
+          sidebar: '#111111',
+          card: '#242424',
           cyan: '#00e5ff',
           'cyan-dark': '#00bcd4',
           purple: '#7c3aed',
           'purple-light': '#a855f7',
-          muted: '#94a3b8',
-          border: 'rgba(255,255,255,0.07)',
+          muted: '#9E9E9E',
+          border: '#2E2E2E',
+          input: '#2E2E2E',
+          inactive: '#555555',
+          'accent-orange': '#FF6B35',
+          'accent-blue': '#4A90E2',
+          'accent-green': '#4CAF50',
+          'accent-purple': '#7B68EE',
+          'accent-red': '#E84040',
+          'accent-yellow': '#F5C518',
         },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
         'brand-gradient': 'linear-gradient(135deg, #7c3aed 0%, #00e5ff 100%)',
