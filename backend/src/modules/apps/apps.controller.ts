@@ -16,7 +16,7 @@ export const appsController = {
   async createApp(request: FastifyRequest, reply: FastifyReply) {
     const parsed = CreateAppSchema.safeParse(request.body)
     if (!parsed.success) {
-      return reply.status(400).send({ success: false, data: null, message: parsed.error.issues[0]?.message ?? 'Validation error' })
+      return reply.status(422).send({ success: false, data: null, message: parsed.error.issues[0]?.message ?? 'Validation error' })
     }
     const app = await appsService.createApp(parsed.data)
     return reply.status(201).send({ success: true, data: { app }, message: 'App created' })
@@ -25,7 +25,7 @@ export const appsController = {
   async updateApp(request: FastifyRequest, reply: FastifyReply) {
     const parsed = UpdateAppSchema.safeParse(request.body)
     if (!parsed.success) {
-      return reply.status(400).send({ success: false, data: null, message: parsed.error.issues[0]?.message ?? 'Validation error' })
+      return reply.status(422).send({ success: false, data: null, message: parsed.error.issues[0]?.message ?? 'Validation error' })
     }
     const app = await appsService.updateApp((request.params as { id: string }).id, parsed.data)
     return reply.status(200).send({ success: true, data: { app }, message: 'App updated' })

@@ -6,9 +6,10 @@ import { listApps, listCategories } from '@/features/apps-management/api/appsMan
 interface UploadFormProps {
   onSubmit: (categoryId: string, isTopRated: boolean) => void
   isUploading: boolean
+  submitLabel?: string
 }
 
-export function UploadForm({ onSubmit, isUploading }: UploadFormProps) {
+export function UploadForm({ onSubmit, isUploading, submitLabel }: UploadFormProps) {
   const { t } = useTranslation()
   const [selectedAppId, setSelectedAppId] = useState('')
   const [selectedCategoryId, setSelectedCategoryId] = useState('')
@@ -107,7 +108,7 @@ export function UploadForm({ onSubmit, isUploading }: UploadFormProps) {
         disabled={!selectedCategoryId || isUploading}
         className="w-full py-3 rounded-lg bg-brand-cyan text-brand-bg font-semibold text-sm transition-opacity disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90"
       >
-        {isUploading ? t('upload.form.uploading') : t('upload.form.submit')}
+        {isUploading ? t('upload.form.uploading') : (submitLabel ?? t('upload.form.submit'))}
       </button>
     </form>
   )

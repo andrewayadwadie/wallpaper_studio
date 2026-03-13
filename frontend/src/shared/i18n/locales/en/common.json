@@ -205,7 +205,23 @@
       "badType": "Unsupported file type",
       "uploadFailed": "Upload failed — please try again",
       "categoryNotFound": "Category not found, please reselect",
-      "storageUnavailable": "Storage unavailable, please try again later"
+      "storageUnavailable": "Storage unavailable, please try again later",
+      "duplicate": "Duplicate file — already in this category"
+    },
+    "batch": {
+      "counter": "{{completed}} of {{total}} complete",
+      "uploading": "Uploading {{active}} file(s)…",
+      "noValidFiles": "No valid files to upload",
+      "clearAll": "Clear All",
+      "addMore": "Add More",
+      "uploadBatch": "Upload {{count}} File(s)",
+      "uploadAnother": "Upload Another Batch",
+      "goToManage": "Go to Manage Apps",
+      "summary": "{{success}} of {{total}} files uploaded successfully",
+      "navGuard": "Uploads in progress — leaving will cancel them. Continue?",
+      "duplicate": "Duplicate file skipped",
+      "maxFiles": "Maximum 50 files per batch",
+      "remove": "Remove file"
     }
   },
   "aiGenerate": {

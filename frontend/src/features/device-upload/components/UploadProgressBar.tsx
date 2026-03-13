@@ -11,7 +11,13 @@ export function UploadProgressBar({ percent }: UploadProgressBarProps) {
         <span>Uploading...</span>
         <span>{percent}%</span>
       </div>
-      <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+      <div
+        role="progressbar"
+        aria-valuenow={percent}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        className="w-full h-2 rounded-full bg-white/10 overflow-hidden"
+      >
         <div
           className="h-full rounded-full bg-brand-cyan transition-all duration-200"
           style={{ width: `${percent}%`, marginInlineStart: 0 }}
