@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ImageIcon } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
@@ -21,13 +21,16 @@ export function ImageGrid({ appId, categoryId, isExpanded }: ImageGridProps) {
   const [editImage, setEditImage] = useState<ImageSummary | null>(null)
   const { data, isLoading } = useCategoryImages(appId, categoryId, page, isExpanded)
 
-  // Accumulate pages
-  if (data && page > 1 && allImages.length < page * 20) {
-    setAllImages((prev) => {
-      const ids = new Set(prev.map((i) => i.id))
-      return [...prev, ...data.images.filter((i) => !ids.has(i.id))]
-    })
-  }
+  // Accumulate pages after data loads
+  useEffect(() => {
+    if (data && page > 1) {
+      setAllImages((prev) => {
+        const ids = new Set(prev.map((i) => i.id))
+        return [...prev, ...data.images.filter((i) => !ids.has(i.id))]
+      })
+    }
+  }, [data, page])
+
   const displayImages = page === 1 ? (data?.images ?? []) : allImages
   const hasMore = data ? page < data.pagination.totalPages : false
 

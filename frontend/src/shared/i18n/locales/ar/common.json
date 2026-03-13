@@ -205,7 +205,23 @@
       "badType": "نوع الملف غير مدعوم",
       "uploadFailed": "فشل الرفع — يرجى المحاولة مجدداً",
       "categoryNotFound": "الفئة غير موجودة، يرجى إعادة الاختيار",
-      "storageUnavailable": "التخزين غير متاح، يرجى المحاولة لاحقاً"
+      "storageUnavailable": "التخزين غير متاح، يرجى المحاولة لاحقاً",
+      "duplicate": "ملف مكرر — موجود بالفعل في هذه الفئة"
+    },
+    "batch": {
+      "counter": "{{completed}} من {{total}} مكتمل",
+      "uploading": "جارٍ رفع {{active}} ملف...",
+      "noValidFiles": "لا توجد ملفات صالحة للرفع",
+      "clearAll": "مسح الكل",
+      "addMore": "إضافة المزيد",
+      "uploadBatch": "رفع {{count}} ملف",
+      "uploadAnother": "رفع دفعة أخرى",
+      "goToManage": "الذهاب إلى إدارة التطبيقات",
+      "summary": "تم رفع {{success}} من {{total}} ملف بنجاح",
+      "navGuard": "الرفع جارٍ — المغادرة ستؤدي إلى إلغائه. هل تريد المتابعة؟",
+      "duplicate": "تم تخطي الملف المكرر",
+      "maxFiles": "الحد الأقصى 50 ملفاً في كل دفعة",
+      "remove": "إزالة الملف"
     }
   },
   "aiGenerate": {
