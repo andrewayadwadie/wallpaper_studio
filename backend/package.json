@@ -10,7 +10,8 @@
     "create-admin": "tsx scripts/create-admin.ts",
     "prisma:migrate": "prisma migrate dev",
     "prisma:generate": "prisma generate",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@fastify/cookie": "^9.3.1",
@@ -22,6 +23,7 @@
     "@fastify/static": "^9.0.0",
     "@google/genai": "^1.44.0",
     "@prisma/client": "^5.14.0",
+    "@vercel/node": "^5.6.15",
     "bcrypt": "^5.1.1",
     "cloudinary": "^2.9.0",
     "dotenv": "^16.4.5",
