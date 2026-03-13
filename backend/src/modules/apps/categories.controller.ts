@@ -18,7 +18,7 @@ export const categoriesController = {
     const parsed = CreateCategorySchema.safeParse(request.body)
     if (!parsed.success) {
       return reply
-        .status(400)
+        .status(422)
         .send({ success: false, data: null, message: parsed.error.issues[0]?.message ?? 'Validation error' })
     }
     const category = await categoriesService.createCategory((request.params as { appId: string }).appId, parsed.data)
@@ -32,7 +32,7 @@ export const categoriesController = {
     const parsed = UpdateCategorySchema.safeParse(request.body)
     if (!parsed.success) {
       return reply
-        .status(400)
+        .status(422)
         .send({ success: false, data: null, message: parsed.error.issues[0]?.message ?? 'Validation error' })
     }
     const params = request.params as { appId: string; categoryId: string }

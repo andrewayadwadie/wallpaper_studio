@@ -1,0 +1,27 @@
+{
+  "name": "wallpaper_studio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:backend": "cd backend && npx dotenv -e .env.test -- npx vitest run",
+    "test:frontend": "cd frontend && npx vitest run",
+    "test:e2e": "npx playwright test",
+    "test:all": "npm run test:backend && npm run test:frontend"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrewayadwadie/wallpaper_studio.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/andrewayadwadie/wallpaper_studio/issues"
+  },
+  "homepage": "https://github.com/andrewayadwadie/wallpaper_studio#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}
