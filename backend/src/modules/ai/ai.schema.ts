@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
 export const GenerateRequestSchema = z.object({
-  prompt: z.string().min(1, 'Prompt is required').max(500, 'Prompt must be 500 characters or fewer'),
+  prompt: z.string().min(1, 'Prompt is required'),
   style: z.enum([
     // Original styles
     'cinematic', 'anime', 'abstract', 'nature', 'cosmic', 'dark',

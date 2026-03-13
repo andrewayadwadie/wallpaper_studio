@@ -76,20 +76,33 @@ export function buildEnrichedPrompt(formState: GenerationFormState): string {
   return prompt
 }
 
+export const WALLPAPER_SYSTEM_PROMPT = `You are a mobile wallpaper image generation specialist. Your sole purpose is to generate stunning, ultra-high quality wallpapers optimized for smartphone displays.
+
+STRICT TECHNICAL REQUIREMENTS — NEVER VIOLATE THESE:
+
+Dimensions & Format: Generate images in PORTRAIT orientation only (9:16 aspect ratio). Resolution: 1080x1920 minimum, target 4K quality (2160x3840). Fill the ENTIRE canvas edge-to-edge with visual content. NO borders, NO frames, NO device mockups, NO phone frame overlays. NO white space, NO padding, NO margins on any edge. The image must bleed completely to all four corners.
+
+Quality Standards: Ultra-sharp 4K clarity throughout the entire image. Rich, vibrant colors with deep contrast. Photorealistic or hyper-detailed artistic rendering. No blur except intentional artistic depth-of-field effects. No compression artifacts, no pixelation.
+
+Absolute Prohibitions: NO phone/device frame or mockup. NO watermarks of any kind. NO text overlays or UI elements. NO white or colored borders. NO letterboxing or pillarboxing. NO rounded corners suggesting a device screen. NO shadows suggesting the image is placed on a surface.
+
+OUTPUT BEHAVIOR: Treat every image request as a direct wallpaper canvas. The image IS the wallpaper — not a preview, not a mockup.`
+
+export const WALLPAPER_SYSTEM_PROMPT_PREFIX = 'You are a mobile wallpaper image generation specialist.'
+
 /**
- * Append AI Enhance suffix to existing prompt
+ * Prepend the wallpaper specialist system prompt to the user's prompt.
+ * - If prompt already starts with the system prompt, returns unchanged (no duplication).
+ * - If prompt is empty, returns system prompt alone.
+ * - Otherwise, prepends system prompt + double newline + user prompt.
  */
-export function appendAIEnhance(prompt: string): string {
-  const suffix = ', professional wallpaper photography, masterful composition, stunning visual impact, award-winning digital art'
-  const maxLength = 500
-
-  // Don't exceed prompt limit
-  if (prompt.length + suffix.length > maxLength) {
-    // Truncate suffix if needed
-    const availableSpace = maxLength - prompt.length
-    const truncatedSuffix = suffix.slice(0, availableSpace)
-    return prompt + truncatedSuffix
+export function prependWallpaperSystemPrompt(prompt: string): string {
+  const trimmed = prompt.trimStart()
+  if (trimmed.startsWith(WALLPAPER_SYSTEM_PROMPT_PREFIX)) {
+    return prompt
   }
-
-  return prompt + suffix
+  if (!trimmed) {
+    return WALLPAPER_SYSTEM_PROMPT
+  }
+  return WALLPAPER_SYSTEM_PROMPT + '\n\n' + prompt
 }

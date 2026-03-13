@@ -9,7 +9,8 @@
       "Bash(git pull:*)",
       "Bash(git fetch:*)",
       "Bash(powershell.exe -File \".specify/scripts/powershell/create-new-feature.ps1\" -Json -Number 12 -ShortName \"multi-image-upload\" \"Multiple device image upload - extend existing single image upload to support selecting and uploading multiple image files at once\")",
-      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\(''''upload'''', {}\\), indent=2\\)\\)\")"
+      "Bash(python -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\(''''upload'''', {}\\), indent=2\\)\\)\")",
+      "Bash(powershell.exe -File \".specify/scripts/powershell/create-new-feature.ps1\" -Json -Number 13 -ShortName \"ai-prompt-enhance\" \"AI description field: remove character limit \\(unlimited text\\). AI-Enhance button: prepend a fixed wallpaper specialist system prompt that enforces portrait 9:16 ratio, 4K quality, edge-to-edge fill, no device frames, no watermarks, no borders.\")"
     ],
     "additionalDirectories": [
       "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\012-multi-image-upload"

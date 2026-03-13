@@ -43,7 +43,7 @@ model User {
 model GeneratedImage {
   id            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   userId        String   @db.Uuid
-  prompt        String   @db.VarChar(500)
+  prompt        String   @db.Text
   style         String   @db.VarChar(100)
   size          String   @db.VarChar(50)
   provider      Provider
