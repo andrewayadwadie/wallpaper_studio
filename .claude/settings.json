@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e \":*)",
+      "Bash(\"c:/Users/Dell/Documents/claude/wallpaper_studio/backend/prisma/migrations/20260311120000_add_user_name_field/migration.sql\":*)",
+      "Bash(node backend/scripts/write-postman.js)",
+      "Bash(node scripts/write-postman.js)",
+      "Bash(powershell -File .specify/scripts/powershell/create-new-feature.ps1 -Json \"Redesign the dashboard with the Fauget App Store design system: dark theme \\(#1A1A1A canvas, #111111 sidebar, #242424 cards\\), Inter/DM Sans font, 3-zone layout \\(64px icon sidebar, main content, right panel\\), and rebrand from Wallpaper Studio to Andrews Studio with an A monogram logo.\" -Number 10 -ShortName \"dashboard-redesign\")"
+    ]
+  }
+}

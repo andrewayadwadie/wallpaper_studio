@@ -1,0 +1,488 @@
+{
+  "brand": { "name": "استوديو أندرو", "tagline": "إدارة محتوى الخلفيات" },
+  "topBar": { "searchPlaceholder": "ابحث في التطبيقات والفئات والصور..." },
+  "app": {
+    "title": "استوديو أندرو",
+    "version": "الإصدار {{version}}"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "ai": "الذكاء الاصطناعي",
+    "unsplash": "أونسبلاش",
+    "upload": "رفع الملفات",
+    "manage": "إدارة التطبيقات",
+    "notifications": "الإشعارات"
+  },
+  "topbar": {
+    "openMenu": "فتح القائمة",
+    "switchLanguage": "تغيير اللغة",
+    "logout": "تسجيل الخروج"
+  },
+  "login": {
+    "subtitle": "لوحة تحكم المدير",
+    "heading": "تسجيل الدخول إلى حسابك",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "admin@example.com",
+    "passwordLabel": "كلمة المرور",
+    "passwordPlaceholder": "••••••••",
+    "submit": "تسجيل الدخول",
+    "submitting": "جارٍ تسجيل الدخول...",
+    "error": {
+      "generic": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+    }
+  },
+  "home": {
+    "title": "مرحباً بك في استوديو أندرو",
+    "subtitle": "أدر محتوى خلفيات شاشتك من مكان واحد",
+    "featured": "مميز",
+    "seeAll": "عرض الكل",
+    "noApps": "لا توجد تطبيقات بعد",
+    "categories": "فئات"
+  },
+  "features": {
+    "ai": {
+      "title": "توليد الذكاء الاصطناعي",
+      "description": "أنشئ خلفيات مذهلة باستخدام نماذج Gemini AI"
+    },
+    "unsplash": {
+      "title": "متصفح أونسبلاش",
+      "description": "تصفح وأختر صور عالية الجودة من أونسبلاش"
+    },
+    "upload": {
+      "title": "رفع من الجهاز",
+      "description": "ارفع الخلفيات مباشرة من جهازك"
+    },
+    "manage": {
+      "title": "إدارة التطبيقات",
+      "description": "أدر التطبيقات والفئات للعملاء على الأجهزة المحمولة"
+    },
+    "notifications": {
+      "title": "الإشعارات الفورية",
+      "description": "أرسل إشعارات لمستخدمي تطبيق الجوال"
+    }
+  },
+  "placeholder": {
+    "title": "قريباً",
+    "description": "هذه الميزة قيد التطوير حالياً. تحقق مجدداً قريباً."
+  },
+  "errors": {
+    "serverUnreachable": "تعذّر الاتصال بالخادم. يرجى المحاولة مرة أخرى.",
+    "sessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    "unexpected": "حدث خطأ غير متوقع. يرجى إعادة تحميل الصفحة."
+  },
+  "unsplash": {
+    "pageTitle": "متصفح أونسبلاش",
+    "pageSubtitle": "تصفح صور أونسبلاش وأضفها إلى تطبيقاتك",
+    "loadMore": "تحميل المزيد",
+    "noResults": "لم يتم العثور على صور",
+    "noResultsHint": "جرب اختيار فئة مختلفة",
+    "searchEmpty": "لا نتائج لبحثك",
+    "searchEmptyHint": "جرب كلمات مفتاحية مختلفة",
+    "searchPlaceholder": "ابحث عن صور...",
+    "loading": "جارٍ التحميل...",
+    "retry": "إعادة المحاولة",
+    "loadMoreError": "فشل تحميل المزيد من الصور",
+    "rateLimited": "خدمة الصور غير متاحة مؤقتاً — يرجى المحاولة مرة أخرى قريباً.",
+    "modal": {
+      "close": "إغلاق",
+      "addToApp": "إضافة إلى التطبيق",
+      "download": "تنزيل إلى الجهاز",
+      "downloads": "{{count}} تنزيل",
+      "downloadsLabel": "تنزيل",
+      "by": "صورة بواسطة"
+    },
+    "assign": {
+      "title": "إضافة إلى التطبيق",
+      "selectApp": "اختر تطبيقاً",
+      "selectCategory": "اختر فئة",
+      "topRated": "وضع علامة كأفضل تقييماً",
+      "confirm": "تأكيد",
+      "success": "تمت إضافة الصورة إلى التطبيق بنجاح",
+      "duplicate": "تمت إضافة هذه الصورة إلى هذه الفئة مسبقاً",
+      "error": "فشل إضافة الصورة إلى التطبيق",
+      "noApps": "لا تطبيقات متاحة — أنشئ تطبيقاً أولاً",
+      "noCategories": "لا فئات — أضف فئة إلى هذا التطبيق أولاً"
+    }
+  },
+  "manage": {
+    "pageTitle": "التطبيقات والفئات",
+    "pageSubtitle": "أدر التطبيقات والفئات وصورها",
+    "noAppSelected": "اختر تطبيقاً لعرض فئاته",
+    "app": {
+      "addNew": "إضافة تطبيق جديد",
+      "editApp": "تعديل التطبيق",
+      "deleteApp": "حذف التطبيق",
+      "deleteAppConfirm": "سيؤدي هذا إلى حذف التطبيق وجميع فئاته وصوره نهائياً.",
+      "deleteAppConfirmWithCount": "سيؤدي هذا إلى حذف {{categories}} فئة و {{images}} صورة نهائياً.",
+      "platform": {
+        "android": "أندرويد",
+        "ios": "iOS",
+        "both": "أندرويد و iOS"
+      },
+      "categories": "{{count}} فئات",
+      "form": {
+        "name": "اسم التطبيق",
+        "namePlaceholder": "أدخل اسم التطبيق",
+        "description": "الوصف",
+        "descriptionPlaceholder": "وصف اختياري",
+        "platform": "المنصة",
+        "platformPlaceholder": "اختر المنصة"
+      },
+      "errors": {
+        "duplicateName": "يوجد تطبيق بهذا الاسم بالفعل"
+      }
+    },
+    "category": {
+      "addNew": "إضافة فئة",
+      "editCategory": "تعديل الفئة",
+      "deleteCategory": "حذف الفئة",
+      "deleteConfirmWithImages": "سيؤدي هذا إلى حذف هذه الفئة و {{count}} صورة نهائياً.",
+      "deleteConfirmEmpty": "سيؤدي هذا إلى حذف هذه الفئة الفارغة نهائياً.",
+      "images": "{{count}} صور",
+      "form": {
+        "name": "اسم الفئة",
+        "namePlaceholder": "أدخل اسم الفئة",
+        "displayOrder": "ترتيب العرض"
+      },
+      "errors": {
+        "duplicateName": "توجد فئة بهذا الاسم في هذا التطبيق بالفعل"
+      }
+    },
+    "image": {
+      "topRated": "الأعلى تقييماً",
+      "edit": "تعديل الصورة",
+      "delete": "حذف الصورة",
+      "move": "نقل إلى فئة",
+      "photographer": "صورة بواسطة {{name}}",
+      "loadMore": "تحميل المزيد",
+      "noImages": "لا توجد صور في هذه الفئة بعد",
+      "editImage": "تعديل الصورة",
+      "deleteConfirm": "سيؤدي هذا إلى إزالة الصورة من هذه الفئة نهائياً.",
+      "form": {
+        "topRated": "تحديد كأعلى تقييماً",
+        "targetCategory": "نقل إلى فئة"
+      },
+      "errors": {
+        "crossAppMove": "لا يمكن نقل الصورة إلى فئة في تطبيق مختلف",
+        "duplicateAssignment": "هذه الصورة مضافة بالفعل إلى الفئة المستهدفة"
+      }
+    },
+    "confirm": {
+      "cancel": "إلغاء",
+      "delete": "حذف",
+      "save": "حفظ",
+      "create": "إنشاء"
+    }
+  },
+  "upload": {
+    "nav": "رفع ملف",
+    "pageTitle": "رفع صورة",
+    "pageSubtitle": "ارفع صورة من جهازك وخصصها لتطبيق وفئة",
+    "dropZone": {
+      "instruction": "اسحب الصورة وأفلتها هنا",
+      "or": "أو",
+      "browse": "تصفح الملفات",
+      "hint": "يدعم JPEG و PNG و WebP والمزيد — 10 ميغابايت كحد أقصى",
+      "multipleFiles": "ملف واحد فقط في كل مرة — سيتم استخدام الملف الأول"
+    },
+    "form": {
+      "app": "اختر التطبيق",
+      "appPlaceholder": "اختر تطبيقاً",
+      "category": "اختر الفئة",
+      "categoryPlaceholder": "اختر فئة",
+      "categoryEmpty": "لا توجد فئات بعد",
+      "topRated": "إضافة إلى المميزة",
+      "submit": "رفع الصورة",
+      "uploading": "جارٍ الرفع..."
+    },
+    "success": {
+      "title": "اكتمل الرفع!",
+      "viewInApp": "عرض في التطبيق",
+      "uploadAnother": "رفع صورة أخرى"
+    },
+    "error": {
+      "tooLarge": "حجم الملف كبير جداً — الحد الأقصى 10 ميغابايت",
+      "badType": "نوع الملف غير مدعوم",
+      "uploadFailed": "فشل الرفع — يرجى المحاولة مجدداً",
+      "categoryNotFound": "الفئة غير موجودة، يرجى إعادة الاختيار",
+      "storageUnavailable": "التخزين غير متاح، يرجى المحاولة لاحقاً"
+    }
+  },
+  "aiGenerate": {
+    "pageTitle": "توليد الصور بالذكاء الاصطناعي",
+    "form": {
+      "promptLabel": "وصف الصورة",
+      "promptPlaceholder": "صف خلفية الشاشة التي تريد توليدها...",
+      "promptHint": "{{count}}/500 حرف",
+      "styleLabel": "النمط البصري",
+      "sizeLabel": "حجم الإخراج",
+      "providerLabel": "مزود الذكاء الاصطناعي",
+      "categoryLabel": "الفئة (اختياري)",
+      "categoryPlaceholder": "اختر فئة",
+      "noCategoryOption": "بدون فئة"
+    },
+    "buttons": {
+      "generate": "توليد",
+      "generating": "جارٍ التوليد...",
+      "regenerate": "إعادة التوليد",
+      "download": "تنزيل",
+      "addToApp": "إضافة إلى التطبيق",
+      "backToGenerate": "العودة إلى التوليد"
+    },
+    "preview": {
+      "title": "الصورة المولّدة",
+      "empty": "ستظهر الصورة المولّدة هنا",
+      "zoom": "عرض بالشاشة الكاملة"
+    },
+    "quota": {
+      "warning": "تحذير: {{remaining}} توليد متبقٍ اليوم",
+      "exceeded": "تم الوصول إلى الحد اليومي. يُعاد الضبط عند منتصف الليل.",
+      "info": "{{used}}/{{limit}} صورة مولّدة اليوم"
+    },
+    "history": {
+      "title": "سجل التوليد",
+      "empty": "لم يتم توليد أي صور بعد. ابدأ بملء النموذج أعلاه.",
+      "loadMore": "تحميل المزيد"
+    },
+    "addToAppModal": {
+      "title": "إضافة الصورة إلى التطبيق",
+      "appLabel": "اختر التطبيق",
+      "appPlaceholder": "اختر تطبيقاً",
+      "categoryLabel": "الفئة",
+      "categoryPlaceholder": "اختر فئة",
+      "topRatedLabel": "وضع علامة كأفضل تقييماً",
+      "confirm": "إضافة إلى التطبيق",
+      "cancel": "إلغاء",
+      "success": "تمت إضافة الصورة إلى التطبيق بنجاح",
+      "error": "فشل إضافة الصورة إلى التطبيق"
+    },
+    "toast": {
+      "generateSuccess": "تم توليد الصورة بنجاح",
+      "generateError": "فشل توليد الصورة",
+      "downloadSuccess": "تم تنزيل الصورة",
+      "addToAppSuccess": "تمت إضافة الصورة إلى التطبيق بنجاح"
+    },
+    "validation": {
+      "promptRequired": "وصف الصورة مطلوب",
+      "styleRequired": "يرجى اختيار نمط بصري",
+      "sizeRequired": "يرجى اختيار حجم الإخراج",
+      "providerRequired": "يرجى اختيار مزود ذكاء اصطناعي",
+      "appRequired": "يرجى اختيار تطبيق"
+    },
+    "styles": {
+      "cinematic": "سينمائي",
+      "anime": "أنمي",
+      "abstract": "تجريدي",
+      "nature": "طبيعة",
+      "cosmic": "كوني",
+      "dark": "داكن",
+      "neon": "نيون",
+      "watercolor": "ألوان مائية",
+      "urban": "حضري",
+      "minimal": "بسيط",
+      "pastel": "باستيل",
+      "cyberpunk": "سايبربانك",
+      "islamic-geometric": "زخارف هندسية إسلامية",
+      "japanese-ukiyo-e": "أوكييو-إي ياباني",
+      "ancient-egypt": "مصر القديمة",
+      "bauhaus": "باوهاوس",
+      "mandala": "ماندالا / هندسة مقدسة",
+      "art-nouveau": "آرت نوفو",
+      "expressionism": "تعبيرية",
+      "surrealism": "سريالية",
+      "renaissance": "عصر النهضة",
+      "risograph": "طباعة ريسوغراف",
+      "biopunk": "بيوبانك",
+      "wireframe": "إطار سلكي / مخطط",
+      "astrophotography": "تصوير فلكي",
+      "quantum": "كمّي / جسيمات",
+      "glitch-art": "فن الخلل الرقمي",
+      "dark-forest": "غابة داكنة / كوتيجكور",
+      "oceanpunk": "أوشنبانك",
+      "primordial-earth": "الأرض البدائية",
+      "wabi-sabi": "وابي-سابي",
+      "glassmorphism": "مشهد زجاجي",
+      "liquid-chrome": "كروم سائل",
+      "lofi": "لوفاي / حنين",
+      "tarot": "بطاقة تاروت",
+      "vaporwave": "فابورويف",
+      "categoryOriginal": "أصلي",
+      "categoryCultural": "ثقافي وتاريخي",
+      "categoryArtistic": "فني وتاريخي",
+      "categoryScientific": "علمي وتقني",
+      "categoryNature": "طبيعة متخصصة",
+      "categoryModern": "مودرن ومبتكر"
+    },
+    "providers": {
+      "gemini": "Gemini Pro",
+      "nanoBanana": "Nano Banana 2",
+      "unavailable": "غير متاح"
+    },
+    "cached": "تم الاسترجاع من الذاكرة المؤقتة (فوري)",
+    "stats": {
+      "totalGenerated": "إجمالي المولّد",
+      "creditsUsed": "الرصيد المستخدم",
+      "avgQualityScore": "متوسط درجة الجودة",
+      "avgGenerationTime": "متوسط وقت التوليد"
+    },
+    "quotaBar": {
+      "title": "الحصة اليومية",
+      "resetsIn": "يعاد التعيين في {{hours}}س {{minutes}}د",
+      "exceeded": "تم تجاوز الحد اليومي"
+    },
+    "prompt": {
+      "label": "وصف الصورة",
+      "placeholder": "صف خلفية الشاشة التي تريد توليدها...",
+      "charCount": "{{count}}/500",
+      "counterWarning": "اقتراب الحد الأقصى",
+      "counterDanger": "تم تجاوز الحد الأقصى",
+      "aiEnhance": "✨ تحسين ذكي",
+      "enhanceHint": "أضف كلمات احترافية لخلفية الشاشة",
+      "minLength": "20 حرفًا على الأقل",
+      "checklist": {
+        "promptWritten": "تم كتابة الوصف",
+        "subjectMood": "تم وصف الموضوع والمزاج",
+        "minChars": "{{count}}/20 حرف"
+      }
+    },
+    "aspectRatio": {
+      "label": "نسبة الأبعاد",
+      "portrait": "9:16 عمودي",
+      "square": "1:1 مربع",
+      "landscape": "16:9 أفقي",
+      "custom": "مخصص",
+      "customWidth": "العرض (بكسل)",
+      "customHeight": "الارتفاع (بكسل)",
+      "devicePreset": "إعداد الجهاز",
+      "devices": {
+        "iphone16ProMax": "iPhone 16 Pro Max",
+        "iphone15": "iPhone 15",
+        "iphone14": "iPhone 14",
+        "iphoneSE": "iPhone SE",
+        "samsungS24Ultra": "Samsung S24 Ultra",
+        "samsungS24": "Samsung S24",
+        "samsungA54": "Samsung A54",
+        "pixel9Pro": "Google Pixel 9 Pro",
+        "pixel8": "Google Pixel 8"
+      }
+    },
+    "batch": {
+      "label": "عدد الصور",
+      "count1": "صورة واحدة",
+      "count2": "صورتان",
+      "count4": "4 صور",
+      "count8": "8 صور",
+      "creditCost": "يستخدم {{count}} رصيد إجمالاً",
+      "insufficientCredits": "رصيد غير كافي — تحتاج {{need}}، لديك {{have}}",
+      "progressTitle": "جاري التوليد {{current}}/{{total}}..."
+    },
+    "quality": {
+      "label": "جودة الإخراج",
+      "standard": "عادي",
+      "standardDesc": "سريع ~2 ثانية، رصيد واحد/صورة",
+      "high": "عالية",
+      "highDesc": "متوازن ~4 ثوان، رصيدان/صورة (افتراضي)",
+      "ultraHD": "فائق الوضوح",
+      "ultraHDDesc": "الأفضل ~10 ثوان، 4 أرصدة/صورة",
+      "note": "للعرض فقط: التكلفة الفعلية رصيد واحد لكل صورة"
+    },
+    "advanced": {
+      "title": "الخيارات المتقدمة",
+      "collapse": "طي",
+      "expand": "توسيع"
+    },
+    "textOverlay": {
+      "toggle": "نص على الصورة",
+      "textInput": "النص",
+      "textPlaceholder": "أدخل النص الذي تريد إضافته",
+      "position": "الموضع",
+      "positionTop": "أعلى",
+      "positionCenter": "وسط",
+      "positionBottom": "أسفل",
+      "style": "نمط النص",
+      "styleMinimal": "بسيط",
+      "styleBold": "غامق",
+      "styleElegant": "أنيق",
+      "styleNeon": "نيون"
+    },
+    "seed": {
+      "label": "التحكم في البذرة",
+      "input": "قيمة البذرة",
+      "inputPlaceholder": "اترك فارغًا للعشوائية",
+      "randomButton": "🎲 عشوائي",
+      "lockButton": "🔒 قفل",
+      "locked": "البذرة مقفولة لإعادة التوليد",
+      "note": "البذور تجميلية في Gemini (قيود النموذج)"
+    },
+    "colorPalette": {
+      "label": "قفل لوحة الألوان",
+      "addColor": "+ إضافة لون",
+      "maxColors": "حتى 4 ألوان",
+      "selectedColors": "الألوان المحددة"
+    },
+    "reference": {
+      "label": "صورة مرجعية",
+      "uploadTab": "تحميل ملف",
+      "urlTab": "لصق رابط",
+      "noneTab": "بدون",
+      "dragDrop": "اسحب وأفلت صورة هنا",
+      "urlInput": "ألصق رابط الصورة",
+      "influenceType": "نوع التأثير",
+      "colorPalette": "لوحة الألوان",
+      "composition": "التكوين",
+      "style": "النمط",
+      "all": "الكل",
+      "strength": "القوة",
+      "strengthLow": "ضعيف",
+      "strengthMedium": "متوسط",
+      "strengthHigh": "قوي",
+      "remove": "إزالة المرجع"
+    },
+    "audience": {
+      "label": "الجمهور المستهدف",
+      "general": "🌍 عام",
+      "kids": "👶 أطفال",
+      "teens": "🧑 مراهقون",
+      "professional": "💼 احترافي",
+      "premium": "💎 متميز",
+      "gaming": "🎮 الألعاب",
+      "nature": "🌿 الطبيعة",
+      "art": "🎨 فن",
+      "abstract": "🔮 مجرد",
+      "note": "يؤثر على نمط التوليد للفئات المستهدفة"
+    },
+    "readiness": {
+      "title": "الجاهزية",
+      "promptWritten": "تم كتابة الوصف",
+      "aspectRatioSelected": "تم تحديد نسبة الأبعاد",
+      "styleSelected": "تم تحديد النمط",
+      "sufficientCredits": "رصيد كافي",
+      "qualitySet": "تم تعيين الجودة",
+      "ready": "جاهز للتوليد",
+      "notReady": "صحح العناصر أعلاه للتوليد"
+    },
+    "generateModal": {
+      "title": "جاري توليد خلفية الشاشة",
+      "step1": "جاري تحليل الوصف...",
+      "step2": "جاري الإرسال إلى Gemini API...",
+      "step3": "جاري توليد الصورة...",
+      "step4": "جاري التحميل إلى Cloudinary...",
+      "step5": "تم! ✨"
+    },
+    "recentOutputs": {
+      "title": "الإخراجات الأخيرة",
+      "empty": "لم يتم توليد صور بعد",
+      "viewAll": "عرض الكل ←",
+      "download": "تحميل",
+      "favorite": "تحديد كمفضل"
+    },
+    "tips": {
+      "title": "نصائح خلفية الشاشة",
+      "tip1": "استخدم الصفات الوصفية (نابض بالحياة، هادئ، درامي) لتحديد المزاج",
+      "tip2": "حدد الألوان والأنماط والتكوين (بسيط، هندسي، مجرد)",
+      "tip3": "أضف تفاصيل الإضاءة (الساعة الذهبية، الظلال الناعمة، ضوء النهار الساطع)",
+      "tip4": "قم بتضمين المزاج أو الشعور (حيوي، سلمي، غامض)",
+      "tip5": "اذكر مراجع الأسلوب (سايبربانك، بسيط، عتيق، حديث)"
+    }
+  }
+}

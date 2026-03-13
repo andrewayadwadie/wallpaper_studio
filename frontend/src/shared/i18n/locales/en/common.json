@@ -1,0 +1,488 @@
+{
+  "brand": { "name": "Andrew's Studio", "tagline": "Wallpaper content management" },
+  "topBar": { "searchPlaceholder": "Search apps, categories, images..." },
+  "app": {
+    "title": "Andrew's Studio",
+    "version": "v{{version}}"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "ai": "AI Generation",
+    "unsplash": "Unsplash",
+    "upload": "Upload",
+    "manage": "Manage Apps",
+    "notifications": "Notifications"
+  },
+  "topbar": {
+    "openMenu": "Open menu",
+    "switchLanguage": "Switch language",
+    "logout": "Logout"
+  },
+  "login": {
+    "subtitle": "Admin Dashboard",
+    "heading": "Sign in to your account",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "admin@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "••••••••",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "error": {
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "home": {
+    "title": "Welcome to Andrew's Studio",
+    "subtitle": "Manage your wallpaper content from one place",
+    "featured": "Featured",
+    "seeAll": "See All",
+    "noApps": "No apps yet",
+    "categories": "categories"
+  },
+  "features": {
+    "ai": {
+      "title": "AI Generation",
+      "description": "Generate stunning wallpapers using Gemini AI models"
+    },
+    "unsplash": {
+      "title": "Unsplash Browser",
+      "description": "Browse and curate high-quality images from Unsplash"
+    },
+    "upload": {
+      "title": "Device Upload",
+      "description": "Upload wallpapers directly from your device"
+    },
+    "manage": {
+      "title": "Manage Apps",
+      "description": "Manage apps and categories for mobile clients"
+    },
+    "notifications": {
+      "title": "Push Notifications",
+      "description": "Send notifications to mobile app users"
+    }
+  },
+  "placeholder": {
+    "title": "Coming Soon",
+    "description": "This feature is currently under development. Check back soon."
+  },
+  "errors": {
+    "serverUnreachable": "Unable to connect to server. Please try again.",
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "unexpected": "An unexpected error occurred. Please reload the page."
+  },
+  "unsplash": {
+    "pageTitle": "Unsplash Browser",
+    "pageSubtitle": "Browse and assign Unsplash images to your apps",
+    "loadMore": "Load More",
+    "noResults": "No photos found",
+    "noResultsHint": "Try selecting a different category",
+    "searchEmpty": "No results for your search",
+    "searchEmptyHint": "Try different keywords",
+    "searchPlaceholder": "Search images...",
+    "loading": "Loading...",
+    "retry": "Retry",
+    "loadMoreError": "Failed to load more photos",
+    "rateLimited": "Image service temporarily unavailable — please try again shortly.",
+    "modal": {
+      "close": "Close",
+      "addToApp": "Add to App",
+      "download": "Download to Device",
+      "downloads": "{{count}} downloads",
+      "downloadsLabel": "downloads",
+      "by": "Photo by"
+    },
+    "assign": {
+      "title": "Add to App",
+      "selectApp": "Select an app",
+      "selectCategory": "Select a category",
+      "topRated": "Mark as Top Rated",
+      "confirm": "Confirm",
+      "success": "Image added to app successfully",
+      "duplicate": "Already added to this category",
+      "error": "Failed to add image to app",
+      "noApps": "No apps available — create an app first",
+      "noCategories": "No categories — add a category to this app first"
+    }
+  },
+  "manage": {
+    "pageTitle": "Apps & Categories",
+    "pageSubtitle": "Manage mobile apps, categories, and their images",
+    "noAppSelected": "Select an app to view its categories",
+    "app": {
+      "addNew": "Add New App",
+      "editApp": "Edit App",
+      "deleteApp": "Delete App",
+      "deleteAppConfirm": "This will permanently delete the app and all its categories and images.",
+      "deleteAppConfirmWithCount": "This will permanently delete {{categories}} categories and {{images}} images.",
+      "platform": {
+        "android": "Android",
+        "ios": "iOS",
+        "both": "Android & iOS"
+      },
+      "categories": "{{count}} categories",
+      "form": {
+        "name": "App Name",
+        "namePlaceholder": "Enter app name",
+        "description": "Description",
+        "descriptionPlaceholder": "Optional description",
+        "platform": "Platform",
+        "platformPlaceholder": "Select platform"
+      },
+      "errors": {
+        "duplicateName": "An app with this name already exists"
+      }
+    },
+    "category": {
+      "addNew": "Add Category",
+      "editCategory": "Edit Category",
+      "deleteCategory": "Delete Category",
+      "deleteConfirmWithImages": "This will permanently delete this category and {{count}} image(s).",
+      "deleteConfirmEmpty": "This will permanently delete this empty category.",
+      "images": "{{count}} images",
+      "form": {
+        "name": "Category Name",
+        "namePlaceholder": "Enter category name",
+        "displayOrder": "Display Order"
+      },
+      "errors": {
+        "duplicateName": "A category with this name already exists in this app"
+      }
+    },
+    "image": {
+      "topRated": "Top Rated",
+      "edit": "Edit Image",
+      "delete": "Delete Image",
+      "move": "Move to Category",
+      "photographer": "Photo by {{name}}",
+      "loadMore": "Load More",
+      "noImages": "No images in this category yet",
+      "editImage": "Edit Image",
+      "deleteConfirm": "This will permanently remove the image from this category.",
+      "form": {
+        "topRated": "Mark as Top Rated",
+        "targetCategory": "Move to Category"
+      },
+      "errors": {
+        "crossAppMove": "Cannot move image to a category in a different app",
+        "duplicateAssignment": "This image is already assigned to the target category"
+      }
+    },
+    "confirm": {
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "save": "Save",
+      "create": "Create"
+    }
+  },
+  "upload": {
+    "nav": "Upload",
+    "pageTitle": "Upload Image",
+    "pageSubtitle": "Upload an image from your device and assign it to an app category",
+    "dropZone": {
+      "instruction": "Drag & drop an image here",
+      "or": "or",
+      "browse": "Browse files",
+      "hint": "Supports JPEG, PNG, WebP, GIF, HEIC and more — max 10 MB",
+      "multipleFiles": "Only one file at a time — using the first file"
+    },
+    "form": {
+      "app": "Select App",
+      "appPlaceholder": "Choose an app",
+      "category": "Select Category",
+      "categoryPlaceholder": "Choose a category",
+      "categoryEmpty": "No categories yet",
+      "topRated": "Mark as Top Rated",
+      "submit": "Upload Image",
+      "uploading": "Uploading..."
+    },
+    "success": {
+      "title": "Upload complete!",
+      "viewInApp": "View in App",
+      "uploadAnother": "Upload Another"
+    },
+    "error": {
+      "tooLarge": "File too large — max 10 MB",
+      "badType": "Unsupported file type",
+      "uploadFailed": "Upload failed — please try again",
+      "categoryNotFound": "Category not found, please reselect",
+      "storageUnavailable": "Storage unavailable, please try again later"
+    }
+  },
+  "aiGenerate": {
+    "pageTitle": "AI Image Generation",
+    "form": {
+      "promptLabel": "Image Description",
+      "promptPlaceholder": "Describe the wallpaper you want to generate...",
+      "promptHint": "{{count}}/500 characters",
+      "styleLabel": "Visual Style",
+      "sizeLabel": "Output Size",
+      "providerLabel": "AI Provider",
+      "categoryLabel": "Category (optional)",
+      "categoryPlaceholder": "Select a category",
+      "noCategoryOption": "No category"
+    },
+    "buttons": {
+      "generate": "Generate",
+      "generating": "Generating...",
+      "regenerate": "Regenerate",
+      "download": "Download",
+      "addToApp": "Add to App",
+      "backToGenerate": "Back to Generate"
+    },
+    "preview": {
+      "title": "Generated Image",
+      "empty": "Your generated image will appear here",
+      "zoom": "View fullscreen"
+    },
+    "quota": {
+      "warning": "Warning: {{remaining}} generations remaining today",
+      "exceeded": "Daily limit reached. Resets at midnight.",
+      "info": "{{used}}/{{limit}} images generated today"
+    },
+    "history": {
+      "title": "Generation History",
+      "empty": "No images generated yet. Start by filling the form above.",
+      "loadMore": "Load more"
+    },
+    "addToAppModal": {
+      "title": "Add Image to App",
+      "appLabel": "Select App",
+      "appPlaceholder": "Choose an app",
+      "categoryLabel": "Category",
+      "categoryPlaceholder": "Select a category",
+      "topRatedLabel": "Mark as Top Rated",
+      "confirm": "Add to App",
+      "cancel": "Cancel",
+      "success": "Image added to app successfully",
+      "error": "Failed to add image to app"
+    },
+    "toast": {
+      "generateSuccess": "Image generated successfully",
+      "generateError": "Failed to generate image",
+      "downloadSuccess": "Image downloaded",
+      "addToAppSuccess": "Image added to app successfully"
+    },
+    "validation": {
+      "promptRequired": "Image description is required",
+      "styleRequired": "Please select a visual style",
+      "sizeRequired": "Please select an output size",
+      "providerRequired": "Please select an AI provider",
+      "appRequired": "Please select an app"
+    },
+    "styles": {
+      "cinematic": "Cinematic",
+      "anime": "Anime",
+      "abstract": "Abstract",
+      "nature": "Nature",
+      "cosmic": "Cosmic",
+      "dark": "Dark",
+      "neon": "Neon",
+      "watercolor": "Watercolor",
+      "urban": "Urban",
+      "minimal": "Minimal",
+      "pastel": "Pastel",
+      "cyberpunk": "Cyberpunk",
+      "islamic-geometric": "Islamic Geometric",
+      "japanese-ukiyo-e": "Japanese Ukiyo-e",
+      "ancient-egypt": "Ancient Egypt",
+      "bauhaus": "Bauhaus",
+      "mandala": "Mandala / Sacred Geometry",
+      "art-nouveau": "Art Nouveau",
+      "expressionism": "Expressionism",
+      "surrealism": "Surrealism",
+      "renaissance": "Renaissance",
+      "risograph": "Risograph Print",
+      "biopunk": "Biopunk",
+      "wireframe": "Wireframe / Blueprint",
+      "astrophotography": "Astrophotography",
+      "quantum": "Quantum / Particle",
+      "glitch-art": "Glitch Art",
+      "dark-forest": "Dark Forest / Cottagecore",
+      "oceanpunk": "Oceanpunk",
+      "primordial-earth": "Primordial Earth",
+      "wabi-sabi": "Wabi-Sabi",
+      "glassmorphism": "Glassmorphism Scene",
+      "liquid-chrome": "Liquid Chrome",
+      "lofi": "Lofi / Nostalgic",
+      "tarot": "Playing Card / Tarot",
+      "vaporwave": "Vaporwave",
+      "categoryOriginal": "Original",
+      "categoryCultural": "Cultural & Historical",
+      "categoryArtistic": "Artistic & Historical",
+      "categoryScientific": "Scientific & Technical",
+      "categoryNature": "Specialized Nature",
+      "categoryModern": "Modern & Innovative"
+    },
+    "providers": {
+      "gemini": "Gemini Pro",
+      "nanoBanana": "Nano Banana 2",
+      "unavailable": "Unavailable"
+    },
+    "cached": "Returned from cache (instant)",
+    "stats": {
+      "totalGenerated": "Total Generated",
+      "creditsUsed": "Credits Used",
+      "avgQualityScore": "Avg. Quality Score",
+      "avgGenerationTime": "Avg. Generation Time"
+    },
+    "quotaBar": {
+      "title": "Daily Quota",
+      "resetsIn": "Resets in {{hours}}h {{minutes}}m",
+      "exceeded": "Daily limit exceeded"
+    },
+    "prompt": {
+      "label": "Image Description",
+      "placeholder": "Describe the wallpaper you want to generate...",
+      "charCount": "{{count}}/500",
+      "counterWarning": "Approaching limit",
+      "counterDanger": "Limit exceeded",
+      "aiEnhance": "✨ AI Enhance",
+      "enhanceHint": "Append professional wallpaper keywords",
+      "minLength": "At least 20 characters",
+      "checklist": {
+        "promptWritten": "Prompt written",
+        "subjectMood": "Subject & mood described",
+        "minChars": "{{count}}/20 characters"
+      }
+    },
+    "aspectRatio": {
+      "label": "Aspect Ratio",
+      "portrait": "9:16 Portrait",
+      "square": "1:1 Square",
+      "landscape": "16:9 Landscape",
+      "custom": "Custom",
+      "customWidth": "Width (px)",
+      "customHeight": "Height (px)",
+      "devicePreset": "Device Preset",
+      "devices": {
+        "iphone16ProMax": "iPhone 16 Pro Max",
+        "iphone15": "iPhone 15",
+        "iphone14": "iPhone 14",
+        "iphoneSE": "iPhone SE",
+        "samsungS24Ultra": "Samsung S24 Ultra",
+        "samsungS24": "Samsung S24",
+        "samsungA54": "Samsung A54",
+        "pixel9Pro": "Google Pixel 9 Pro",
+        "pixel8": "Google Pixel 8"
+      }
+    },
+    "batch": {
+      "label": "Batch Count",
+      "count1": "1 Image",
+      "count2": "2 Images",
+      "count4": "4 Images",
+      "count8": "8 Images",
+      "creditCost": "Uses {{count}} credits total",
+      "insufficientCredits": "Insufficient credits — need {{need}}, have {{have}}",
+      "progressTitle": "Generating {{current}}/{{total}}..."
+    },
+    "quality": {
+      "label": "Output Quality",
+      "standard": "Standard",
+      "standardDesc": "Fast ~2s, 1 credit/img",
+      "high": "High",
+      "highDesc": "Balanced ~4s, 2 credits/img (default)",
+      "ultraHD": "Ultra HD",
+      "ultraHDDesc": "Best ~10s, 4 credits/img",
+      "note": "Display-only: actual cost is 1 credit per image"
+    },
+    "advanced": {
+      "title": "Advanced Options",
+      "collapse": "Collapse",
+      "expand": "Expand"
+    },
+    "textOverlay": {
+      "toggle": "Text in Image",
+      "textInput": "Text",
+      "textPlaceholder": "Enter text to overlay",
+      "position": "Position",
+      "positionTop": "Top",
+      "positionCenter": "Center",
+      "positionBottom": "Bottom",
+      "style": "Text Style",
+      "styleMinimal": "Minimal",
+      "styleBold": "Bold",
+      "styleElegant": "Elegant",
+      "styleNeon": "Neon"
+    },
+    "seed": {
+      "label": "Seed Control",
+      "input": "Seed Value",
+      "inputPlaceholder": "Leave empty for random",
+      "randomButton": "🎲 Random",
+      "lockButton": "🔒 Lock",
+      "locked": "Seed locked for regeneration",
+      "note": "Seeds are cosmetic in Gemini (model limitation)"
+    },
+    "colorPalette": {
+      "label": "Color Palette Lock",
+      "addColor": "+ Add Color",
+      "maxColors": "Up to 4 colors",
+      "selectedColors": "Selected Colors"
+    },
+    "reference": {
+      "label": "Reference Image",
+      "uploadTab": "Upload File",
+      "urlTab": "Paste URL",
+      "noneTab": "None",
+      "dragDrop": "Drag and drop an image here",
+      "urlInput": "Paste image URL",
+      "influenceType": "Influence Type",
+      "colorPalette": "Color Palette",
+      "composition": "Composition",
+      "style": "Style",
+      "all": "All",
+      "strength": "Strength",
+      "strengthLow": "Low",
+      "strengthMedium": "Medium",
+      "strengthHigh": "High",
+      "remove": "Remove reference"
+    },
+    "audience": {
+      "label": "Target Audience",
+      "general": "🌍 General",
+      "kids": "👶 Kids",
+      "teens": "🧑 Teens",
+      "professional": "💼 Professional",
+      "premium": "💎 Premium",
+      "gaming": "🎮 Gaming",
+      "nature": "🌿 Nature",
+      "art": "🎨 Art",
+      "abstract": "🔮 Abstract",
+      "note": "Influences generation style for target demographics"
+    },
+    "readiness": {
+      "title": "Readiness",
+      "promptWritten": "Prompt written",
+      "aspectRatioSelected": "Aspect ratio selected",
+      "styleSelected": "Style selected",
+      "sufficientCredits": "Sufficient credits",
+      "qualitySet": "Quality set",
+      "ready": "Ready to generate",
+      "notReady": "Fix items above to generate"
+    },
+    "generateModal": {
+      "title": "Generating Wallpaper",
+      "step1": "Analyzing prompt...",
+      "step2": "Sending to Gemini API...",
+      "step3": "Generating image...",
+      "step4": "Uploading to Cloudinary...",
+      "step5": "Done! ✨"
+    },
+    "recentOutputs": {
+      "title": "Recent Outputs",
+      "empty": "No images generated yet",
+      "viewAll": "View all →",
+      "download": "Download",
+      "favorite": "Mark as favorite"
+    },
+    "tips": {
+      "title": "Wallpaper Tips",
+      "tip1": "Use descriptive adjectives (vibrant, calm, dramatic) to set the mood",
+      "tip2": "Specify colors, patterns, and composition (minimal, geometric, abstract)",
+      "tip3": "Add lighting details (golden hour, soft shadows, bright daylight)",
+      "tip4": "Include mood or feeling (energetic, peaceful, mysterious)",
+      "tip5": "Mention style references (cyberpunk, minimalist, retro, modern)"
+    }
+  }
+}
