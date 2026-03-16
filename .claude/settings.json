@@ -34,10 +34,22 @@
       "Bash(grep -i search c:/Users/Dell/Documents/claude/wallpaper_studio/frontend/src/features/unsplash-topic-browser/components/*.tsx)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(pwsh -NoProfile -Command '.specify/scripts/powershell/create-new-feature.ps1 -Json -Number 15 -ShortName \"\"apps-media-classification\"\" \"\"Enhanced apps with media types and image classification for categories\"\"')",
+      "Bash(where.exe powershell:*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \".specify/scripts/powershell/create-new-feature.ps1 -Json -Number 15 -ShortName ''apps-media-classification'' ''Enhanced apps with media types and image classification for categories''\")",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \".specify/scripts/powershell/check-prerequisites.ps1 -Json -PathsOnly\")",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \".specify/scripts/powershell/setup-plan.ps1 -Json\")",
+      "Bash(find \"C:\\\\Users\\\\Dell\\\\Documents\\\\claude\\\\wallpaper_studio\\\\backend\\\\prisma\\\\migrations\" -name \"migration.sql\" -exec basename {})",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \".specify/scripts/powershell/update-agent-context.ps1 -AgentType claude\")",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \".specify/scripts/powershell/check-prerequisites.ps1 -Json\")",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \".specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks\")",
+      "Bash(docker ps:*)",
+      "Bash(taskkill //F //IM node.exe)"
     ],
     "additionalDirectories": [
-      "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\012-multi-image-upload"
+      "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\012-multi-image-upload",
+      "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\015-apps-media-classification"
     ]
   }
 }
