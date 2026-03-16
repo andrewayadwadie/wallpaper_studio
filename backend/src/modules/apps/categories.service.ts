@@ -1,7 +1,16 @@
-import { PrismaClient, Prisma } from '@prisma/client'
+import { PrismaClient, Prisma, CategoryType } from '@prisma/client'
 import { AppError } from '../../shared/errors/AppError.js'
 import { createAuditLog } from '../../shared/services/audit.service.js'
 import type { CreateCategoryBody, UpdateCategoryBody } from './categories.schema.js'
+
+function toCategoryTypeEnum(type: string): CategoryType {
+  const map: Record<string, CategoryType> = {
+    images: CategoryType.IMAGES,
+    videos: CategoryType.VIDEOS,
+    image_classification: CategoryType.IMAGE_CLASSIFICATION,
+  }
+  return map[type] ?? CategoryType.IMAGES
+}
 
 const prisma = new PrismaClient()
 
@@ -17,10 +26,13 @@ async function verifyCategory(appId: string, categoryId: string) {
   return category
 }
 
-export async function listCategories(appId: string) {
+export async function listCategories(appId: string, typeFilter?: string) {
   await verifyApp(appId)
   return prisma.category.findMany({
-    where: { appId },
+    where: {
+      appId,
+      ...(typeFilter ? { type: toCategoryTypeEnum(typeFilter) } : {}),
+    },
     orderBy: [{ displayOrder: 'asc' }, { createdAt: 'asc' }],
     include: { _count: { select: { imageAssignments: true, uploadedImages: true } } },
   })
@@ -30,7 +42,12 @@ export async function createCategory(appId: string, data: CreateCategoryBody) {
   await verifyApp(appId)
   try {
     return await prisma.category.create({
-      data: { name: data.name, displayOrder: data.displayOrder, appId },
+      data: {
+        name: data.name,
+        displayOrder: data.displayOrder,
+        type: toCategoryTypeEnum(data.type),
+        appId,
+      },
       include: { _count: { select: { imageAssignments: true, uploadedImages: true } } },
     })
   } catch (err) {
@@ -44,12 +61,14 @@ export async function createCategory(appId: string, data: CreateCategoryBody) {
 export async function updateCategory(appId: string, categoryId: string, data: UpdateCategoryBody) {
   await verifyApp(appId)
   await verifyCategory(appId, categoryId)
+  // type is intentionally excluded — it is immutable after creation
+  const { name, displayOrder } = data
   try {
     return await prisma.category.update({
       where: { id: categoryId },
       data: {
-        ...(data.name !== undefined ? { name: data.name } : {}),
-        ...(data.displayOrder !== undefined ? { displayOrder: data.displayOrder } : {}),
+        ...(name !== undefined ? { name } : {}),
+        ...(displayOrder !== undefined ? { displayOrder } : {}),
       },
       include: { _count: { select: { imageAssignments: true, uploadedImages: true } } },
     })
@@ -73,6 +92,7 @@ export async function getCategoryImages(
   categoryId: string,
   page: number,
   limit: number,
+  classificationId?: string,
 ) {
   await verifyApp(appId)
   const category = await verifyCategory(appId, categoryId)
@@ -80,14 +100,24 @@ export async function getCategoryImages(
 
   const skip = (page - 1) * limit
 
+  const uploadedWhere: Prisma.UploadedImageWhereInput = {
+    categoryId,
+    ...(classificationId ? { classificationId } : {}),
+  }
+
   const [imageAssignments, uploadedImgs] = await Promise.all([
-    prisma.imageAssignment.findMany({
-      where: { categoryId },
-      orderBy: { assignedAt: 'desc' },
-    }),
+    // Only include image assignments when not filtering by classificationId
+    // (image assignments do not have classifications)
+    classificationId
+      ? Promise.resolve([])
+      : prisma.imageAssignment.findMany({
+          where: { categoryId },
+          orderBy: { assignedAt: 'desc' },
+        }),
     prisma.uploadedImage.findMany({
-      where: { categoryId },
+      where: uploadedWhere,
       orderBy: { createdAt: 'desc' },
+      include: { classification: { select: { id: true, name: true } } },
     }),
   ])
 
@@ -104,6 +134,8 @@ export async function getCategoryImages(
     height: img.height,
     assignedAt: img.assignedAt.toISOString(),
     source: 'unsplash' as const,
+    classificationId: null as string | null,
+    classificationName: null as string | null,
   }))
 
   const uploadedMapped = uploadedImgs.map((u) => ({
@@ -119,6 +151,8 @@ export async function getCategoryImages(
     height: 0,
     assignedAt: u.createdAt.toISOString(),
     source: 'upload' as const,
+    classificationId: u.classificationId,
+    classificationName: u.classification?.name ?? null,
   }))
 
   const allImages = [...existingMapped, ...uploadedMapped].sort(

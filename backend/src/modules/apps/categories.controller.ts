@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import { CreateCategorySchema, UpdateCategorySchema } from './categories.schema.js'
+import { CreateCategorySchema, UpdateCategorySchema, ListCategoriesQuerySchema } from './categories.schema.js'
 import * as categoriesService from './categories.service.js'
 
 export const categoriesController = {
@@ -7,7 +7,12 @@ export const categoriesController = {
     request: FastifyRequest,
     reply: FastifyReply,
   ) {
-    const categories = await categoriesService.listCategories((request.params as { appId: string }).appId)
+    const queryParsed = ListCategoriesQuerySchema.safeParse(request.query)
+    const typeFilter = queryParsed.success ? queryParsed.data.type : undefined
+    const categories = await categoriesService.listCategories(
+      (request.params as { appId: string }).appId,
+      typeFilter,
+    )
     return reply.status(200).send({ success: true, data: { categories }, message: 'OK' })
   },
 
@@ -62,14 +67,16 @@ export const categoriesController = {
     reply: FastifyReply,
   ) {
     const params = request.params as { appId: string; categoryId: string }
-    const query = request.query as { page?: string; limit?: string }
+    const query = request.query as { page?: string; limit?: string; classificationId?: string }
     const page = Math.max(1, parseInt(query.page ?? '1', 10) || 1)
     const limit = Math.min(50, Math.max(1, parseInt(query.limit ?? '20', 10) || 20))
+    const classificationId = query.classificationId || undefined
     const data = await categoriesService.getCategoryImages(
       params.appId,
       params.categoryId,
       page,
       limit,
+      classificationId,
     )
     return reply.status(200).send({ success: true, data, message: 'OK' })
   },

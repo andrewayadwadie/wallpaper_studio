@@ -3,7 +3,7 @@ import axios from 'axios'
 import { uploadImage } from '../api/uploadApi'
 import type { FileEntry, FileEntryStatus, BatchState, BatchAction, UploadResult } from '../types/batch'
 
-const ALLOWED_TYPES = [
+const IMAGE_ALLOWED_TYPES = [
   'image/jpeg',
   'image/png',
   'image/gif',
@@ -15,8 +15,28 @@ const ALLOWED_TYPES = [
   'image/svg+xml',
   'image/x-icon',
 ]
-const MAX_SIZE = 10 * 1024 * 1024
+
+const VIDEO_ALLOWED_TYPES = [
+  'video/mp4',
+  'video/webm',
+  'video/quicktime',
+  'video/x-msvideo',
+  'video/x-matroska',
+]
+
+const IMAGE_MAX_SIZE = 10 * 1024 * 1024 // 10 MB
+const VIDEO_MAX_SIZE = 50 * 1024 * 1024 // 50 MB
 const MAX_FILES = 50
+
+type MediaType = 'image' | 'video'
+
+function getAllowedTypes(mediaType: MediaType): string[] {
+  return mediaType === 'video' ? VIDEO_ALLOWED_TYPES : IMAGE_ALLOWED_TYPES
+}
+
+function getMaxSize(mediaType: MediaType): number {
+  return mediaType === 'video' ? VIDEO_MAX_SIZE : IMAGE_MAX_SIZE
+}
 
 function fingerprint(file: File): string {
   return `${file.name}::${file.size}`
@@ -32,135 +52,140 @@ function mapUploadError(err: unknown): string {
   return 'upload.error.uploadFailed'
 }
 
+function createBatchReducer(mediaType: MediaType) {
+  const allowedTypes = getAllowedTypes(mediaType)
+  const maxSize = getMaxSize(mediaType)
+
+  return function batchReducer(state: BatchState, action: BatchAction): BatchState {
+    switch (action.type) {
+      case 'ADD_FILES': {
+        const existingFingerprints = new Set(state.entries.map((e) => fingerprint(e.file)))
+        const newEntries: FileEntry[] = []
+
+        for (const file of action.files) {
+          const fp = fingerprint(file)
+          if (existingFingerprints.has(fp)) {
+            continue
+          }
+          const currentTotal = state.entries.length + newEntries.length
+          if (currentTotal >= MAX_FILES) {
+            break
+          }
+          existingFingerprints.add(fp)
+
+          let status: FileEntryStatus = 'pending'
+          let validationError: string | undefined
+
+          if (allowedTypes.indexOf(file.type) === -1) {
+            status = 'invalid'
+            validationError = 'upload.error.badType'
+          } else if (file.size > maxSize) {
+            status = 'invalid'
+            validationError = 'upload.error.tooLarge'
+          }
+
+          newEntries.push({
+            id: crypto.randomUUID(),
+            file,
+            status,
+            validationError,
+            progress: 0,
+          })
+        }
+
+        if (newEntries.length === 0) return state
+        return { ...state, entries: [...state.entries, ...newEntries] }
+      }
+
+      case 'REMOVE_FILE':
+        return { ...state, entries: state.entries.filter((e) => e.id !== action.id) }
+
+      case 'CLEAR_ALL':
+        return { ...state, entries: [] }
+
+      case 'SET_STATUS':
+        return {
+          ...state,
+          entries: state.entries.map((e) =>
+            e.id === action.id ? { ...e, status: action.status } : e,
+          ),
+          isUploading: action.status === 'uploading'
+            ? true
+            : state.entries.some((e) => e.id !== action.id && e.status === 'uploading'),
+        }
+
+      case 'SET_PROGRESS':
+        return {
+          ...state,
+          entries: state.entries.map((e) =>
+            e.id === action.id ? { ...e, progress: action.progress } : e,
+          ),
+        }
+
+      case 'SET_RESULT':
+        return {
+          ...state,
+          entries: state.entries.map((e) =>
+            e.id === action.id
+              ? { ...e, status: 'success' as FileEntryStatus, result: action.result as UploadResult, progress: 100 }
+              : e,
+          ),
+          isUploading: state.entries.some((e) => e.id !== action.id && e.status === 'uploading'),
+        }
+
+      case 'SET_ERROR':
+        return {
+          ...state,
+          entries: state.entries.map((e) =>
+            e.id === action.id
+              ? { ...e, status: 'error' as FileEntryStatus, uploadError: action.error }
+              : e,
+          ),
+          isUploading: state.entries.some((e) => e.id !== action.id && e.status === 'uploading'),
+        }
+
+      case 'RETRY_FILE':
+        return {
+          ...state,
+          entries: state.entries.map((e) =>
+            e.id === action.id
+              ? { ...e, status: 'pending' as FileEntryStatus, progress: 0, uploadError: undefined }
+              : e,
+          ),
+        }
+
+      case 'RESET':
+        return initialState
+
+      default:
+        return state
+    }
+  }
+}
+
 const initialState: BatchState = {
   entries: [],
   isUploading: false,
 }
 
-function batchReducer(state: BatchState, action: BatchAction): BatchState {
-  switch (action.type) {
-    case 'ADD_FILES': {
-      const existingFingerprints = new Set(state.entries.map((e) => fingerprint(e.file)))
-      const newEntries: FileEntry[] = []
-
-      for (const file of action.files) {
-        const fp = fingerprint(file)
-        if (existingFingerprints.has(fp)) {
-          // duplicate — skip (caller handles toast)
-          continue
-        }
-        const currentTotal = state.entries.length + newEntries.length
-        if (currentTotal >= MAX_FILES) {
-          // cap exceeded — stop accepting
-          break
-        }
-        existingFingerprints.add(fp)
-
-        let status: FileEntryStatus = 'pending'
-        let validationError: string | undefined
-
-        if (ALLOWED_TYPES.indexOf(file.type) === -1) {
-          status = 'invalid'
-          validationError = 'upload.error.badType'
-        } else if (file.size > MAX_SIZE) {
-          status = 'invalid'
-          validationError = 'upload.error.tooLarge'
-        }
-
-        newEntries.push({
-          id: crypto.randomUUID(),
-          file,
-          status,
-          validationError,
-          progress: 0,
-        })
-      }
-
-      if (newEntries.length === 0) return state
-      return { ...state, entries: [...state.entries, ...newEntries] }
-    }
-
-    case 'REMOVE_FILE':
-      return { ...state, entries: state.entries.filter((e) => e.id !== action.id) }
-
-    case 'CLEAR_ALL':
-      return { ...state, entries: [] }
-
-    case 'SET_STATUS':
-      return {
-        ...state,
-        entries: state.entries.map((e) =>
-          e.id === action.id ? { ...e, status: action.status } : e,
-        ),
-        isUploading: action.status === 'uploading'
-          ? true
-          : state.entries.some((e) => e.id !== action.id && e.status === 'uploading'),
-      }
-
-    case 'SET_PROGRESS':
-      return {
-        ...state,
-        entries: state.entries.map((e) =>
-          e.id === action.id ? { ...e, progress: action.progress } : e,
-        ),
-      }
-
-    case 'SET_RESULT':
-      return {
-        ...state,
-        entries: state.entries.map((e) =>
-          e.id === action.id
-            ? { ...e, status: 'success' as FileEntryStatus, result: action.result as UploadResult, progress: 100 }
-            : e,
-        ),
-        isUploading: state.entries.some((e) => e.id !== action.id && e.status === 'uploading'),
-      }
-
-    case 'SET_ERROR':
-      return {
-        ...state,
-        entries: state.entries.map((e) =>
-          e.id === action.id
-            ? { ...e, status: 'error' as FileEntryStatus, uploadError: action.error }
-            : e,
-        ),
-        isUploading: state.entries.some((e) => e.id !== action.id && e.status === 'uploading'),
-      }
-
-    case 'RETRY_FILE':
-      return {
-        ...state,
-        entries: state.entries.map((e) =>
-          e.id === action.id
-            ? { ...e, status: 'pending' as FileEntryStatus, progress: 0, uploadError: undefined }
-            : e,
-        ),
-      }
-
-    case 'RESET':
-      return initialState
-
-    default:
-      return state
-  }
-}
-
 export interface UseBatchUploadOptions {
   onNotify?: (msg: string) => void
+  mediaType?: MediaType
 }
 
 export function useBatchUpload(options?: UseBatchUploadOptions) {
-  const [state, dispatch] = useReducer(batchReducer, initialState)
+  const mediaType = options?.mediaType ?? 'image'
+  const reducer = createBatchReducer(mediaType)
+  const [state, dispatch] = useReducer(reducer, initialState)
 
-  // Concurrency pool refs — don't cause re-renders
+  // Concurrency pool refs
   const activeSlots = useRef(0)
   const pendingQueue = useRef<string[]>([])
-  // We need stable access to current state entries for the scheduler
   const stateRef = useRef(state)
   stateRef.current = state
 
-  // categoryId / isTopRated stored at upload-start time
-  const uploadParamsRef = useRef<{ categoryId: string; isTopRated: boolean }>({
+  // Upload params stored at upload-start time
+  const uploadParamsRef = useRef<{ categoryId: string; isTopRated: boolean; classificationId?: string }>({
     categoryId: '',
     isTopRated: false,
   })
@@ -172,17 +197,19 @@ export function useBatchUpload(options?: UseBatchUploadOptions) {
 
       const entry = stateRef.current.entries.find((e) => e.id === id)
       if (!entry || entry.status !== 'pending') {
-        // Entry was removed or is no longer pending — skip and try next
         continue
       }
 
       activeSlots.current += 1
       dispatch({ type: 'SET_STATUS', id, status: 'uploading' })
 
-      const { categoryId, isTopRated } = uploadParamsRef.current
+      const { categoryId, isTopRated, classificationId } = uploadParamsRef.current
 
       uploadImage(entry.file, categoryId, isTopRated, (percent) => {
         dispatch({ type: 'SET_PROGRESS', id, progress: percent })
+      }, {
+        mediaType,
+        classificationId,
       })
         .then((result) => {
           dispatch({ type: 'SET_RESULT', id, result })
@@ -196,11 +223,11 @@ export function useBatchUpload(options?: UseBatchUploadOptions) {
           tryStartNext()
         })
     }
-  }, [])
+  }, [mediaType])
 
   const startUpload = useCallback(
-    (categoryId: string, isTopRated: boolean) => {
-      uploadParamsRef.current = { categoryId, isTopRated }
+    (categoryId: string, isTopRated: boolean, classificationId?: string) => {
+      uploadParamsRef.current = { categoryId, isTopRated, classificationId }
 
       const validIds = stateRef.current.entries
         .filter((e) => e.status === 'pending')
@@ -215,10 +242,7 @@ export function useBatchUpload(options?: UseBatchUploadOptions) {
   const retryEntry = useCallback(
     (id: string) => {
       dispatch({ type: 'RETRY_FILE', id })
-      // After dispatch the state hasn't updated yet in stateRef, but we know the entry will be pending
-      // We push to queue and tryStartNext will pick it up
       pendingQueue.current.push(id)
-      // Use setTimeout to allow reducer to run first
       setTimeout(() => {
         tryStartNext()
       }, 0)
@@ -229,7 +253,6 @@ export function useBatchUpload(options?: UseBatchUploadOptions) {
   const wrappedDispatch = useCallback(
     (action: BatchAction) => {
       if (action.type === 'ADD_FILES') {
-        // Count duplicates and overflow before dispatching
         const existingFingerprints = new Set(stateRef.current.entries.map((e) => fingerprint(e.file)))
         let duplicateCount = 0
         let overflowCount = 0

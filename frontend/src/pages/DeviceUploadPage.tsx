@@ -6,12 +6,14 @@ import { BatchGrid } from '@/features/device-upload/components/BatchGrid'
 import { BatchProgressCounter } from '@/features/device-upload/components/BatchProgressCounter'
 import { UploadForm } from '@/features/device-upload/components/UploadForm'
 import { UploadSuccessState } from '@/features/device-upload/components/UploadSuccessState'
+import { MediaTypeSelector, type MediaType } from '@/features/device-upload/components/MediaTypeSelector'
 import { useBatchUpload } from '@/features/device-upload/hooks/useBatchUpload'
 
 export default function DeviceUploadPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [notification, setNotification] = useState<string | null>(null)
+  const [mediaType, setMediaType] = useState<MediaType>('image')
 
   const {
     entries,
@@ -26,6 +28,7 @@ export default function DeviceUploadPage() {
     totalCount,
   } = useBatchUpload({
     onNotify: (msgKey) => setNotification(msgKey),
+    mediaType,
   })
 
   const addMoreInputRef = useRef<HTMLInputElement>(null)
@@ -48,17 +51,18 @@ export default function DeviceUploadPage() {
     return () => window.removeEventListener('beforeunload', handler)
   }, [hasUploadsInProgress])
 
-  // In-app navigation guard using TanStack Router useBlocker is not straightforward in v1.
-  // The beforeunload handler above covers browser-level navigation.
-  // For in-app navigation, we rely on a window.confirm approach when hasUploadsInProgress changes.
-  // TODO: Wire TanStack Router useBlocker when available in this project's router version.
+  function handleMediaTypeChange(type: MediaType) {
+    if (hasUploadsInProgress) return
+    setMediaType(type)
+    dispatch({ type: 'RESET' })
+  }
 
   function handleFilesAdded(files: File[]) {
     dispatch({ type: 'ADD_FILES', files })
   }
 
-  function handleFormSubmit(catId: string, topRated: boolean) {
-    startUpload(catId, topRated)
+  function handleFormSubmit(catId: string, topRated: boolean, classificationId?: string) {
+    startUpload(catId, topRated, classificationId)
   }
 
   // Summary view when all resolved
@@ -84,6 +88,11 @@ export default function DeviceUploadPage() {
         <p className="text-brand-muted mt-1">{t('upload.pageSubtitle')}</p>
       </div>
 
+      {/* Media type toggle */}
+      <div className="mb-6">
+        <MediaTypeSelector value={mediaType} onChange={handleMediaTypeChange} />
+      </div>
+
       {/* Notification banner */}
       {notification && (
         <div className="mb-4 p-3 rounded-lg bg-amber-500/10 border border-amber-500/30">
@@ -92,7 +101,7 @@ export default function DeviceUploadPage() {
       )}
 
       {/* Drop zone always visible as entry / add-more trigger */}
-      <DropZone onFilesAdded={handleFilesAdded} />
+      <DropZone onFilesAdded={handleFilesAdded} mediaType={mediaType} />
 
       {entries.length > 0 && (
         <div className="mt-6 flex flex-col gap-6">
@@ -122,6 +131,7 @@ export default function DeviceUploadPage() {
             <UploadForm
               onSubmit={handleFormSubmit}
               isUploading={hasUploadsInProgress}
+              mediaType={mediaType}
               submitLabel={
                 hasUploadsInProgress
                   ? undefined

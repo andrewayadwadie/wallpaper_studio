@@ -126,7 +126,21 @@
         "description": "Description",
         "descriptionPlaceholder": "Optional description",
         "platform": "Platform",
-        "platformPlaceholder": "Select platform"
+        "platformPlaceholder": "Select platform",
+        "about": "About",
+        "aboutPlaceholder": "Tell users about your app...",
+        "privacyPolicy": "Privacy Policy",
+        "privacyPolicyPlaceholder": "Enter your privacy policy...",
+        "termsOfUse": "Terms of Use",
+        "termsOfUsePlaceholder": "Enter your terms of use...",
+        "androidShareLink": "Android Share Link",
+        "androidShareLinkPlaceholder": "https://play.google.com/store/apps/...",
+        "iphoneShareLink": "iPhone Share Link",
+        "iphoneShareLinkPlaceholder": "https://apps.apple.com/app/...",
+        "contactEmail": "Contact Email",
+        "contactEmailPlaceholder": "support@example.com",
+        "invalidUrl": "Please enter a valid URL",
+        "invalidEmail": "Please enter a valid email address"
       },
       "errors": {
         "duplicateName": "An app with this name already exists"
@@ -142,7 +156,14 @@
       "form": {
         "name": "Category Name",
         "namePlaceholder": "Enter category name",
-        "displayOrder": "Display Order"
+        "displayOrder": "Display Order",
+        "type": "Category Type",
+        "typePlaceholder": "Select category type..."
+      },
+      "type": {
+        "images": "Images",
+        "videos": "Videos",
+        "imageClassification": "Image Classification"
       },
       "errors": {
         "duplicateName": "A category with this name already exists in this app"
@@ -167,6 +188,25 @@
         "duplicateAssignment": "This image is already assigned to the target category"
       }
     },
+    "classification": {
+      "addNew": "Add Classification",
+      "edit": "Edit Classification",
+      "delete": "Delete Classification",
+      "deleteConfirm": "Are you sure you want to delete this classification?",
+      "deleteConfirmWithImages": "This will permanently delete {{count}} image(s) in this classification.",
+      "noClassifications": "No classifications yet. Create one to start organizing images.",
+      "manageClassifications": "Manage Classifications",
+      "images": "{{count}} images",
+      "form": {
+        "name": "Classification Name",
+        "namePlaceholder": "Enter classification name...",
+        "thumbnail": "Thumbnail Image",
+        "thumbnailHint": "Upload a thumbnail for this classification"
+      },
+      "errors": {
+        "duplicateName": "A classification with this name already exists in this category"
+      }
+    },
     "confirm": {
       "cancel": "Cancel",
       "delete": "Delete",
@@ -178,11 +218,19 @@
     "nav": "Upload",
     "pageTitle": "Upload Image",
     "pageSubtitle": "Upload an image from your device and assign it to an app category",
+    "mediaType": {
+      "label": "Media Type",
+      "images": "Images",
+      "videos": "Videos"
+    },
+    "classification": "Classification",
+    "classificationPlaceholder": "Select classification...",
     "dropZone": {
       "instruction": "Drag & drop an image here",
       "or": "or",
       "browse": "Browse files",
       "hint": "Supports JPEG, PNG, WebP, GIF, HEIC and more — max 10 MB",
+      "hintVideo": "Supports MP4, MOV, AVI, MKV, WebM — max 50 MB",
       "multipleFiles": "Only one file at a time — using the first file"
     },
     "form": {
@@ -206,7 +254,11 @@
       "uploadFailed": "Upload failed — please try again",
       "categoryNotFound": "Category not found, please reselect",
       "storageUnavailable": "Storage unavailable, please try again later",
-      "duplicate": "Duplicate file — already in this category"
+      "duplicate": "Duplicate file — already in this category",
+      "badVideoType": "Unsupported file type for video upload",
+      "videoTooLarge": "Video file too large (max 50 MB)",
+      "classificationRequired": "Please select a classification",
+      "categoryTypeMismatch": "File type does not match the selected category type"
     },
     "batch": {
       "counter": "{{completed}} of {{total}} complete",

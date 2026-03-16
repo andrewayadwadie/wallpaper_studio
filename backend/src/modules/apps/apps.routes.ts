@@ -3,6 +3,7 @@ import { verifyToken } from '../../shared/middleware/verifyToken.js'
 import { verifyAdmin } from '../../shared/middleware/verifyAdmin.js'
 import { appsController } from './apps.controller.js'
 import { categoriesController } from './categories.controller.js'
+import { classificationsController } from './classifications.controller.js'
 
 const guard = [verifyToken, verifyAdmin]
 
@@ -22,4 +23,13 @@ export async function appsRoutes(app: FastifyInstance) {
 
   // ─── Images list ─────────────────────────────────────────────────────────────
   app.get('/:appId/categories/:categoryId/images', { preHandler: guard }, categoriesController.getImages)
+
+  // ─── Classifications CRUD ────────────────────────────────────────────────────
+  app.get('/:appId/categories/:categoryId/classifications', { preHandler: guard }, classificationsController.listClassifications)
+  app.post('/:appId/categories/:categoryId/classifications', { preHandler: guard }, classificationsController.createClassification)
+  app.patch('/:appId/categories/:categoryId/classifications/:classificationId', { preHandler: guard }, classificationsController.updateClassification)
+  app.delete('/:appId/categories/:categoryId/classifications/:classificationId', { preHandler: guard }, classificationsController.deleteClassification)
+
+  // ─── Public App Profile (no auth) ──────────────────────────────────────────
+  app.get('/:id/profile', appsController.getAppProfile)
 }

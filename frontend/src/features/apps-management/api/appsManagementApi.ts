@@ -7,15 +7,28 @@ export interface AppSummary {
   name: string
   description: string | null
   platform: 'android' | 'ios' | 'both'
+  about: string | null
+  privacyPolicy: string | null
+  termsOfUse: string | null
+  androidShareLink: string | null
+  iphoneShareLink: string | null
+  contactEmail: string | null
   createdAt: string
   updatedAt: string
   _count: { categories: number }
 }
 
+/** CategoryType as returned by the API (Prisma enum, uppercase) */
+export type CategoryType = 'IMAGES' | 'VIDEOS' | 'IMAGE_CLASSIFICATION'
+
+/** CategoryType as accepted by the create endpoint (lowercase snake_case) */
+export type CategoryTypeInput = 'images' | 'videos' | 'image_classification'
+
 export interface CategorySummary {
   id: string
   name: string
   displayOrder: number
+  type: CategoryType
   appId: string
   createdAt: string
   updatedAt: string
@@ -67,6 +80,12 @@ export async function createApp(body: {
   name: string
   description?: string
   platform: 'android' | 'ios' | 'both'
+  about?: string
+  privacyPolicy?: string
+  termsOfUse?: string
+  androidShareLink?: string
+  iphoneShareLink?: string
+  contactEmail?: string
 }): Promise<AppSummary> {
   const res = await axiosInstance.post<{ success: boolean; data: { app: AppSummary } }>('/api/v1/apps', body)
   return res.data.data.app
@@ -74,7 +93,17 @@ export async function createApp(body: {
 
 export async function updateApp(
   id: string,
-  body: { name?: string; description?: string; platform?: 'android' | 'ios' | 'both' },
+  body: {
+    name?: string
+    description?: string
+    platform?: 'android' | 'ios' | 'both'
+    about?: string
+    privacyPolicy?: string
+    termsOfUse?: string
+    androidShareLink?: string
+    iphoneShareLink?: string
+    contactEmail?: string
+  },
 ): Promise<AppSummary> {
   const res = await axiosInstance.patch<{ success: boolean; data: { app: AppSummary } }>(`/api/v1/apps/${id}`, body)
   return res.data.data.app
@@ -86,16 +115,17 @@ export async function deleteApp(id: string): Promise<void> {
 
 // ─── Categories API ───────────────────────────────────────────────────────────
 
-export async function listCategories(appId: string): Promise<CategorySummary[]> {
+export async function listCategories(appId: string, type?: CategoryType): Promise<CategorySummary[]> {
   const res = await axiosInstance.get<{ success: boolean; data: { categories: CategorySummary[] } }>(
     `/api/v1/apps/${appId}/categories`,
+    ...(type ? [{ params: { type } }] : []),
   )
   return res.data.data.categories
 }
 
 export async function createCategory(
   appId: string,
-  body: { name: string; displayOrder: number },
+  body: { name: string; displayOrder: number; type?: CategoryTypeInput },
 ): Promise<CategorySummary> {
   const res = await axiosInstance.post<{ success: boolean; data: { category: CategorySummary } }>(
     `/api/v1/apps/${appId}/categories`,

@@ -126,7 +126,21 @@
         "description": "الوصف",
         "descriptionPlaceholder": "وصف اختياري",
         "platform": "المنصة",
-        "platformPlaceholder": "اختر المنصة"
+        "platformPlaceholder": "اختر المنصة",
+        "about": "حول التطبيق",
+        "aboutPlaceholder": "أخبر المستخدمين عن تطبيقك...",
+        "privacyPolicy": "سياسة الخصوصية",
+        "privacyPolicyPlaceholder": "أدخل سياسة الخصوصية...",
+        "termsOfUse": "شروط الاستخدام",
+        "termsOfUsePlaceholder": "أدخل شروط الاستخدام...",
+        "androidShareLink": "رابط مشاركة أندرويد",
+        "androidShareLinkPlaceholder": "https://play.google.com/store/apps/...",
+        "iphoneShareLink": "رابط مشاركة آيفون",
+        "iphoneShareLinkPlaceholder": "https://apps.apple.com/app/...",
+        "contactEmail": "البريد الإلكتروني للتواصل",
+        "contactEmailPlaceholder": "support@example.com",
+        "invalidUrl": "يرجى إدخال رابط صحيح",
+        "invalidEmail": "يرجى إدخال بريد إلكتروني صحيح"
       },
       "errors": {
         "duplicateName": "يوجد تطبيق بهذا الاسم بالفعل"
@@ -142,7 +156,14 @@
       "form": {
         "name": "اسم الفئة",
         "namePlaceholder": "أدخل اسم الفئة",
-        "displayOrder": "ترتيب العرض"
+        "displayOrder": "ترتيب العرض",
+        "type": "نوع الفئة",
+        "typePlaceholder": "اختر نوع الفئة..."
+      },
+      "type": {
+        "images": "صور",
+        "videos": "فيديوهات",
+        "imageClassification": "تصنيف الصور"
       },
       "errors": {
         "duplicateName": "توجد فئة بهذا الاسم في هذا التطبيق بالفعل"
@@ -167,6 +188,25 @@
         "duplicateAssignment": "هذه الصورة مضافة بالفعل إلى الفئة المستهدفة"
       }
     },
+    "classification": {
+      "addNew": "إضافة تصنيف",
+      "edit": "تعديل التصنيف",
+      "delete": "حذف التصنيف",
+      "deleteConfirm": "هل أنت متأكد من حذف هذا التصنيف؟",
+      "deleteConfirmWithImages": "سيتم حذف {{count}} صورة في هذا التصنيف نهائياً.",
+      "noClassifications": "لا توجد تصنيفات بعد. أنشئ واحداً لبدء تنظيم الصور.",
+      "manageClassifications": "إدارة التصنيفات",
+      "images": "{{count}} صور",
+      "form": {
+        "name": "اسم التصنيف",
+        "namePlaceholder": "أدخل اسم التصنيف...",
+        "thumbnail": "صورة مصغرة",
+        "thumbnailHint": "ارفع صورة مصغرة لهذا التصنيف"
+      },
+      "errors": {
+        "duplicateName": "يوجد تصنيف بهذا الاسم بالفعل في هذه الفئة"
+      }
+    },
     "confirm": {
       "cancel": "إلغاء",
       "delete": "حذف",
@@ -178,11 +218,19 @@
     "nav": "رفع ملف",
     "pageTitle": "رفع صورة",
     "pageSubtitle": "ارفع صورة من جهازك وخصصها لتطبيق وفئة",
+    "mediaType": {
+      "label": "نوع الوسائط",
+      "images": "صور",
+      "videos": "فيديوهات"
+    },
+    "classification": "التصنيف",
+    "classificationPlaceholder": "اختر التصنيف...",
     "dropZone": {
       "instruction": "اسحب الصورة وأفلتها هنا",
       "or": "أو",
       "browse": "تصفح الملفات",
       "hint": "يدعم JPEG و PNG و WebP والمزيد — 10 ميغابايت كحد أقصى",
+      "hintVideo": "يدعم MP4 و MOV و AVI و MKV و WebM — 50 ميجابايت كحد أقصى",
       "multipleFiles": "ملف واحد فقط في كل مرة — سيتم استخدام الملف الأول"
     },
     "form": {
@@ -206,7 +254,11 @@
       "uploadFailed": "فشل الرفع — يرجى المحاولة مجدداً",
       "categoryNotFound": "الفئة غير موجودة، يرجى إعادة الاختيار",
       "storageUnavailable": "التخزين غير متاح، يرجى المحاولة لاحقاً",
-      "duplicate": "ملف مكرر — موجود بالفعل في هذه الفئة"
+      "duplicate": "ملف مكرر — موجود بالفعل في هذه الفئة",
+      "badVideoType": "نوع الملف غير مدعوم لرفع الفيديو",
+      "videoTooLarge": "ملف الفيديو كبير جداً (الحد الأقصى 50 ميجابايت)",
+      "classificationRequired": "يرجى اختيار التصنيف",
+      "categoryTypeMismatch": "نوع الملف لا يتطابق مع نوع الفئة المحددة"
     },
     "batch": {
       "counter": "{{completed}} من {{total}} مكتمل",

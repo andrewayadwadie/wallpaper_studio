@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
-import { CreateAppSchema, UpdateAppSchema } from './apps.schema.js'
+import { CreateAppSchema, UpdateAppSchema, GetAppProfileParamsSchema } from './apps.schema.js'
 import * as appsService from './apps.service.js'
 
 export const appsController = {
@@ -34,5 +34,14 @@ export const appsController = {
   async deleteApp(request: FastifyRequest, reply: FastifyReply) {
     await appsService.deleteApp((request.params as { id: string }).id, request.user.sub)
     return reply.status(200).send({ success: true, data: null, message: 'App deleted' })
+  },
+
+  async getAppProfile(request: FastifyRequest, reply: FastifyReply) {
+    const parsed = GetAppProfileParamsSchema.safeParse(request.params)
+    if (!parsed.success) {
+      return reply.status(422).send({ success: false, data: null, message: parsed.error.issues[0]?.message ?? 'Validation error' })
+    }
+    const profile = await appsService.getAppProfile(parsed.data.id)
+    return reply.status(200).send({ success: true, data: { profile }, message: 'OK' })
   },
 }
