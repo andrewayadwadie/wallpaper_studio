@@ -25,7 +25,7 @@ export function GeneratedImagePreview({ image, onDownload: _onDownload }: Genera
     <>
       <div className="relative rounded-xl overflow-hidden bg-brand-card border border-brand-border group">
         <img
-          src={image.cloudinaryUrl}
+          src={image.storageUrl}
           alt={image.prompt}
           className="w-full object-cover max-h-[500px]"
         />
@@ -75,7 +75,7 @@ export function GeneratedImagePreview({ image, onDownload: _onDownload }: Genera
             <X className="w-5 h-5" />
           </button>
           <img
-            src={image.cloudinaryUrl}
+            src={image.storageUrl}
             alt={image.prompt}
             className={cn('max-w-full max-h-full object-contain rounded-lg')}
             onClick={(e) => e.stopPropagation()}

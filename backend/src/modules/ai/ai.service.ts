@@ -4,9 +4,8 @@ import path from 'path'
 import os from 'os'
 import { Provider } from '@prisma/client'
 import { redis } from '../../shared/lib/redis.js'
-import { cloudinary } from '../../shared/lib/cloudinary.js'
+import { storeFile } from '../../shared/services/upload.service.js'
 import { AppError } from '../../shared/errors/AppError.js'
-import { env } from '../../shared/config/env.js'
 import { logger } from '../../shared/utils/logger.js'
 import { aiRepository } from './ai.repository.js'
 import { GeminiProvider } from './providers/gemini.provider.js'
@@ -192,7 +191,7 @@ export const aiService = {
     const cacheKey = buildCacheKey(dto)
     const cached = await redis.get(cacheKey)
     if (cached) {
-      const parsed = JSON.parse(cached) as { id: string; cloudinaryUrl: string }
+      const parsed = JSON.parse(cached) as { id: string; storageUrl: string }
       logger.info({ msg: 'AI cache hit', userId, cacheKey })
       return { ...parsed, cached: true, prompt: dto.prompt, style: dto.style, size: dto.size, provider: dto.provider }
     }
@@ -255,24 +254,23 @@ export const aiService = {
       throw err
     }
 
-    // 6. Upload to Cloudinary
-    let cloudinaryUrl: string
-    let cloudinaryId: string
+    // 6. Upload to storage
+    let storageUrl: string
+    let storageId: string
     try {
-      const uploadResult = await cloudinary.uploader.upload(
-        `data:${mimeType};base64,${base64Image}`,
-        {
-          folder: 'wallpaper-studio/generated',
-          ...(env.CLOUDINARY_UPLOAD_PRESET ? { upload_preset: env.CLOUDINARY_UPLOAD_PRESET } : {}),
-          resource_type: 'image',
-        },
+      const uploadResult = await storeFile(
+        Buffer.from(base64Image, 'base64'),
+        mimeType,
+        'ai-generated',
+        'image',
+        'generated',
       )
-      cloudinaryUrl = uploadResult.secure_url
-      cloudinaryId = uploadResult.public_id
+      storageUrl = uploadResult.storageUrl
+      storageId = uploadResult.publicId ?? uploadResult.storageUrl
     } catch (err: unknown) {
       await redis.decr(quotaKey)
       const message = err instanceof Error ? err.message : String(err)
-      logger.error({ msg: 'Cloudinary upload failed', error: message, userId })
+      logger.error({ msg: 'Storage upload failed', error: message, userId })
       throw new AppError('Image upload failed. Please try again.', 502, 'UPLOAD_FAILED')
     }
 
@@ -284,20 +282,20 @@ export const aiService = {
       style: dto.style,
       size: dto.size,
       provider: prismaProvider,
-      cloudinaryUrl,
-      cloudinaryId,
+      storageUrl,
+      storageId,
       aspectRatio,
     })
 
     logger.info({ msg: 'AI image generated', userId, provider: dto.provider, recordId: record.id })
 
     // 8. Cache the result
-    const cacheValue = JSON.stringify({ id: record.id, cloudinaryUrl })
+    const cacheValue = JSON.stringify({ id: record.id, storageUrl })
     await redis.setex(cacheKey, CACHE_TTL, cacheValue)
 
     return {
       id: record.id,
-      cloudinaryUrl: record.cloudinaryUrl,
+      storageUrl: record.storageUrl,
       prompt: record.prompt,
       style: record.style,
       size: record.size,
@@ -312,7 +310,7 @@ export const aiService = {
     return {
       items: items.map((img) => ({
         id: img.id,
-        cloudinaryUrl: img.cloudinaryUrl,
+        storageUrl: img.storageUrl,
         prompt: img.prompt,
         style: img.style,
         size: img.size,

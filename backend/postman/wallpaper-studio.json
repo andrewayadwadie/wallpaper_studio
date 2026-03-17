@@ -226,7 +226,7 @@
               "name": "200 OK — Generated",
               "status": "OK",
               "code": 200,
-              "body": "{\"success\":true,\"data\":{\"id\":\"uuid\",\"cloudinaryUrl\":\"https://res.cloudinary.com/...\",\"prompt\":\"Neon city skyline...\",\"style\":\"neon\",\"size\":\"1080x1920\",\"provider\":\"gemini\",\"createdAt\":\"2026-03-06T12:00:00.000Z\",\"cached\":false},\"message\":\"Image generated successfully\"}"
+              "body": "{\"success\":true,\"data\":{\"id\":\"uuid\",\"storageUrl\":\"https://pub-xxx.r2.dev/generated/...\",\"prompt\":\"Neon city skyline...\",\"style\":\"neon\",\"size\":\"1080x1920\",\"provider\":\"gemini\",\"createdAt\":\"2026-03-06T12:00:00.000Z\",\"cached\":false},\"message\":\"Image generated successfully\"}"
             },
             {
               "name": "429 Quota Exceeded",
@@ -312,7 +312,7 @@
               "name": "200 OK",
               "status": "OK",
               "code": 200,
-              "body": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"uuid\",\"cloudinaryUrl\":\"https://...\",\"prompt\":\"...\",\"style\":\"neon\",\"size\":\"1080x1920\",\"provider\":\"gemini\",\"createdAt\":\"2026-03-06T12:00:00.000Z\"}],\"total\":47,\"page\":1,\"limit\":20},\"message\":\"History retrieved\"}"
+              "body": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"uuid\",\"storageUrl\":\"https://pub-xxx.r2.dev/generated/...\",\"prompt\":\"...\",\"style\":\"neon\",\"size\":\"1080x1920\",\"provider\":\"gemini\",\"createdAt\":\"2026-03-06T12:00:00.000Z\"}],\"total\":47,\"page\":1,\"limit\":20},\"message\":\"History retrieved\"}"
             }
           ]
         },

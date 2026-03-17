@@ -42,7 +42,7 @@ export function GenerationHistory({ onAddToApp, onDownload }: GenerationHistoryP
             className="group relative rounded-xl overflow-hidden border border-brand-border bg-brand-card"
           >
             <img
-              src={item.cloudinaryUrl}
+              src={item.storageUrl}
               alt={item.prompt}
               className="w-full aspect-[9/16] object-cover"
             />

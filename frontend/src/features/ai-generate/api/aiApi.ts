@@ -10,7 +10,7 @@ export interface GenerateImageRequest {
 
 export interface GeneratedImageData {
   id: string
-  cloudinaryUrl: string
+  storageUrl: string
   prompt: string
   style: string
   size: string
@@ -50,7 +50,7 @@ export interface ProviderItem {
 
 export interface HistoryItem {
   id: string
-  cloudinaryUrl: string
+  storageUrl: string
   prompt: string
   style: string
   size: string

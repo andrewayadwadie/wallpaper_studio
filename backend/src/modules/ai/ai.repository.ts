@@ -8,8 +8,8 @@ export interface CreateGeneratedImageData {
   style: string
   size: string
   provider: Provider
-  cloudinaryUrl: string
-  cloudinaryId: string
+  storageUrl: string
+  storageId: string
   aspectRatio: string
 }
 
@@ -61,10 +61,10 @@ export const aiRepository = {
       return await prisma.imageAssignment.create({
         data: {
           unsplashId,
-          imageUrl: image.cloudinaryUrl,
-          thumbUrl: image.cloudinaryUrl,
+          imageUrl: image.storageUrl,
+          thumbUrl: image.storageUrl,
           photographerName: 'AI Generated',
-          photographerUrl: 'https://cloudinary.com',
+          photographerUrl: '',
           description: image.prompt.slice(0, 1000),
           width,
           height,

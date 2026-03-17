@@ -1,7 +1,8 @@
 import fs from 'fs'
 import path from 'path'
 import { randomUUID } from 'crypto'
-import { cloudinary } from '../lib/cloudinary.js'
+import { PutObjectCommand } from '@aws-sdk/client-s3'
+import { r2Client } from '../lib/r2.js'
 import { env } from '../config/env.js'
 import { AppError } from '../errors/AppError.js'
 import { logger } from '../utils/logger.js'
@@ -66,6 +67,7 @@ export async function storeFile(
   mimeType: string,
   _originalName: string,
   resourceType: 'image' | 'video' | 'auto' = 'image',
+  folder: string = 'uploads',
 ): Promise<StorageResult> {
   if (env.STORAGE_PROVIDER === 'local') {
     const ext = mimeType.split('/')[1]?.replace('svg+xml', 'svg') ?? 'bin'
@@ -82,22 +84,27 @@ export async function storeFile(
     }
   }
 
-  // Cloudinary branch
+  // R2 branch
+  const ext = mimeType.split('/')[1]?.replace('svg+xml', 'svg') ?? 'bin'
+  const key = `${folder}/${randomUUID()}.${ext}`
   try {
-    const dataUri = `data:${mimeType};base64,${buffer.toString('base64')}`
-    const result = await cloudinary.uploader.upload(dataUri, {
-      folder: 'uploads',
-      resource_type: resourceType,
-      ...(env.CLOUDINARY_UPLOAD_PRESET ? { upload_preset: env.CLOUDINARY_UPLOAD_PRESET } : {}),
-    })
-    logger.info({ publicId: result.public_id, resourceType }, 'File stored in Cloudinary')
+    await r2Client.send(
+      new PutObjectCommand({
+        Bucket: env.R2_BUCKET_NAME,
+        Key: key,
+        Body: buffer,
+        ContentType: mimeType,
+      }),
+    )
+    const publicUrl = `${env.R2_PUBLIC_URL.replace(/\/$/, '')}/${key}`
+    logger.info({ key, resourceType, folder }, 'File stored in R2')
     return {
-      storageUrl: result.secure_url,
-      thumbUrl: result.secure_url,
-      publicId: result.public_id,
+      storageUrl: publicUrl,
+      thumbUrl: publicUrl,
+      publicId: key,
     }
   } catch (err) {
-    logger.error({ err }, 'Cloudinary upload failed')
+    logger.error({ err }, 'R2 upload failed')
     throw new AppError('Storage unavailable, please try again', 503, 'STORAGE_UNAVAILABLE')
   }
 }

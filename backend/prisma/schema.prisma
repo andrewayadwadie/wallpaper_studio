@@ -58,8 +58,8 @@ model GeneratedImage {
   style         String   @db.VarChar(100)
   size          String   @db.VarChar(50)
   provider      Provider
-  cloudinaryUrl String
-  cloudinaryId  String
+  storageUrl    String   @map("storage_url")
+  storageId     String   @map("storage_id")
   aspectRatio   String   @db.VarChar(10)
   createdAt     DateTime @default(now())
 

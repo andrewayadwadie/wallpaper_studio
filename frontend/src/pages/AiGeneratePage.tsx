@@ -103,7 +103,7 @@ export default function AiGeneratePage() {
   }
 
   function handleDownload(image: GeneratedImageData | HistoryItem) {
-    downloadImage(image.cloudinaryUrl, image.id)
+    downloadImage(image.storageUrl, image.id)
   }
 
   function handleAddToApp(image: GeneratedImageData | HistoryItem) {

@@ -534,7 +534,7 @@
       "step1": "Analyzing prompt...",
       "step2": "Sending to Gemini API...",
       "step3": "Generating image...",
-      "step4": "Uploading to Cloudinary...",
+      "step4": "Uploading to storage...",
       "step5": "Done! ✨"
     },
     "recentOutputs": {
