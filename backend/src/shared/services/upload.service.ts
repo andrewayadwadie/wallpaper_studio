@@ -37,7 +37,7 @@ export const VIDEO_MIME_TYPES = [
   'video/3gpp',
 ]
 
-export const IMAGE_MAX_SIZE = 10 * 1024 * 1024 // 10 MB
+export const IMAGE_MAX_SIZE = 20 * 1024 * 1024 // 20 MB
 export const VIDEO_MAX_SIZE = 50 * 1024 * 1024 // 50 MB
 
 export function validateMediaFile(
@@ -57,7 +57,7 @@ export function validateMediaFile(
       throw AppError.badRequest(`Unsupported image type: ${mimeType}`, 'UNSUPPORTED_MEDIA_TYPE')
     }
     if (sizeBytes > IMAGE_MAX_SIZE) {
-      throw AppError.badRequest('Image too large (max 10 MB)', 'FILE_TOO_LARGE')
+      throw AppError.badRequest('Image too large (max 20 MB)', 'FILE_TOO_LARGE')
     }
   }
 }

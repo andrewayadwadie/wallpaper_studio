@@ -72,7 +72,10 @@ export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
               </Badge>
             </div>
             <p className="text-xs text-brand-muted mt-0.5">
-              {t('manage.category.images', { count: imageCount })}
+              {t(
+                category.type === 'VIDEOS' ? 'manage.category.videos' : 'manage.category.images',
+                { count: imageCount },
+              )}
             </p>
           </div>
 

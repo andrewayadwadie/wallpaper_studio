@@ -16,7 +16,7 @@ const IMAGE_MIME_TYPES = [
   'image/svg+xml',
 ]
 
-const MAX_THUMBNAIL_BYTES = 5 * 1024 * 1024 // 5 MB
+const MAX_THUMBNAIL_BYTES = 20 * 1024 * 1024 // 20 MB
 
 export const classificationsController = {
   async listClassifications(request: FastifyRequest, reply: FastifyReply) {
@@ -73,7 +73,7 @@ export const classificationsController = {
       return reply.status(413).send({
         success: false,
         data: null,
-        message: 'Thumbnail too large (max 5 MB)',
+        message: 'Thumbnail too large (max 20 MB)',
       })
     }
 
@@ -133,7 +133,7 @@ export const classificationsController = {
         return reply.status(413).send({
           success: false,
           data: null,
-          message: 'Thumbnail too large (max 5 MB)',
+          message: 'Thumbnail too large (max 20 MB)',
         })
       }
     }

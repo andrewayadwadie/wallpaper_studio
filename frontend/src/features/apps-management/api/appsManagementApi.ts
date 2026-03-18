@@ -52,6 +52,7 @@ export interface ImageSummary {
   height: number
   assignedAt: string
   source?: 'unsplash' | 'ai' | 'upload'
+  mediaType?: 'IMAGE' | 'VIDEO'
 }
 
 export interface PaginatedImages {

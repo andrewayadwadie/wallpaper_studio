@@ -153,6 +153,7 @@
       "deleteConfirmWithImages": "This will permanently delete this category and {{count}} image(s).",
       "deleteConfirmEmpty": "This will permanently delete this empty category.",
       "images": "{{count}} images",
+      "videos": "{{count}} videos",
       "form": {
         "name": "Category Name",
         "namePlaceholder": "Enter category name",
@@ -229,7 +230,7 @@
       "instruction": "Drag & drop an image here",
       "or": "or",
       "browse": "Browse files",
-      "hint": "Supports JPEG, PNG, WebP, GIF, HEIC and more — max 10 MB",
+      "hint": "Supports JPEG, PNG, WebP, GIF, HEIC and more — max 20 MB",
       "hintVideo": "Supports MP4, MOV, AVI, MKV, WebM — max 50 MB",
       "multipleFiles": "Only one file at a time — using the first file"
     },
@@ -249,7 +250,7 @@
       "uploadAnother": "Upload Another"
     },
     "error": {
-      "tooLarge": "File too large — max 10 MB",
+      "tooLarge": "File too large — max 20 MB",
       "badType": "Unsupported file type",
       "uploadFailed": "Upload failed — please try again",
       "categoryNotFound": "Category not found, please reselect",

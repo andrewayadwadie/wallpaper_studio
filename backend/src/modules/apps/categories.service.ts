@@ -151,6 +151,7 @@ export async function getCategoryImages(
     height: 0,
     assignedAt: u.createdAt.toISOString(),
     source: 'upload' as const,
+    mediaType: u.mediaType,
     classificationId: u.classificationId,
     classificationName: u.classification?.name ?? null,
   }))

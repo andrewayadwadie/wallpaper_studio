@@ -45,9 +45,9 @@ export async function buildApp() {
     }),
   })
 
-  // Multipart file upload (10 MB global cap; individual handlers may enforce lower limits)
+  // Multipart file upload (20 MB global cap; individual handlers may enforce lower limits)
   await app.register(fastifyMultipart, {
-    limits: { fileSize: 10 * 1024 * 1024 },
+    limits: { fileSize: 20 * 1024 * 1024 },
   })
 
   // Static file serving for local uploads (dev only)

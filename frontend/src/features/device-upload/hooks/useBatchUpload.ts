@@ -24,7 +24,7 @@ const VIDEO_ALLOWED_TYPES = [
   'video/x-matroska',
 ]
 
-const IMAGE_MAX_SIZE = 10 * 1024 * 1024 // 10 MB
+const IMAGE_MAX_SIZE = 20 * 1024 * 1024 // 20 MB
 const VIDEO_MAX_SIZE = 50 * 1024 * 1024 // 50 MB
 const MAX_FILES = 50
 
