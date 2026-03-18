@@ -117,7 +117,7 @@ export async function getCategoryImages(
     prisma.uploadedImage.findMany({
       where: uploadedWhere,
       orderBy: { createdAt: 'desc' },
-      include: { classification: { select: { id: true, name: true } } },
+      include: { classification: { select: { id: true, name: true, thumbnailUrl: true } } },
     }),
   ])
 
@@ -136,6 +136,7 @@ export async function getCategoryImages(
     source: 'unsplash' as const,
     classificationId: null as string | null,
     classificationName: null as string | null,
+    classificationThumbnailUrl: null as string | null,
   }))
 
   const uploadedMapped = uploadedImgs.map((u) => ({
@@ -154,6 +155,7 @@ export async function getCategoryImages(
     mediaType: u.mediaType,
     classificationId: u.classificationId,
     classificationName: u.classification?.name ?? null,
+    classificationThumbnailUrl: u.classification?.thumbnailUrl ?? null,
   }))
 
   const allImages = [...existingMapped, ...uploadedMapped].sort(

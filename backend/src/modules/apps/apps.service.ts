@@ -23,6 +23,27 @@ export async function listApps() {
   })
 }
 
+export async function listAppsWithCategories() {
+  return prisma.app.findMany({
+    orderBy: { createdAt: 'desc' },
+    select: {
+      id: true,
+      name: true,
+      platform: true,
+      categories: {
+        orderBy: [{ displayOrder: 'asc' }, { createdAt: 'asc' }],
+        select: {
+          id: true,
+          name: true,
+          type: true,
+          displayOrder: true,
+          _count: { select: { imageAssignments: true, uploadedImages: true } },
+        },
+      },
+    },
+  })
+}
+
 export async function getApp(id: string) {
   const app = await prisma.app.findUnique({
     where: { id },
