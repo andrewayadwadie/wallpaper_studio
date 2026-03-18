@@ -60,7 +60,8 @@
       "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)",
       "Bash(grep -r \"storageUrl\\\\|mediaType\" /c/Users/Dell/Documents/claude/wallpaper_studio/frontend/src/features/apps-management --include=*.ts --include=*.tsx)",
       "Bash(taskkill //F //PID 2736)",
-      "Bash(taskkill //F //PID 6996)"
+      "Bash(taskkill //F //PID 6996)",
+      "Bash(powershell -File .specify/scripts/powershell/create-new-feature.ps1 -Json -Number 17 -ShortName \"mobile-api-collection\" \"Create mobile API collection and Postman documentation for Android/iOS app development\")"
     ],
     "additionalDirectories": [
       "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\012-multi-image-upload",
