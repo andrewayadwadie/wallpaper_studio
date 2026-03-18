@@ -45,11 +45,24 @@
       "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \".specify/scripts/powershell/check-prerequisites.ps1 -Json\")",
       "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -Command \".specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks\")",
       "Bash(docker ps:*)",
-      "Bash(taskkill //F //IM node.exe)"
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(grep -iE refs/heads/[0-9]+-.*r2)",
+      "Bash(grep -iE [0-9]+-.*r2)",
+      "Bash(ls -d specs/[0-9]*-*r2*)",
+      "Bash(ls -d specs/[0-9]*/)",
+      "Bash(ls -d specs/*/)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File .specify/scripts/powershell/create-new-feature.ps1 -Json -Number 16 -ShortName \"cloudflare-r2-storage\" \"Replace Cloudinary with Cloudflare R2 Object Storage\")",
+      "Bash(ls -d specs/*r2*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -PathsOnly)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File .specify/scripts/powershell/setup-plan.ps1 -Json)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File .specify/scripts/powershell/update-agent-context.ps1 -AgentType claude)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy Bypass -File .specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks)"
     ],
     "additionalDirectories": [
       "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\012-multi-image-upload",
-      "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\015-apps-media-classification"
+      "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\015-apps-media-classification",
+      "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\016-cloudflare-r2-storage"
     ]
   }
 }

@@ -66,7 +66,7 @@ export async function uploadImage(
   // Validate file mime type and size based on mediaType
   validateMediaFile(mimeType, sizeBytes, mediaType)
 
-  // Use 'video' resource_type for Cloudinary when uploading videos
+  // Use 'video' resource_type when uploading videos
   const resourceType = mediaType === 'video' ? 'video' as const : 'image' as const
   const { storageUrl, thumbUrl } = await storeFile(buffer, mimeType, 'upload', resourceType)
 
