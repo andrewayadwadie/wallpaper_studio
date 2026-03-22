@@ -5,7 +5,17 @@ export function useUpdateApp() {
   const queryClient = useQueryClient()
 
   return useMutation({
-    mutationFn: ({ id, body }: { id: string; body: { name?: string; description?: string; platform?: 'android' | 'ios' | 'both' } }) =>
+    mutationFn: ({ id, body }: { id: string; body: {
+      name?: string
+      description?: string
+      platform?: 'android' | 'ios' | 'both'
+      about?: string
+      privacyPolicy?: string
+      termsOfUse?: string
+      androidShareLink?: string
+      iphoneShareLink?: string
+      contactEmail?: string
+    } }) =>
       updateApp(id, body),
     onMutate: async ({ id, body }) => {
       await queryClient.cancelQueries({ queryKey: ['apps'] })

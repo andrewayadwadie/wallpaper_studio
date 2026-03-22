@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, ChevronRight, Pencil, Trash2 } from 'lucide-react'
+import { ChevronDown, ChevronRight, Pencil, Trash2, Layers } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { Badge } from '@/shared/components/ui/badge'
-import type { CategorySummary } from '../api/appsManagementApi'
+import type { CategorySummary, CategoryType } from '../api/appsManagementApi'
 import { DeleteConfirmDialog } from './DeleteConfirmDialog'
 import { useDeleteCategory } from '../hooks/useDeleteCategory'
 import { ImageGrid } from './ImageGrid'
+import { ClassificationImageGrid } from './ClassificationImageGrid'
+import { ClassificationList } from './ClassificationList'
 
 interface CategoryCardProps {
   category: CategorySummary
@@ -14,13 +16,37 @@ interface CategoryCardProps {
   onEdit: () => void
 }
 
+function categoryTypeBadgeStyle(type: CategoryType): string {
+  switch (type) {
+    case 'IMAGES':
+      return 'bg-brand-cyan/15 text-brand-cyan border-brand-cyan/30'
+    case 'VIDEOS':
+      return 'bg-brand-purple/15 text-brand-purple border-brand-purple/30'
+    case 'IMAGE_CLASSIFICATION':
+      return 'bg-brand-muted/15 text-brand-muted border-brand-muted/30'
+  }
+}
+
+function categoryTypeLabel(type: CategoryType, t: (key: string) => string): string {
+  switch (type) {
+    case 'IMAGES':
+      return t('manage.category.type.images')
+    case 'VIDEOS':
+      return t('manage.category.type.videos')
+    case 'IMAGE_CLASSIFICATION':
+      return t('manage.category.type.imageClassification')
+  }
+}
+
 export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
   const { t } = useTranslation()
   const [expanded, setExpanded] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [classificationsOpen, setClassificationsOpen] = useState(false)
   const deleteCategory = useDeleteCategory(appId)
 
   const imageCount = category._count.imageAssignments + (category._count.uploadedImages ?? 0)
+  const isClassification = category.type === 'IMAGE_CLASSIFICATION'
 
   return (
     <>
@@ -36,18 +62,35 @@ export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
           </Button>
 
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="font-medium text-white text-sm truncate">{category.name}</span>
               <Badge className="text-[10px] bg-brand-sidebar border-white/10 text-brand-muted shrink-0">
                 #{category.displayOrder}
               </Badge>
+              <Badge className={`text-[10px] shrink-0 ${categoryTypeBadgeStyle(category.type ?? 'IMAGES')}`}>
+                {categoryTypeLabel(category.type ?? 'IMAGES', t)}
+              </Badge>
             </div>
             <p className="text-xs text-brand-muted mt-0.5">
-              {t('manage.category.images', { count: imageCount })}
+              {t(
+                category.type === 'VIDEOS' ? 'manage.category.videos' : 'manage.category.images',
+                { count: imageCount },
+              )}
             </p>
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
+            {isClassification && (
+              <Button
+                size="icon"
+                variant="ghost"
+                className="h-7 w-7 text-brand-muted hover:text-brand-cyan"
+                onClick={() => setClassificationsOpen((v) => !v)}
+                title={t('manage.classification.manage')}
+              >
+                <Layers className="h-3.5 w-3.5" />
+              </Button>
+            )}
             <Button
               size="icon"
               variant="ghost"
@@ -67,9 +110,19 @@ export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
           </div>
         </div>
 
+        {classificationsOpen && isClassification && (
+          <div className="border-t border-white/10 px-3 pb-3">
+            <ClassificationList appId={appId} categoryId={category.id} />
+          </div>
+        )}
+
         {expanded && (
           <div className="border-t border-white/10 px-3 pb-3">
-            <ImageGrid appId={appId} categoryId={category.id} isExpanded={expanded} />
+            {isClassification ? (
+              <ClassificationImageGrid appId={appId} categoryId={category.id} isExpanded={expanded} />
+            ) : (
+              <ImageGrid appId={appId} categoryId={category.id} isExpanded={expanded} />
+            )}
           </div>
         )}
       </div>
@@ -89,3 +142,4 @@ export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
     </>
   )
 }
+

@@ -1,16 +1,24 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Upload } from 'lucide-react'
+import { Upload, Film } from 'lucide-react'
 import { cn } from '@/shared/lib/utils'
+import type { MediaType } from './MediaTypeSelector'
 
 interface DropZoneProps {
   onFilesAdded: (files: File[]) => void
+  mediaType?: MediaType
 }
 
-export function DropZone({ onFilesAdded }: DropZoneProps) {
+const IMAGE_ACCEPT = 'image/*'
+const VIDEO_ACCEPT = 'video/mp4,video/webm,video/quicktime,video/x-msvideo,video/x-matroska'
+
+export function DropZone({ onFilesAdded, mediaType = 'image' }: DropZoneProps) {
   const { t } = useTranslation()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [isDragging, setIsDragging] = useState(false)
+
+  const isVideo = mediaType === 'video'
+  const accept = isVideo ? VIDEO_ACCEPT : IMAGE_ACCEPT
 
   function handleDragOver(e: React.DragEvent<HTMLDivElement>) {
     e.preventDefault()
@@ -43,6 +51,8 @@ export function DropZone({ onFilesAdded }: DropZoneProps) {
     e.target.value = ''
   }
 
+  const IconComponent = isVideo ? Film : Upload
+
   return (
     <div className="w-full">
       <div
@@ -58,20 +68,22 @@ export function DropZone({ onFilesAdded }: DropZoneProps) {
         )}
       >
         <div className="flex items-center justify-center w-16 h-16 rounded-full bg-brand-cyan/10">
-          <Upload className="w-8 h-8 text-brand-cyan" />
+          <IconComponent className="w-8 h-8 text-brand-cyan" />
         </div>
         <div className="text-center">
           <p className="text-white font-medium text-lg">{t('upload.dropZone.instruction')}</p>
           <p className="text-brand-muted text-sm mt-1">{t('upload.dropZone.or')}</p>
           <p className="text-brand-cyan text-sm font-medium mt-1">{t('upload.dropZone.browse')}</p>
         </div>
-        <p className="text-brand-muted text-xs text-center">{t('upload.dropZone.hint')}</p>
+        <p className="text-brand-muted text-xs text-center">
+          {isVideo ? t('upload.dropZone.hintVideo') : t('upload.dropZone.hint')}
+        </p>
       </div>
 
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/*"
+        accept={accept}
         multiple
         className="hidden"
         onChange={handleInputChange}

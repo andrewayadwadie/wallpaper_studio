@@ -13,13 +13,21 @@ import {
 import { Button } from '@/shared/components/ui/button'
 import { Input } from '@/shared/components/ui/input'
 import { Label } from '@/shared/components/ui/label'
-import type { CategorySummary } from '../api/appsManagementApi'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/shared/components/ui/select'
+import type { CategorySummary, CategoryType, CategoryTypeInput } from '../api/appsManagementApi'
 import { useCreateCategory } from '../hooks/useCreateCategory'
 import { useUpdateCategory } from '../hooks/useUpdateCategory'
 
 const schema = z.object({
   name: z.string().min(1, 'Required').max(100),
   displayOrder: z.number().int().min(0),
+  type: z.enum(['images', 'videos', 'image_classification']),
 })
 
 type FormValues = z.infer<typeof schema>
@@ -38,18 +46,18 @@ export function CategoryFormModal({ open, onOpenChange, appId, editCategory }: C
   const updateCategory = useUpdateCategory(appId)
   const isEdit = !!editCategory
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm<FormValues>({
+  const { register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm<FormValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', displayOrder: 0 },
+    defaultValues: { name: '', displayOrder: 0, type: 'images' },
   })
 
   useEffect(() => {
     if (open) {
       setApiError(null)
       if (editCategory) {
-        reset({ name: editCategory.name, displayOrder: editCategory.displayOrder })
+        reset({ name: editCategory.name, displayOrder: editCategory.displayOrder, type: (editCategory.type?.toLowerCase() ?? 'images') as CategoryTypeInput })
       } else {
-        reset({ name: '', displayOrder: 0 })
+        reset({ name: '', displayOrder: 0, type: 'images' })
       }
     }
   }, [open, editCategory, reset])
@@ -66,8 +74,9 @@ export function CategoryFormModal({ open, onOpenChange, appId, editCategory }: C
     }
 
     if (isEdit && editCategory) {
+      // Do not send type on update — it is immutable
       updateCategory.mutate(
-        { categoryId: editCategory.id, body: values },
+        { categoryId: editCategory.id, body: { name: values.name, displayOrder: values.displayOrder } },
         { onSuccess: () => onOpenChange(false), onError: handleError },
       )
     } else {
@@ -76,6 +85,14 @@ export function CategoryFormModal({ open, onOpenChange, appId, editCategory }: C
   }
 
   const isPending = createCategory.isPending || updateCategory.isPending
+
+  const categoryTypeLabel = (type: CategoryType): string => {
+    switch (type) {
+      case 'IMAGES': return t('manage.category.type.images')
+      case 'VIDEOS': return t('manage.category.type.videos')
+      case 'IMAGE_CLASSIFICATION': return t('manage.category.type.imageClassification')
+    }
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -105,6 +122,29 @@ export function CategoryFormModal({ open, onOpenChange, appId, editCategory }: C
               className="bg-brand-sidebar border-white/10"
             />
             {errors.displayOrder && <p className="text-xs text-red-400">{errors.displayOrder.message}</p>}
+          </div>
+
+          {/* Category Type — editable only on create */}
+          <div className="space-y-1.5">
+            <Label>{t('manage.category.form.type')}</Label>
+            {isEdit ? (
+              <Input
+                value={categoryTypeLabel(editCategory?.type ?? 'IMAGES')}
+                disabled
+                className="bg-brand-sidebar border-white/10 opacity-60"
+              />
+            ) : (
+              <Select value={watch('type')} onValueChange={(v) => setValue('type', v as CategoryTypeInput)}>
+                <SelectTrigger className="bg-brand-sidebar border-white/10">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-brand-card border-white/10">
+                  <SelectItem value="images">{t('manage.category.type.images')}</SelectItem>
+                  <SelectItem value="videos">{t('manage.category.type.videos')}</SelectItem>
+                  <SelectItem value="image_classification">{t('manage.category.type.imageClassification')}</SelectItem>
+                </SelectContent>
+              </Select>
+            )}
           </div>
 
           {apiError && <p className="text-xs text-red-400">{apiError}</p>}

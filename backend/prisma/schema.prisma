@@ -22,6 +22,22 @@ enum Platform {
   BOTH
 }
 
+enum CategoryType {
+  IMAGES
+  VIDEOS
+  IMAGE_CLASSIFICATION
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum AppUserType {
+  GUEST
+  PREMIUM
+}
+
 model User {
   id                  String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name                String            @default("") @db.VarChar(200)
@@ -47,8 +63,8 @@ model GeneratedImage {
   style         String   @db.VarChar(100)
   size          String   @db.VarChar(50)
   provider      Provider
-  cloudinaryUrl String
-  cloudinaryId  String
+  storageUrl    String   @map("storage_url")
+  storageId     String   @map("storage_id")
   aspectRatio   String   @db.VarChar(10)
   createdAt     DateTime @default(now())
 
@@ -60,13 +76,20 @@ model GeneratedImage {
 }
 
 model App {
-  id          String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name        String     @db.VarChar(100)
-  description String?    @db.VarChar(500)
-  platform    Platform   @default(BOTH)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
-  categories  Category[]
+  id               String     @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name             String     @db.VarChar(100)
+  description      String?    @db.VarChar(500)
+  platform         Platform   @default(BOTH)
+  about            String?    @db.Text
+  privacyPolicy    String?    @db.Text @map("privacy_policy")
+  termsOfUse       String?    @db.Text @map("terms_of_use")
+  androidShareLink String?    @db.Text @map("android_share_link")
+  iphoneShareLink  String?    @db.Text @map("iphone_share_link")
+  contactEmail     String?    @db.VarChar(255) @map("contact_email")
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  categories       Category[]
+  appUsers         AppUser[]
 
   @@unique([name])
   @@map("apps")
@@ -77,11 +100,13 @@ model Category {
   name             String            @db.VarChar(100)
   appId            String            @db.Uuid
   displayOrder     Int               @default(0)
+  type             CategoryType      @default(IMAGES)
   createdAt        DateTime          @default(now())
   updatedAt        DateTime          @updatedAt
   app              App               @relation(fields: [appId], references: [id], onDelete: Cascade)
   imageAssignments ImageAssignment[]
   uploadedImages   UploadedImage[]
+  classifications  Classification[]
 
   @@unique([name, appId])
   @@index([appId])
@@ -115,24 +140,44 @@ model ImageAssignment {
 }
 
 model UploadedImage {
-  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  userId     String   @db.Uuid
-  categoryId String   @db.Uuid
-  storageUrl String
-  thumbUrl   String
-  mimeType   String   @db.VarChar(100)
-  sizeBytes  Int
-  isTopRated Boolean  @default(false)
-  source     String   @default("upload") @db.VarChar(20)
-  createdAt  DateTime @default(now())
+  id               String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId           String          @db.Uuid
+  categoryId       String          @db.Uuid
+  storageUrl       String
+  thumbUrl         String
+  mimeType         String          @db.VarChar(100)
+  sizeBytes        Int
+  isTopRated       Boolean         @default(false)
+  source           String          @default("upload") @db.VarChar(20)
+  mediaType        MediaType       @default(IMAGE) @map("media_type")
+  classificationId String?         @db.Uuid @map("classification_id")
+  createdAt        DateTime        @default(now())
 
-  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  user           User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category       Category        @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  classification Classification? @relation(fields: [classificationId], references: [id], onDelete: Cascade)
 
   @@index([categoryId])
   @@index([userId])
+  @@index([classificationId])
   @@index([createdAt(sort: Desc)])
   @@map("uploaded_images")
+}
+
+model Classification {
+  id            String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String          @db.VarChar(200)
+  thumbnailUrl  String          @db.Text @map("thumbnail_url")
+  categoryId    String          @db.Uuid @map("category_id")
+  createdAt     DateTime        @default(now()) @map("created_at")
+  updatedAt     DateTime        @updatedAt @map("updated_at")
+
+  category       Category        @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  uploadedImages UploadedImage[]
+
+  @@unique([name, categoryId])
+  @@index([categoryId])
+  @@map("classifications")
 }
 
 model RefreshToken {
@@ -147,6 +192,23 @@ model RefreshToken {
   @@index([userId])
   @@index([tokenHash])
   @@map("refresh_tokens")
+}
+
+model AppUser {
+  id        String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  appId     String      @db.Uuid @map("app_id")
+  name      String?     @db.VarChar(100)
+  email     String?     @db.VarChar(255)
+  deviceId  String      @db.VarChar(255) @map("device_id")
+  userType  AppUserType @default(GUEST) @map("user_type")
+  tokenHash String?     @unique @db.VarChar(64) @map("token_hash")
+  createdAt DateTime    @default(now()) @map("created_at")
+  updatedAt DateTime    @updatedAt @map("updated_at")
+
+  app App @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@unique([appId, deviceId])
+  @@map("app_users")
 }
 
 model AuditLog {

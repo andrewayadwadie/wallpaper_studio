@@ -11,16 +11,18 @@ const envSchema = z.object({
   BCRYPT_ROUNDS: z.coerce.number().int().min(10).max(14).default(10),
   // AI / Image generation (optional at startup; validated at use-time in AI service)
   GEMINI_API_KEY: z.string().default(''),
-  CLOUDINARY_CLOUD_NAME: z.string().default(''),
-  CLOUDINARY_API_KEY: z.string().default(''),
-  CLOUDINARY_API_SECRET: z.string().default(''),
-  CLOUDINARY_UPLOAD_PRESET: z.string().default(''),
   NANO_BANANA_API_KEY: z.string().default(''),
   NANO_BANANA_API_URL: z.string().default(''),
   // Unsplash image browser
   UNSPLASH_ACCESS_KEY: z.string().default(''),
+  // Cloudflare R2 Object Storage
+  R2_ACCOUNT_ID: z.string().default(''),
+  R2_ACCESS_KEY_ID: z.string().default(''),
+  R2_SECRET_ACCESS_KEY: z.string().default(''),
+  R2_BUCKET_NAME: z.string().default(''),
+  R2_PUBLIC_URL: z.string().default(''),
   // Storage provider for device uploads
-  STORAGE_PROVIDER: z.enum(['cloudinary', 'local']).default('cloudinary'),
+  STORAGE_PROVIDER: z.enum(['r2', 'local']).default('r2'),
   UPLOAD_DIR: z.string().default('./uploads'),
 })
 

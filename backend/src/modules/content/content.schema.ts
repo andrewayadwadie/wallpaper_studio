@@ -18,6 +18,8 @@ export type AssignImageBody = z.infer<typeof AssignImageSchema>
 export const UploadImageSchema = z.object({
   categoryId: z.string().uuid(),
   isTopRated: z.preprocess((v) => v === 'true' || v === true, z.boolean()).default(false),
+  mediaType: z.enum(['image', 'video']).default('image'),
+  classificationId: z.string().uuid().optional(),
 })
 
 export type UploadImageBody = z.infer<typeof UploadImageSchema>

@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Wallpaper Studio — Mobile App",
-    "description": "# Wallpaper Studio Mobile App API\n\nRead-only collection for mobile app integration.\n\n## Quick Start\n1. Set accessToken from Admin Login\n2. Run List All Apps → appId auto-captured\n3. Run List App Categories → categoryId auto-captured\n4. Run Get Category Images\n5. Run Get Top-Rated Images\n\n## Response Envelope\n{\"success\":true,\"data\":{...},\"message\":\"OK\"}\n\n## Image Sources\n- unsplash: Unsplash photos with photographer credit\n- ai: AI-generated via Cloudinary\n- upload: Admin device uploads",
+    "description": "# Wallpaper Studio Mobile App API\n\nRead-only collection for mobile app integration.\n\n## Quick Start\n1. Set accessToken from Admin Login\n2. Run List All Apps → appId auto-captured\n3. Run List App Categories → categoryId auto-captured\n4. Run Get Category Images\n5. Run Get Top-Rated Images\n\n## Response Envelope\n{\"success\":true,\"data\":{...},\"message\":\"OK\"}\n\n## Image Sources\n- unsplash: Unsplash photos with photographer credit\n- ai: AI-generated via R2 storage\n- upload: Admin device uploads",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [

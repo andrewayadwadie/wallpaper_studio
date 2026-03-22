@@ -23,6 +23,27 @@ export async function listApps() {
   })
 }
 
+export async function listAppsWithCategories() {
+  return prisma.app.findMany({
+    orderBy: { createdAt: 'desc' },
+    select: {
+      id: true,
+      name: true,
+      platform: true,
+      categories: {
+        orderBy: [{ displayOrder: 'asc' }, { createdAt: 'asc' }],
+        select: {
+          id: true,
+          name: true,
+          type: true,
+          displayOrder: true,
+          _count: { select: { imageAssignments: true, uploadedImages: true } },
+        },
+      },
+    },
+  })
+}
+
 export async function getApp(id: string) {
   const app = await prisma.app.findUnique({
     where: { id },
@@ -44,6 +65,12 @@ export async function createApp(data: CreateAppBody) {
         name: data.name,
         ...(data.description !== undefined ? { description: data.description } : {}),
         platform: toPlatformEnum(data.platform),
+        ...(data.about !== undefined ? { about: data.about } : {}),
+        ...(data.privacyPolicy !== undefined ? { privacyPolicy: data.privacyPolicy } : {}),
+        ...(data.termsOfUse !== undefined ? { termsOfUse: data.termsOfUse } : {}),
+        ...(data.androidShareLink !== undefined ? { androidShareLink: data.androidShareLink } : {}),
+        ...(data.iphoneShareLink !== undefined ? { iphoneShareLink: data.iphoneShareLink } : {}),
+        ...(data.contactEmail !== undefined ? { contactEmail: data.contactEmail } : {}),
       },
       include: { _count: { select: { categories: true } } },
     })
@@ -66,6 +93,12 @@ export async function updateApp(id: string, data: UpdateAppBody) {
         ...(data.name !== undefined ? { name: data.name } : {}),
         ...(data.description !== undefined ? { description: data.description } : {}),
         ...(data.platform !== undefined ? { platform: toPlatformEnum(data.platform) } : {}),
+        ...(data.about !== undefined ? { about: data.about } : {}),
+        ...(data.privacyPolicy !== undefined ? { privacyPolicy: data.privacyPolicy } : {}),
+        ...(data.termsOfUse !== undefined ? { termsOfUse: data.termsOfUse } : {}),
+        ...(data.androidShareLink !== undefined ? { androidShareLink: data.androidShareLink } : {}),
+        ...(data.iphoneShareLink !== undefined ? { iphoneShareLink: data.iphoneShareLink } : {}),
+        ...(data.contactEmail !== undefined ? { contactEmail: data.contactEmail } : {}),
       },
       include: { _count: { select: { categories: true } } },
     })
@@ -75,6 +108,24 @@ export async function updateApp(id: string, data: UpdateAppBody) {
     }
     throw err
   }
+}
+
+export async function getAppProfile(id: string) {
+  const app = await prisma.app.findUnique({
+    where: { id },
+    select: {
+      id: true,
+      name: true,
+      about: true,
+      privacyPolicy: true,
+      termsOfUse: true,
+      androidShareLink: true,
+      iphoneShareLink: true,
+      contactEmail: true,
+    },
+  })
+  if (!app) throw AppError.notFound('App not found')
+  return app
 }
 
 export async function deleteApp(id: string, actorId: string) {

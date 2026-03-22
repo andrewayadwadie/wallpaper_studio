@@ -13,6 +13,8 @@ async function start() {
   const { unsplashRoutes } = await import('./modules/unsplash/unsplash.routes.js')
   const { contentRoutes } = await import('./modules/content/content.routes.js')
   const { appsRoutes } = await import('./modules/apps/apps.routes.js')
+  const { appUsersRoutes } = await import('./modules/app-users/app-users.routes.js')
+  const { mobileRoutes } = await import('./modules/mobile/mobile.routes.js')
 
   await app.register(healthRoutes, { prefix: '/api/v1' })
   await app.register(authRoutes, { prefix: '/api/v1/auth' })
@@ -20,6 +22,8 @@ async function start() {
   await app.register(unsplashRoutes, { prefix: '/api/v1/unsplash' })
   await app.register(contentRoutes, { prefix: '/api/v1/content' })
   await app.register(appsRoutes, { prefix: '/api/v1/apps' })
+  await app.register(appUsersRoutes, { prefix: '/api/v1/apps' })
+  await app.register(mobileRoutes, { prefix: '/api/v1/mobile' })
 
   try {
     await app.listen({ port: env.PORT, host: '0.0.0.0' })

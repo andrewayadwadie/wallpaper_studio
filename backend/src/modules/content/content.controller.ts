@@ -2,21 +2,6 @@ import type { FastifyReply, FastifyRequest } from 'fastify'
 import * as contentService from './content.service.js'
 import { AssignImageSchema, UpdateImageSchema, UploadImageSchema } from './content.schema.js'
 
-const ALLOWED_MIME_TYPES = [
-  'image/jpeg',
-  'image/png',
-  'image/gif',
-  'image/bmp',
-  'image/tiff',
-  'image/webp',
-  'image/avif',
-  'image/heic',
-  'image/svg+xml',
-  'image/x-icon',
-]
-
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024
-
 export const contentController = {
   async uploadImage(request: FastifyRequest, reply: FastifyReply) {
     let fileBuffer: Buffer | null = null
@@ -38,32 +23,19 @@ export const contentController = {
       return reply.status(400).send({ success: false, data: null, message: 'No file provided' })
     }
 
-    if (!ALLOWED_MIME_TYPES.includes(fileMimeType)) {
-      return reply.status(415).send({
-        success: false,
-        data: null,
-        message: `Unsupported file type: ${fileMimeType}`,
-      })
-    }
-
-    if (fileBuffer.byteLength > MAX_UPLOAD_BYTES) {
-      return reply.status(413).send({
-        success: false,
-        data: null,
-        message: 'File too large (max 10 MB)',
-      })
-    }
-
     const parsed = UploadImageSchema.safeParse(fields)
     if (!parsed.success) {
       const issues = parsed.error.issues.map((i) => ({ field: i.path.join('.'), message: i.message }))
       return reply.status(422).send({ success: false, data: { errors: issues }, message: 'Validation failed' })
     }
 
+    // File MIME type and size validation is now handled in content.service
+    // based on mediaType (image vs video) via upload.service.validateMediaFile
+
     const userId = request.user.sub
     const record = await contentService.uploadImage(parsed.data, fileBuffer, fileMimeType, fileBuffer.byteLength, userId)
 
-    request.log.info({ recordId: record.id }, 'Image uploaded successfully')
+    request.log.info({ recordId: record.id }, 'Media uploaded successfully')
 
     return reply.status(201).send({
       success: true,
@@ -75,9 +47,11 @@ export const contentController = {
         sizeBytes: record.sizeBytes,
         isTopRated: record.isTopRated,
         categoryId: record.categoryId,
+        mediaType: record.mediaType,
+        classificationId: record.classificationId,
         createdAt: record.createdAt,
       },
-      message: 'Image uploaded successfully',
+      message: 'Media uploaded successfully',
     })
   },
 

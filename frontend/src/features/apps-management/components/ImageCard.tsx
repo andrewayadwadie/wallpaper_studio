@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Pencil, Trash2, Star } from 'lucide-react'
+import { Pencil, Trash2, Star, Film } from 'lucide-react'
 import { Button } from '@/shared/components/ui/button'
 import { Badge } from '@/shared/components/ui/badge'
 import type { ImageSummary } from '../api/appsManagementApi'
@@ -22,12 +22,27 @@ export function ImageCard({ image, appId, categoryId, onEdit }: ImageCardProps) 
   return (
     <>
       <div className="relative group rounded-md overflow-hidden bg-brand-sidebar border border-white/10">
-        <img
-          src={image.thumbUrl}
-          alt={image.photographerName}
-          className="w-full h-28 object-cover"
-          loading="lazy"
-        />
+        {image.mediaType === 'VIDEO' ? (
+          <div className="relative w-full h-28">
+            <video
+              src={image.imageUrl}
+              className="w-full h-full object-cover"
+              preload="metadata"
+              muted
+              playsInline
+            />
+            <div className="absolute bottom-1 left-1 bg-black/60 rounded p-0.5">
+              <Film className="w-3 h-3 text-white" />
+            </div>
+          </div>
+        ) : (
+          <img
+            src={image.thumbUrl}
+            alt={image.photographerName}
+            className="w-full h-28 object-cover"
+            loading="lazy"
+          />
+        )}
 
         {image.isTopRated && (
           <div className="absolute top-1 start-1">
