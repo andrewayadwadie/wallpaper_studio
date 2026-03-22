@@ -11,7 +11,9 @@
     { "key": "appId", "value": "", "type": "string" },
     { "key": "categoryId", "value": "", "type": "string" },
     { "key": "classificationId", "value": "", "type": "string" },
-    { "key": "imageId", "value": "", "type": "string" }
+    { "key": "imageId", "value": "", "type": "string" },
+    { "key": "userId", "value": "", "type": "string" },
+    { "key": "userToken", "value": "", "type": "string" }
   ],
   "item": [
     {
@@ -653,8 +655,104 @@
       ]
     },
     {
+      "name": "App Users (Admin)",
+      "description": "CRUD operations for per-app users (guest & premium). All endpoints require admin authentication.",
+      "item": [
+        {
+          "name": "List App Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "apps", "{{appId}}", "users"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "type", "value": "PREMIUM", "disabled": true }
+              ]
+            },
+            "description": "List all users for an app with pagination, search, and type filter."
+          },
+          "response": []
+        },
+        {
+          "name": "Get App User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "apps", "{{appId}}", "users", "{{userId}}"]
+            },
+            "description": "Get a single user by ID."
+          },
+          "response": []
+        },
+        {
+          "name": "Create App User",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"deviceId\": \"test-device-001\",\n  \"userType\": \"PREMIUM\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "apps", "{{appId}}", "users"]
+            },
+            "description": "Create a new user for an app. Name and deviceId are required."
+          },
+          "response": []
+        },
+        {
+          "name": "Update App User",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"userType\": \"GUEST\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "apps", "{{appId}}", "users", "{{userId}}"]
+            },
+            "description": "Update user name, email, or type. All fields optional."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete App User",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "apps", "{{appId}}", "users", "{{userId}}"]
+            },
+            "description": "Delete a user from an app."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "Mobile (Public)",
-      "description": "Public mobile API endpoints — **no authentication required**. Designed for Android and iOS mobile app consumption.\n\nBase prefix: `/api/v1/mobile`\n\nAll responses follow the envelope: `{ success, data, message }`",
+      "description": "Public mobile API endpoints — **no authentication required**. Designed for Android and iOS mobile app consumption.\n\nBase prefix: `/api/v1/mobile`\n\nAll responses follow the envelope: `{ success, data, message }`\n\nOptional `X-User-Token` header: include to get `user` object in response with `userType` (GUEST/PREMIUM).",
       "item": [
         {
           "name": "List Apps",
@@ -803,6 +901,38 @@
               "_postman_previewlanguage": "json"
             }
           ]
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceId\": \"test-device-001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/mobile/apps/{{appId}}/users/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "mobile", "apps", "{{appId}}", "users", "register"]
+            },
+            "description": "Register a guest user for an app by device ID. Returns a token. Re-registration with same device ID invalidates the old token and returns a new one."
+          },
+          "response": []
+        },
+        {
+          "name": "Check User Status (Me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "X-User-Token", "value": "{{userToken}}" }],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/mobile/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "mobile", "users", "me"]
+            },
+            "description": "Check user premium status by token. Returns full user profile with userType (GUEST/PREMIUM). Returns 401 if token is invalid."
+          },
+          "response": []
         }
       ]
     }

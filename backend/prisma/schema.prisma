@@ -33,6 +33,11 @@ enum MediaType {
   VIDEO
 }
 
+enum AppUserType {
+  GUEST
+  PREMIUM
+}
+
 model User {
   id                  String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name                String            @default("") @db.VarChar(200)
@@ -84,6 +89,7 @@ model App {
   createdAt        DateTime   @default(now())
   updatedAt        DateTime   @updatedAt
   categories       Category[]
+  appUsers         AppUser[]
 
   @@unique([name])
   @@map("apps")
@@ -186,6 +192,23 @@ model RefreshToken {
   @@index([userId])
   @@index([tokenHash])
   @@map("refresh_tokens")
+}
+
+model AppUser {
+  id        String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  appId     String      @db.Uuid @map("app_id")
+  name      String?     @db.VarChar(100)
+  email     String?     @db.VarChar(255)
+  deviceId  String      @db.VarChar(255) @map("device_id")
+  userType  AppUserType @default(GUEST) @map("user_type")
+  tokenHash String?     @unique @db.VarChar(64) @map("token_hash")
+  createdAt DateTime    @default(now()) @map("created_at")
+  updatedAt DateTime    @updatedAt @map("updated_at")
+
+  app App @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@unique([appId, deviceId])
+  @@map("app_users")
 }
 
 model AuditLog {

@@ -15,6 +15,18 @@ export const PaginationQuerySchema = z.object({
   classificationId: z.string().uuid().optional(),
 })
 
+export const RegisterUserSchema = z.object({
+  deviceId: z.string().min(1).max(255).trim(),
+  name: z.string().min(1).max(100).trim().optional(),
+  email: z.string().email().optional(),
+})
+
+export const AppIdForRegisterSchema = z.object({
+  appId: z.string().uuid(),
+})
+
 export type AppIdParam = z.infer<typeof AppIdParamSchema>
 export type CategoryContentParam = z.infer<typeof CategoryContentParamSchema>
 export type PaginationQuery = z.infer<typeof PaginationQuerySchema>
+export type RegisterUserBody = z.infer<typeof RegisterUserSchema>
+export type AppIdForRegisterParam = z.infer<typeof AppIdForRegisterSchema>
