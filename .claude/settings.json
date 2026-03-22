@@ -61,7 +61,9 @@
       "Bash(grep -r \"storageUrl\\\\|mediaType\" /c/Users/Dell/Documents/claude/wallpaper_studio/frontend/src/features/apps-management --include=*.ts --include=*.tsx)",
       "Bash(taskkill //F //PID 2736)",
       "Bash(taskkill //F //PID 6996)",
-      "Bash(powershell -File .specify/scripts/powershell/create-new-feature.ps1 -Json -Number 17 -ShortName \"mobile-api-collection\" \"Create mobile API collection and Postman documentation for Android/iOS app development\")"
+      "Bash(powershell -File .specify/scripts/powershell/create-new-feature.ps1 -Json -Number 17 -ShortName \"mobile-api-collection\" \"Create mobile API collection and Postman documentation for Android/iOS app development\")",
+      "Bash(powershell -ExecutionPolicy Bypass -File .specify/scripts/powershell/create-new-feature.ps1 -Json -Number 18 -ShortName \"app-premium-users\" \"Add premium user management for apps with CRUD dashboard and mobile APIs\")",
+      "Bash(node -e \"JSON.parse\\(require\\(''fs''\\).readFileSync\\(''backend/postman/wallpaper-studio.json'',''utf8''\\)\\); console.log\\(''Valid JSON''\\)\")"
     ],
     "additionalDirectories": [
       "C:\\Users\\Dell\\Documents\\claude\\wallpaper_studio\\specs\\012-multi-image-upload",
