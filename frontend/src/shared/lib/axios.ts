@@ -1,7 +1,8 @@
 import axios from 'axios'
 import { useAuthStore } from '../store/authStore'
 
-const BASE_URL = import.meta.env['VITE_API_URL'] as string
+// Unset in production builds so requests go same-origin (see spec FR-011).
+const BASE_URL = import.meta.env['VITE_API_URL'] ?? ''
 
 export const api = axios.create({
   baseURL: BASE_URL,
