@@ -71,6 +71,12 @@ npm install
 npm run dev                    # Start dev server on :5173
 ```
 
+### Docker (containerized full stack)
+```bash
+docker compose up --build      # App + Postgres + Redis + seeded admin, one command
+```
+Single image serves the built dashboard SPA and API from one port (see `Dockerfile`, `docker-compose.yml`). Full deployment runbook for Bunny Magic Containers: `docs/deploy-bunny.md`. Design docs: `specs/019-docker-containerization/`.
+
 ---
 
 ## Architecture Rules (from constitution)

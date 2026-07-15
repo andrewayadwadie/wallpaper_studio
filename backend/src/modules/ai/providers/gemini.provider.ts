@@ -5,13 +5,20 @@ import { logger } from '../../../shared/utils/logger.js'
 import type { ImageGenerationProvider, GenerateParams, GenerateResult } from './provider.interface.js'
 
 export class GeminiProvider implements ImageGenerationProvider {
-  private readonly ai: GoogleGenAI
+  private client: GoogleGenAI | null = null
 
-  constructor() {
-    if (!env.GEMINI_API_KEY) {
-      throw AppError.internal('GEMINI_API_KEY is not configured')
+  // Lazy: constructing this class must not require GEMINI_API_KEY, since a
+  // module-level singleton is created at import time regardless of whether
+  // any request ever uses Gemini. The key is only required once a Gemini
+  // call is actually made.
+  private get ai(): GoogleGenAI {
+    if (!this.client) {
+      if (!env.GEMINI_API_KEY) {
+        throw AppError.internal('GEMINI_API_KEY is not configured')
+      }
+      this.client = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY })
     }
-    this.ai = new GoogleGenAI({ apiKey: env.GEMINI_API_KEY })
+    return this.client
   }
 
   async generate(params: GenerateParams): Promise<GenerateResult> {

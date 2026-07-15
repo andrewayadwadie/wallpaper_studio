@@ -1,7 +1,11 @@
 import 'dotenv/config'
 import { env } from './shared/config/env.js'
+import { prisma } from './shared/lib/prisma.js'
+import { redis } from './shared/lib/redis.js'
 import { logger } from './shared/utils/logger.js'
 import { buildApp } from './app.js'
+
+const SHUTDOWN_GRACE_MS = 10_000
 
 async function start() {
   const app = await buildApp()
@@ -32,16 +36,36 @@ async function start() {
     logger.fatal({ msg: 'Failed to start server', error: (err as Error).message })
     process.exit(1)
   }
+
+  let shuttingDown = false
+
+  async function shutdown(signal: string) {
+    if (shuttingDown) return
+    shuttingDown = true
+
+    logger.info({ msg: `${signal} received, draining connections` })
+
+    const forceExit = setTimeout(() => {
+      logger.fatal({ msg: 'Graceful shutdown timed out, forcing exit' })
+      process.exit(1)
+    }, SHUTDOWN_GRACE_MS)
+    forceExit.unref()
+
+    try {
+      await app.close()
+      await prisma.$disconnect()
+      await redis.quit()
+      clearTimeout(forceExit)
+      logger.info({ msg: 'Shutdown complete' })
+      process.exit(0)
+    } catch (err) {
+      logger.fatal({ msg: 'Error during shutdown', error: (err as Error).message })
+      process.exit(1)
+    }
+  }
+
+  process.on('SIGTERM', () => void shutdown('SIGTERM'))
+  process.on('SIGINT', () => void shutdown('SIGINT'))
 }
-
-process.on('SIGTERM', async () => {
-  logger.info({ msg: 'SIGTERM received, shutting down gracefully' })
-  process.exit(0)
-})
-
-process.on('SIGINT', async () => {
-  logger.info({ msg: 'SIGINT received, shutting down gracefully' })
-  process.exit(0)
-})
 
 void start()

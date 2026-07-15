@@ -1,3 +1,4 @@
+import fs from 'fs'
 import path from 'path'
 import Fastify from 'fastify'
 import fastifyCookie from '@fastify/cookie'
@@ -17,6 +18,7 @@ export async function buildApp() {
     logger: false, // We use our own Pino logger
     requestIdHeader: 'x-request-id',
     genReqId: () => crypto.randomUUID(),
+    trustProxy: env.TRUST_PROXY,
   })
 
   // Security headers
@@ -55,6 +57,31 @@ export async function buildApp() {
     await app.register(fastifyStatic, {
       root: path.resolve(env.UPLOAD_DIR),
       prefix: '/uploads/',
+    })
+  }
+
+  // Serve the built dashboard SPA from the same origin as the API (single-image deployment)
+  if (env.SERVE_FRONTEND) {
+    const publicRoot = path.resolve('public')
+    const indexHtml = fs.readFileSync(path.join(publicRoot, 'index.html'))
+
+    await app.register(fastifyStatic, {
+      root: publicRoot,
+      prefix: '/',
+      decorateReply: false,
+    })
+
+    app.setNotFoundHandler((request, reply) => {
+      const isBrowserNavigation =
+        (request.method === 'GET' || request.method === 'HEAD') &&
+        !request.url.startsWith('/api/') &&
+        !request.url.startsWith('/uploads/')
+
+      if (isBrowserNavigation) {
+        return reply.status(200).type('text/html').send(indexHtml)
+      }
+
+      return reply.status(404).send({ success: false, data: null, message: 'Not found' })
     })
   }
 

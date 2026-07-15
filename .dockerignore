@@ -1,0 +1,45 @@
+# Dependencies & build output (rebuilt inside the image)
+**/node_modules
+**/dist
+**/build
+**/.turbo
+
+# Env & secrets — never enter the build context
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# VCS & editor
+.git
+.gitignore
+.vscode
+.idea
+
+# Claude / tooling directories
+.claude
+.opencode
+.specify
+
+# Docs, specs, planning artifacts
+specs
+*.md
+!README.md
+
+# Tests & CI artifacts
+e2e
+test-results
+playwright.config.ts
+**/coverage
+**/*.test.ts
+**/*.spec.ts
+
+# Local runtime data
+backend/uploads
+**/*.log
+
+# Deployment configs not needed inside the image
+.vercel
+vercel.json
+vercel.ignore
