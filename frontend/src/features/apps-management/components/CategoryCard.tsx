@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ChevronDown, ChevronRight, Pencil, Trash2, Layers } from 'lucide-react'
+import { ChevronDown, ChevronRight, Pencil, Trash2, Layers, LayoutGrid } from 'lucide-react'
+import { CategoryMediaDialog } from '@/features/media/components/CategoryMediaDialog'
 import { Button } from '@/shared/components/ui/button'
 import { Badge } from '@/shared/components/ui/badge'
 import type { CategorySummary, CategoryType } from '../api/appsManagementApi'
@@ -13,6 +14,7 @@ import { ClassificationList } from './ClassificationList'
 interface CategoryCardProps {
   category: CategorySummary
   appId: string
+  appName?: string
   onEdit: () => void
 }
 
@@ -38,11 +40,12 @@ function categoryTypeLabel(type: CategoryType, t: (key: string) => string): stri
   }
 }
 
-export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
+export function CategoryCard({ category, appId, appName, onEdit }: CategoryCardProps) {
   const { t } = useTranslation()
   const [expanded, setExpanded] = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
   const [classificationsOpen, setClassificationsOpen] = useState(false)
+  const [mediaManagerOpen, setMediaManagerOpen] = useState(false)
   const deleteCategory = useDeleteCategory(appId)
 
   const imageCount = category._count.imageAssignments + (category._count.uploadedImages ?? 0)
@@ -61,7 +64,19 @@ export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
             {expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           </Button>
 
-          <div className="flex-1 min-w-0">
+          {/* Opens the media manager (spec FR-001); the chevron still expands inline. */}
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => setMediaManagerOpen(true)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                setMediaManagerOpen(true)
+              }
+            }}
+            className="flex-1 min-w-0 cursor-pointer rounded transition-colors hover:bg-white/5"
+          >
             <div className="flex items-center gap-2 flex-wrap">
               <span className="font-medium text-white text-sm truncate">{category.name}</span>
               <Badge className="text-[10px] bg-brand-sidebar border-white/10 text-brand-muted shrink-0">
@@ -80,6 +95,15 @@ export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
           </div>
 
           <div className="flex items-center gap-1 shrink-0">
+            <Button
+              size="icon"
+              variant="ghost"
+              className="h-7 w-7 text-brand-muted hover:text-brand-cyan"
+              onClick={() => setMediaManagerOpen(true)}
+              title={t('manage.category.openMediaManager')}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" />
+            </Button>
             {isClassification && (
               <Button
                 size="icon"
@@ -138,6 +162,15 @@ export function CategoryCard({ category, appId, onEdit }: CategoryCardProps) {
         }
         onConfirm={() => deleteCategory.mutate(category.id, { onSuccess: () => setDeleteOpen(false) })}
         isLoading={deleteCategory.isPending}
+      />
+
+      <CategoryMediaDialog
+        open={mediaManagerOpen}
+        appId={appId}
+        appName={appName ?? ''}
+        categoryId={category.id}
+        categoryName={category.name}
+        onOpenChange={setMediaManagerOpen}
       />
     </>
   )

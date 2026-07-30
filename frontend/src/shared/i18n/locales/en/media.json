@@ -1,0 +1,81 @@
+{
+  "common": {
+    "cancel": "Cancel",
+    "working": "Working…"
+  },
+  "header": {
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items"
+  },
+  "nav": {
+    "back": "Back",
+    "breadcrumb": "Location"
+  },
+  "preview": {
+    "title": "Preview"
+  },
+  "empty": {
+    "title": "Nothing here yet",
+    "description": "This category has no media. Upload images to get started.",
+    "action": "Upload images"
+  },
+  "error": {
+    "title": "Could not load media",
+    "retry": "Try again"
+  },
+  "groups": {
+    "unassigned": "Unassigned",
+    "itemCount_one": "{{count}} item",
+    "itemCount_other": "{{count}} items"
+  },
+  "selection": {
+    "selectItem": "Select item",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all",
+    "counter_zero": "None of {{total}} selected",
+    "counter_one": "{{count}} of {{total}} selected",
+    "counter_other": "{{count}} of {{total}} selected",
+    "selectWholeLevel": "Select all {{count}} in this level",
+    "wholeLevelActive": "Entire level selected"
+  },
+  "bulk": {
+    "selectedCount_one": "{{count}} item selected",
+    "selectedCount_other": "{{count}} items selected",
+    "clear": "Clear selection",
+    "delete": {
+      "action": "Delete",
+      "confirmTitle_one": "Delete {{count}} item?",
+      "confirmTitle_other": "Delete {{count}} items?",
+      "confirmDescription_one": "This permanently deletes {{count}} item. This cannot be undone.",
+      "confirmDescription_other": "This permanently deletes {{count}} items. This cannot be undone.",
+      "confirmAction": "Delete permanently",
+      "success_one": "Deleted {{count}} item",
+      "success_other": "Deleted {{count}} items",
+      "partial": "Deleted {{affected}}, {{failed}} could not be deleted"
+    },
+    "edit": {
+      "action": "Edit",
+      "title_one": "Edit {{count}} item",
+      "title_other": "Edit {{count}} items",
+      "apply": "Apply changes",
+      "unchanged": "Leave unchanged",
+      "moveToCategory": "Move to category",
+      "moveToSubCategory": "Move to sub-category",
+      "clearSubCategory": "Remove from sub-category",
+      "subCategoryHint": "Only uploaded images can belong to a sub-category.",
+      "featured": "Featured",
+      "featuredOn": "Mark as featured",
+      "featuredOff": "Remove featured",
+      "noChanges": "Change at least one field before applying.",
+      "success_one": "Updated {{count}} item",
+      "success_other": "Updated {{count}} items",
+      "partial": "Updated {{affected}}, {{failed}} could not be updated"
+    }
+  },
+  "failure": {
+    "NOT_FOUND": "No longer exists",
+    "WRONG_APP": "Belongs to another app",
+    "ALREADY_IN_DESTINATION": "Already in the destination",
+    "IMMUTABLE_SOURCE": "Not supported for this item"
+  }
+}

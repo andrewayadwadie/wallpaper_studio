@@ -19,6 +19,7 @@ async function start() {
   const { appsRoutes } = await import('./modules/apps/apps.routes.js')
   const { appUsersRoutes } = await import('./modules/app-users/app-users.routes.js')
   const { mobileRoutes } = await import('./modules/mobile/mobile.routes.js')
+  const { mediaRoutes } = await import('./modules/media/media.routes.js')
 
   await app.register(healthRoutes, { prefix: '/api/v1' })
   await app.register(authRoutes, { prefix: '/api/v1/auth' })
@@ -28,6 +29,15 @@ async function start() {
   await app.register(appsRoutes, { prefix: '/api/v1/apps' })
   await app.register(appUsersRoutes, { prefix: '/api/v1/apps' })
   await app.register(mobileRoutes, { prefix: '/api/v1/mobile' })
+  // Declares its own full paths (/apps/... and /media/...) under one prefix
+  await app.register(mediaRoutes, { prefix: '/api/v1' })
+
+  // Reclaims stored files after media records are deleted (spec FR-026a)
+  const { startFileDeletionWorker, stopFileDeletionWorker } = await import(
+    './queues/fileDeletion.worker.js'
+  )
+  const { closeFileDeletionQueue } = await import('./queues/fileDeletion.queue.js')
+  startFileDeletionWorker()
 
   try {
     await app.listen({ port: env.PORT, host: '0.0.0.0' })
@@ -53,6 +63,8 @@ async function start() {
 
     try {
       await app.close()
+      await stopFileDeletionWorker()
+      await closeFileDeletionQueue()
       await prisma.$disconnect()
       await redis.quit()
       clearTimeout(forceExit)

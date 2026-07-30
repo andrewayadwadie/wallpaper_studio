@@ -35,6 +35,9 @@
 | Fastify app bootstrap | `backend/src/app.ts` |
 | Auth module | `backend/src/modules/auth/` |
 | Health module | `backend/src/modules/health/` |
+| Media manager module | `backend/src/modules/media/` |
+| Background queues + workers | `backend/src/queues/` |
+| Media manager feature (FE) | `frontend/src/features/media/` |
 | Shared middleware | `backend/src/shared/middleware/` |
 | Prisma schema | `backend/prisma/schema.prisma` |
 | Env config (Zod) | `backend/src/shared/config/env.ts` |
@@ -88,6 +91,14 @@ Single image serves the built dashboard SPA and API from one port (see `Dockerfi
 5. **Localization-First**: All UI strings via react-i18next keys. RTL set on `document.documentElement.dir`. No hardcoded text in components.
 
 ---
+
+## Media Manager (SPEC 020)
+
+- A category's media is the **union of two tables**: `uploaded_images` (admin uploads) and `image_assignments` (Unsplash). Identity is always the pair `(source, id)` — a bare id cannot say which table it came from, and only uploads own a stored file.
+- **Do not reuse `categoriesService.getCategoryImages`** for paginated listing: it loads every row of both tables into memory and then slices. The media module uses keyset pagination on `(ts DESC, source ASC, id ASC)` instead.
+- Bulk delete writes `pending_file_deletions` outbox rows **inside the same transaction** as the record delete; a BullMQ worker (`backend/src/queues/`) reclaims R2 objects with bounded retries. Enqueueing after the commit would reopen the crash window the outbox exists to close.
+- Category types are `IMAGES` / `VIDEOS` / `IMAGE_CLASSIFICATION`. A classification category can also hold media with no sub-category — surfaced as the virtual `unassigned` level.
+- Selection can be a listed set (max 500/request) **or** whole-level (`mode: 'level'`) with capped exclusions, so selecting 10,000 items is still one request.
 
 ## API Envelope (mandatory for all responses)
 

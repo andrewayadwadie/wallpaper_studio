@@ -33,6 +33,9 @@ const baseEnvSchema = z.object({
   // Storage provider for device uploads
   STORAGE_PROVIDER: z.enum(['r2', 'local']).default('r2'),
   UPLOAD_DIR: z.string().default('./uploads'),
+  // Background file-deletion worker (media bulk delete)
+  FILE_DELETION_MAX_ATTEMPTS: z.coerce.number().int().min(1).max(20).default(5),
+  FILE_DELETION_SWEEP_INTERVAL_MS: z.coerce.number().int().min(10_000).default(300_000),
 })
 
 const envSchema = baseEnvSchema.superRefine((data, ctx) => {

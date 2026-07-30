@@ -6,14 +6,46 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3001", "type": "string" },
-    { "key": "accessToken", "value": "", "type": "string" },
-    { "key": "appId", "value": "", "type": "string" },
-    { "key": "categoryId", "value": "", "type": "string" },
-    { "key": "classificationId", "value": "", "type": "string" },
-    { "key": "imageId", "value": "", "type": "string" },
-    { "key": "userId", "value": "", "type": "string" },
-    { "key": "userToken", "value": "", "type": "string" }
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "appId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "classificationId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "imageId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userToken",
+      "value": "",
+      "type": "string"
+    }
   ],
   "item": [
     {
@@ -27,8 +59,14 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/health",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "health"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health"
+              ]
             },
             "description": "Returns 200 OK with service status. Use to verify the backend is running."
           },
@@ -58,15 +96,27 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin1234!\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/auth/login",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "auth", "login"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
             },
             "description": "Authenticate with email and password. On success, the test script automatically saves `accessToken` to the collection variable for use in subsequent requests."
           },
@@ -93,8 +143,15 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/auth/refresh",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "auth", "refresh"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "refresh"
+              ]
             },
             "description": "Refresh the access token using the httpOnly refresh token cookie. The cookie is set automatically by the browser/Postman after login."
           },
@@ -104,11 +161,23 @@
           "name": "Get Me",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/auth/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "auth", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ]
             },
             "description": "Returns the currently authenticated user's profile."
           },
@@ -118,11 +187,23 @@
           "name": "Logout",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/auth/logout",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "auth", "logout"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
             },
             "description": "Invalidates the refresh token and clears the httpOnly cookie."
           },
@@ -138,14 +219,33 @@
           "name": "List Apps",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps?page=1&limit=20",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps"
+              ],
               "query": [
-                { "key": "page", "value": "1", "description": "Page number (min 1)" },
-                { "key": "limit", "value": "20", "description": "Items per page (1-100)" }
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (min 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Items per page (1-100)"
+                }
               ]
             },
             "description": "Returns a paginated list of all apps."
@@ -171,8 +271,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -180,8 +286,14 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps"
+              ]
             },
             "description": "Create a new app. Platform must be one of: `android`, `ios`, `both`. Saves the new app ID to `{{appId}}`."
           },
@@ -191,11 +303,23 @@
           "name": "Get App",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}"
+              ]
             },
             "description": "Get full details of a single app by ID."
           },
@@ -206,8 +330,14 @@
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -215,8 +345,15 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}"
+              ]
             },
             "description": "Update an existing app's metadata. All fields are optional."
           },
@@ -226,11 +363,23 @@
           "name": "Delete App",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}"
+              ]
             },
             "description": "Permanently delete an app and all its categories and content."
           },
@@ -243,8 +392,16 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/profile",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "profile"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "profile"
+              ]
             },
             "description": "Public endpoint — no authentication. Returns app metadata (name, platform, about, privacy policy, terms, contact email, share links)."
           },
@@ -260,11 +417,24 @@
           "name": "List Categories",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories"
+              ]
             },
             "description": "List all categories for the given app. Returns type, displayOrder, and image counts."
           },
@@ -289,8 +459,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -298,8 +474,16 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories"
+              ]
             },
             "description": "Create a new category. Type must be one of: `IMAGES`, `VIDEOS`, `IMAGE_CLASSIFICATION`. Saves new category ID to `{{categoryId}}`."
           },
@@ -310,8 +494,14 @@
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -319,8 +509,17 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories", "{{categoryId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}"
+              ]
             },
             "description": "Update a category's name or display order."
           },
@@ -330,11 +529,25 @@
           "name": "Delete Category",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories", "{{categoryId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}"
+              ]
             },
             "description": "Delete a category and all its content assignments."
           },
@@ -344,14 +557,35 @@
           "name": "Get Category Images",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}/images?page=1&limit=20",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories", "{{categoryId}}", "images"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "images"
+              ],
               "query": [
-                { "key": "page", "value": "1" },
-                { "key": "limit", "value": "20" }
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
               ]
             },
             "description": "Get paginated content items for a category (admin view). Includes both Unsplash assignments and uploaded images."
@@ -368,11 +602,26 @@
           "name": "List Classifications",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}/classifications",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories", "{{categoryId}}", "classifications"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "classifications"
+              ]
             },
             "description": "List all classifications in an IMAGE_CLASSIFICATION category. Returns id, name, thumbnailUrl, and item count."
           },
@@ -396,18 +645,43 @@
           ],
           "request": {
             "method": "POST",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
               "formdata": [
-                { "key": "name", "value": "Cats", "type": "text", "description": "Classification name" },
-                { "key": "thumbnail", "src": "", "type": "file", "description": "Thumbnail image (max 20 MB, JPEG/PNG/WebP)" }
+                {
+                  "key": "name",
+                  "value": "Cats",
+                  "type": "text",
+                  "description": "Classification name"
+                },
+                {
+                  "key": "thumbnail",
+                  "src": "",
+                  "type": "file",
+                  "description": "Thumbnail image (max 20 MB, JPEG/PNG/WebP)"
+                }
               ]
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}/classifications",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories", "{{categoryId}}", "classifications"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "classifications"
+              ]
             },
             "description": "Create a new classification with an optional thumbnail image. Multipart form-data. Saves new classification ID to `{{classificationId}}`."
           },
@@ -417,18 +691,44 @@
           "name": "Update Classification",
           "request": {
             "method": "PUT",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
               "formdata": [
-                { "key": "name", "value": "Dogs", "type": "text", "description": "New name (optional)" },
-                { "key": "thumbnail", "src": "", "type": "file", "description": "New thumbnail (optional, max 20 MB)" }
+                {
+                  "key": "name",
+                  "value": "Dogs",
+                  "type": "text",
+                  "description": "New name (optional)"
+                },
+                {
+                  "key": "thumbnail",
+                  "src": "",
+                  "type": "file",
+                  "description": "New thumbnail (optional, max 20 MB)"
+                }
               ]
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}/classifications/{{classificationId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories", "{{categoryId}}", "classifications", "{{classificationId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "classifications",
+                "{{classificationId}}"
+              ]
             },
             "description": "Update a classification's name and/or thumbnail image. All fields optional."
           },
@@ -438,11 +738,27 @@
           "name": "Delete Classification",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}/classifications/{{classificationId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories", "{{categoryId}}", "classifications", "{{classificationId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "classifications",
+                "{{classificationId}}"
+              ]
             },
             "description": "Delete a classification. Associated uploaded images will have their classificationId set to null."
           },
@@ -458,20 +774,53 @@
           "name": "Upload Image/Video",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "body": {
               "mode": "formdata",
               "formdata": [
-                { "key": "file", "src": "", "type": "file", "description": "Image or video file (max 20 MB)" },
-                { "key": "categoryId", "value": "{{categoryId}}", "type": "text", "description": "Target category ID" },
-                { "key": "classificationId", "value": "{{classificationId}}", "type": "text", "description": "Classification ID (required for IMAGE_CLASSIFICATION categories)" },
-                { "key": "isTopRated", "value": "false", "type": "text", "description": "Mark as top rated (true/false)" }
+                {
+                  "key": "file",
+                  "src": "",
+                  "type": "file",
+                  "description": "Image or video file (max 20 MB)"
+                },
+                {
+                  "key": "categoryId",
+                  "value": "{{categoryId}}",
+                  "type": "text",
+                  "description": "Target category ID"
+                },
+                {
+                  "key": "classificationId",
+                  "value": "{{classificationId}}",
+                  "type": "text",
+                  "description": "Classification ID (required for IMAGE_CLASSIFICATION categories)"
+                },
+                {
+                  "key": "isTopRated",
+                  "value": "false",
+                  "type": "text",
+                  "description": "Mark as top rated (true/false)"
+                }
               ]
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/upload",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "upload"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "upload"
+              ]
             },
             "description": "Upload an image or video file to a category. Supported formats: JPEG, PNG, WebP, GIF (images); MP4, MOV, AVI (videos). Files are stored in Cloudflare R2."
           },
@@ -482,8 +831,14 @@
           "request": {
             "method": "PUT",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -491,8 +846,17 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/images/{{imageId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "images", "{{imageId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "images",
+                "{{imageId}}"
+              ]
             },
             "description": "Update metadata for an uploaded image/video (top-rated flag, classification assignment)."
           },
@@ -502,11 +866,25 @@
           "name": "Delete Uploaded Image",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/images/{{imageId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "images", "{{imageId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "images",
+                "{{imageId}}"
+              ]
             },
             "description": "Delete an uploaded image/video from the category and remove the file from storage."
           },
@@ -522,15 +900,39 @@
           "name": "Search Unsplash",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/unsplash/search?query=nature&page=1&perPage=20",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "unsplash", "search"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "unsplash",
+                "search"
+              ],
               "query": [
-                { "key": "query", "value": "nature", "description": "Search term" },
-                { "key": "page", "value": "1", "description": "Page number" },
-                { "key": "perPage", "value": "20", "description": "Results per page (max 30)" }
+                {
+                  "key": "query",
+                  "value": "nature",
+                  "description": "Search term"
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number"
+                },
+                {
+                  "key": "perPage",
+                  "value": "20",
+                  "description": "Results per page (max 30)"
+                }
               ]
             },
             "description": "Search for images on Unsplash. Returns photos with URLs, photographer info, and attribution."
@@ -542,8 +944,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -551,8 +959,18 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}/unsplash",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories", "{{categoryId}}", "unsplash"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "unsplash"
+              ]
             },
             "description": "Assign an Unsplash photo to a category. The `unsplashId` must match a photo returned from the search endpoint."
           },
@@ -562,11 +980,27 @@
           "name": "Remove Unsplash Assignment",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}/unsplash/{{imageId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "categories", "{{categoryId}}", "unsplash", "{{imageId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "unsplash",
+                "{{imageId}}"
+              ]
             },
             "description": "Remove an Unsplash image assignment from a category."
           },
@@ -582,11 +1016,23 @@
           "name": "Get Providers",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/providers",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "providers"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "providers"
+              ]
             },
             "description": "Returns list of available AI image generation providers with their availability status."
           },
@@ -597,8 +1043,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -606,8 +1058,15 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/generate",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "generate"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "generate"
+              ]
             },
             "description": "Generate an AI image using the specified provider. The generated image is stored in Cloudflare R2 and saved to the database. Subject to daily quota limits per user."
           },
@@ -617,14 +1076,32 @@
           "name": "Get Generation History",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/history?page=1&limit=20",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "history"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "history"
+              ],
               "query": [
-                { "key": "page", "value": "1" },
-                { "key": "limit", "value": "20" }
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
               ]
             },
             "description": "Returns the current user's AI image generation history, paginated."
@@ -636,8 +1113,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -645,8 +1128,15 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/ai/add-to-app",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "ai", "add-to-app"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "ai",
+                "add-to-app"
+              ]
             },
             "description": "Add a previously generated AI image to an app category."
           },
@@ -662,16 +1152,43 @@
           "name": "List App Users",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users?page=1&limit=20",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "users"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "users"
+              ],
               "query": [
-                { "key": "page", "value": "1" },
-                { "key": "limit", "value": "20" },
-                { "key": "search", "value": "", "disabled": true },
-                { "key": "type", "value": "PREMIUM", "disabled": true }
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "type",
+                  "value": "PREMIUM",
+                  "disabled": true
+                }
               ]
             },
             "description": "List all users for an app with pagination, search, and type filter."
@@ -682,11 +1199,25 @@
           "name": "Get App User",
           "request": {
             "method": "GET",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users/{{userId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "users", "{{userId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "users",
+                "{{userId}}"
+              ]
             },
             "description": "Get a single user by ID."
           },
@@ -697,8 +1228,14 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -706,8 +1243,16 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "users"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "users"
+              ]
             },
             "description": "Create a new user for an app. Name and deviceId are required."
           },
@@ -718,8 +1263,14 @@
           "request": {
             "method": "PATCH",
             "header": [
-              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
-              { "key": "Content-Type", "value": "application/json" }
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
             ],
             "body": {
               "mode": "raw",
@@ -727,8 +1278,17 @@
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users/{{userId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "users", "{{userId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "users",
+                "{{userId}}"
+              ]
             },
             "description": "Update user name, email, or type. All fields optional."
           },
@@ -738,13 +1298,209 @@
           "name": "Delete App User",
           "request": {
             "method": "DELETE",
-            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/users/{{userId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "apps", "{{appId}}", "users", "{{userId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "users",
+                "{{userId}}"
+              ]
             },
             "description": "Delete a user from an app."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Media Manager (Admin)",
+      "description": "Category media browsing plus bulk delete/update. Media identity is the pair (source, id) because a category's media is the union of uploaded images and assigned stock images.",
+      "item": [
+        {
+          "name": "List Level Children (media or sub-categories)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/apps/{{appId}}/categories/{{categoryId}}/children?limit=60",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "children"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "60",
+                  "description": "1-100, default 60"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "description": "Opaque keyset cursor from nextCursor",
+                  "disabled": true
+                },
+                {
+                  "key": "classificationId",
+                  "value": "",
+                  "description": "A sub-category uuid, or 'unassigned'",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Cursor-paginated. Returns kind='MEDIA' with items+nextCursor, or kind='GROUPS' with sub-category cards (plus an 'unassigned' entry when non-empty). Never loads the whole category."
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Delete (listed selection)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": {\n    \"appId\": \"{{appId}}\",\n    \"categoryId\": \"{{categoryId}}\",\n    \"classificationId\": null\n  },\n  \"selection\": {\n    \"mode\": \"ids\",\n    \"items\": [\n      {\n        \"source\": \"upload\",\n        \"id\": \"{{imageId}}\"\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media/bulk-delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media",
+                "bulk-delete"
+              ]
+            },
+            "description": "Max 500 items per request. Records are removed atomically; stored files are reclaimed by a background worker. Returns a partial result: { attempted, affected, succeeded, failed[] }."
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Delete (whole level minus exclusions)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": {\n    \"appId\": \"{{appId}}\",\n    \"categoryId\": \"{{categoryId}}\",\n    \"classificationId\": null\n  },\n  \"selection\": {\n    \"mode\": \"level\",\n    \"scope\": {\n      \"appId\": \"{{appId}}\",\n      \"categoryId\": \"{{categoryId}}\",\n      \"classificationId\": null\n    },\n    \"exclude\": [\n      {\n        \"source\": \"upload\",\n        \"id\": \"{{imageId}}\"\n      }\n    ]\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media/bulk-delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media",
+                "bulk-delete"
+              ]
+            },
+            "description": "One request regardless of level size. selection.scope must equal scope. Max 500 exclusions."
+          },
+          "response": []
+        },
+        {
+          "name": "Bulk Update (move / featured)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scope\": {\n    \"appId\": \"{{appId}}\",\n    \"categoryId\": \"{{categoryId}}\",\n    \"classificationId\": null\n  },\n  \"selection\": {\n    \"mode\": \"ids\",\n    \"items\": [\n      {\n        \"source\": \"upload\",\n        \"id\": \"{{imageId}}\"\n      }\n    ]\n  },\n  \"changes\": {\n    \"categoryId\": \"{{categoryId}}\",\n    \"classificationId\": \"{{classificationId}}\",\n    \"isTopRated\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/media/bulk-update",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "media",
+                "bulk-update"
+              ]
+            },
+            "description": "Only categoryId, classificationId and isTopRated are accepted; unknown keys are rejected. Empty changes -> 422. Move collisions on stock images report ALREADY_IN_DESTINATION without deleting anything."
+          },
+          "response": []
+        },
+        {
+          "name": "Queue Health (pending file deletions)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/health/queues",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "health",
+                "queues"
+              ]
+            },
+            "description": "Counted signal for unreclaimed files: pending, failed, oldestPendingAgeSeconds."
           },
           "response": []
         }
@@ -761,8 +1517,15 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/mobile/apps",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "mobile", "apps"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mobile",
+                "apps"
+              ]
             },
             "description": "Returns all apps with their category IDs, names, types, and image counts. No authentication required.\n\nUse this as a directory to discover `appId` and `categoryId` values before calling other mobile endpoints.\n\n**Response includes per app**: id, name, platform\n**Response includes per category**: id, name, type (IMAGES/VIDEOS/IMAGE_CLASSIFICATION), displayOrder, imageCount"
           },
@@ -771,7 +1534,12 @@
               "name": "200 OK — Apps list",
               "status": "OK",
               "code": 200,
-              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
               "body": "{\n  \"success\": true,\n  \"data\": {\n    \"apps\": [\n      {\n        \"id\": \"uuid\",\n        \"name\": \"My Wallpaper App\",\n        \"platform\": \"both\",\n        \"categories\": [\n          {\n            \"id\": \"uuid\",\n            \"name\": \"Nature\",\n            \"type\": \"IMAGES\",\n            \"displayOrder\": 1,\n            \"imageCount\": 42\n          },\n          {\n            \"id\": \"uuid\",\n            \"name\": \"Animals\",\n            \"type\": \"IMAGE_CLASSIFICATION\",\n            \"displayOrder\": 2,\n            \"imageCount\": 28\n          }\n        ]\n      }\n    ]\n  },\n  \"message\": \"Apps retrieved\"\n}",
               "_postman_previewlanguage": "json"
             }
@@ -784,8 +1552,16 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/mobile/apps/{{appId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "mobile", "apps", "{{appId}}"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mobile",
+                "apps",
+                "{{appId}}"
+              ]
             },
             "description": "Returns full app metadata and all categories. No authentication required.\n\n**Response includes**:\n- App: id, name, description, platform, about, privacyPolicy, termsOfUse, androidShareLink, iphoneShareLink, contactEmail\n- Categories: id, name, type (IMAGES/VIDEOS/IMAGE_CLASSIFICATION), displayOrder, imageCount\n\n**Error cases**:\n- 404 if `appId` does not exist"
           },
@@ -794,7 +1570,12 @@
               "name": "200 OK — App with categories",
               "status": "OK",
               "code": 200,
-              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
               "body": "{\n  \"success\": true,\n  \"data\": {\n    \"app\": {\n      \"id\": \"uuid\",\n      \"name\": \"My Wallpaper App\",\n      \"description\": \"A collection of wallpapers\",\n      \"platform\": \"both\",\n      \"about\": \"About text...\",\n      \"privacyPolicy\": \"Privacy policy text...\",\n      \"termsOfUse\": \"Terms text...\",\n      \"androidShareLink\": \"https://play.google.com/store/apps/...\",\n      \"iphoneShareLink\": \"https://apps.apple.com/...\",\n      \"contactEmail\": \"contact@example.com\",\n      \"categories\": [\n        {\n          \"id\": \"uuid\",\n          \"name\": \"Nature\",\n          \"type\": \"IMAGES\",\n          \"displayOrder\": 1,\n          \"imageCount\": 42\n        },\n        {\n          \"id\": \"uuid\",\n          \"name\": \"Tutorials\",\n          \"type\": \"VIDEOS\",\n          \"displayOrder\": 2,\n          \"imageCount\": 15\n        },\n        {\n          \"id\": \"uuid\",\n          \"name\": \"Animals\",\n          \"type\": \"IMAGE_CLASSIFICATION\",\n          \"displayOrder\": 3,\n          \"imageCount\": 28\n        }\n      ]\n    }\n  },\n  \"message\": \"App retrieved\"\n}",
               "_postman_previewlanguage": "json"
             },
@@ -802,7 +1583,12 @@
               "name": "404 Not Found",
               "status": "Not Found",
               "code": 404,
-              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
               "body": "{\n  \"success\": false,\n  \"data\": null,\n  \"message\": \"App not found\"\n}",
               "_postman_previewlanguage": "json"
             }
@@ -815,12 +1601,36 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/mobile/apps/{{appId}}/categories/{{categoryId}}/content?page=1&limit=20",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "mobile", "apps", "{{appId}}", "categories", "{{categoryId}}", "content"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mobile",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "content"
+              ],
               "query": [
-                { "key": "page", "value": "1", "description": "Page number (min 1, default 1)" },
-                { "key": "limit", "value": "20", "description": "Items per page (1-50, default 20)" },
-                { "key": "classificationId", "value": "", "description": "(Optional) Filter by classification ID — only valid for IMAGE_CLASSIFICATION categories", "disabled": true }
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Page number (min 1, default 1)"
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "description": "Items per page (1-50, default 20)"
+                },
+                {
+                  "key": "classificationId",
+                  "value": "",
+                  "description": "(Optional) Filter by classification ID — only valid for IMAGE_CLASSIFICATION categories",
+                  "disabled": true
+                }
               ]
             },
             "description": "Returns paginated content items for a category. No authentication required.\n\n**Response items include**:\n- id, url, thumbUrl, isTopRated, mediaType (IMAGE or VIDEO), createdAt\n- For IMAGE_CLASSIFICATION categories: classificationId, classificationName, classificationThumbnailUrl\n\n**Filtering**: Use `classificationId` query param to show only items in a specific classification.\n\n**Error cases**:\n- 404 if `appId` or `categoryId` does not exist"
@@ -830,7 +1640,12 @@
               "name": "200 OK — IMAGES/VIDEOS category",
               "status": "OK",
               "code": 200,
-              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
               "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"uuid\",\n        \"url\": \"https://pub-xxx.r2.dev/uploads/image.jpg\",\n        \"thumbUrl\": \"https://pub-xxx.r2.dev/uploads/image.jpg\",\n        \"isTopRated\": true,\n        \"mediaType\": \"IMAGE\",\n        \"createdAt\": \"2026-03-18T12:00:00.000Z\"\n      }\n    ],\n    \"pagination\": {\n      \"page\": 1,\n      \"limit\": 20,\n      \"total\": 42,\n      \"totalPages\": 3\n    }\n  },\n  \"message\": \"Content retrieved\"\n}",
               "_postman_previewlanguage": "json"
             },
@@ -838,7 +1653,12 @@
               "name": "200 OK — IMAGE_CLASSIFICATION category",
               "status": "OK",
               "code": 200,
-              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
               "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"uuid\",\n        \"url\": \"https://pub-xxx.r2.dev/uploads/cat.jpg\",\n        \"thumbUrl\": \"https://pub-xxx.r2.dev/uploads/cat.jpg\",\n        \"isTopRated\": false,\n        \"mediaType\": \"IMAGE\",\n        \"classificationId\": \"uuid\",\n        \"classificationName\": \"Cats\",\n        \"classificationThumbnailUrl\": \"https://pub-xxx.r2.dev/classifications/cats.jpg\",\n        \"createdAt\": \"2026-03-18T12:00:00.000Z\"\n      }\n    ],\n    \"pagination\": {\n      \"page\": 1,\n      \"limit\": 20,\n      \"total\": 28,\n      \"totalPages\": 2\n    }\n  },\n  \"message\": \"Content retrieved\"\n}",
               "_postman_previewlanguage": "json"
             }
@@ -851,12 +1671,33 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/mobile/apps/{{appId}}/categories/{{categoryId}}/content?page=1&limit=20&classificationId={{classificationId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "mobile", "apps", "{{appId}}", "categories", "{{categoryId}}", "content"],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mobile",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "content"
+              ],
               "query": [
-                { "key": "page", "value": "1" },
-                { "key": "limit", "value": "20" },
-                { "key": "classificationId", "value": "{{classificationId}}", "description": "Filter to show only items in this classification" }
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "classificationId",
+                  "value": "{{classificationId}}",
+                  "description": "Filter to show only items in this classification"
+                }
               ]
             },
             "description": "Same as Get Category Content but filtered to a specific classification. Only applicable to IMAGE_CLASSIFICATION type categories."
@@ -870,8 +1711,19 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/api/v1/mobile/apps/{{appId}}/categories/{{categoryId}}/classifications",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "mobile", "apps", "{{appId}}", "categories", "{{categoryId}}", "classifications"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mobile",
+                "apps",
+                "{{appId}}",
+                "categories",
+                "{{categoryId}}",
+                "classifications"
+              ]
             },
             "description": "Returns all classifications in an IMAGE_CLASSIFICATION category. No authentication required.\n\n**Response items include**: id, name, thumbnailUrl, itemCount\n\n**Error cases**:\n- 400 if category type is not IMAGE_CLASSIFICATION\n- 404 if `appId` or `categoryId` does not exist"
           },
@@ -880,7 +1732,12 @@
               "name": "200 OK — Classifications list",
               "status": "OK",
               "code": 200,
-              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
               "body": "{\n  \"success\": true,\n  \"data\": {\n    \"classifications\": [\n      {\n        \"id\": \"uuid\",\n        \"name\": \"Cats\",\n        \"thumbnailUrl\": \"https://pub-xxx.r2.dev/classifications/cats.jpg\",\n        \"itemCount\": 12\n      },\n      {\n        \"id\": \"uuid\",\n        \"name\": \"Dogs\",\n        \"thumbnailUrl\": \"https://pub-xxx.r2.dev/classifications/dogs.jpg\",\n        \"itemCount\": 8\n      }\n    ]\n  },\n  \"message\": \"Classifications retrieved\"\n}",
               "_postman_previewlanguage": "json"
             },
@@ -888,7 +1745,12 @@
               "name": "400 Bad Request — wrong category type",
               "status": "Bad Request",
               "code": 400,
-              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
               "body": "{\n  \"success\": false,\n  \"data\": null,\n  \"message\": \"Classifications are only available for IMAGE_CLASSIFICATION categories\"\n}",
               "_postman_previewlanguage": "json"
             },
@@ -896,7 +1758,12 @@
               "name": "404 Not Found",
               "status": "Not Found",
               "code": 404,
-              "header": [{ "key": "Content-Type", "value": "application/json" }],
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
               "body": "{\n  \"success\": false,\n  \"data\": null,\n  \"message\": \"Category not found\"\n}",
               "_postman_previewlanguage": "json"
             }
@@ -906,15 +1773,30 @@
           "name": "Register User",
           "request": {
             "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\n  \"deviceId\": \"test-device-001\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/mobile/apps/{{appId}}/users/register",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "mobile", "apps", "{{appId}}", "users", "register"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mobile",
+                "apps",
+                "{{appId}}",
+                "users",
+                "register"
+              ]
             },
             "description": "Register a guest user for an app by device ID. Returns a token. Re-registration with same device ID invalidates the old token and returns a new one."
           },
@@ -924,11 +1806,24 @@
           "name": "Check User Status (Me)",
           "request": {
             "method": "GET",
-            "header": [{ "key": "X-User-Token", "value": "{{userToken}}" }],
+            "header": [
+              {
+                "key": "X-User-Token",
+                "value": "{{userToken}}"
+              }
+            ],
             "url": {
               "raw": "{{baseUrl}}/api/v1/mobile/users/me",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "mobile", "users", "me"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "mobile",
+                "users",
+                "me"
+              ]
             },
             "description": "Check user premium status by token. Returns full user profile with userType (GUEST/PREMIUM). Returns 401 if token is invalid."
           },

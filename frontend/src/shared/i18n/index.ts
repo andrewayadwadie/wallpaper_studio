@@ -3,6 +3,8 @@ import { initReactI18next } from 'react-i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import enCommon from './locales/en/common.json'
 import arCommon from './locales/ar/common.json'
+import enMedia from './locales/en/media.json'
+import arMedia from './locales/ar/media.json'
 
 function applyDirection(lang: string) {
   const isRtl = lang === 'ar'
@@ -15,9 +17,10 @@ void i18n
   .use(initReactI18next)
   .init({
     resources: {
-      en: { common: enCommon },
-      ar: { common: arCommon },
+      en: { common: enCommon, media: enMedia },
+      ar: { common: arCommon, media: arMedia },
     },
+    ns: ['common', 'media'],
     defaultNS: 'common',
     fallbackLng: 'en',
     supportedLngs: ['en', 'ar'],

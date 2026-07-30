@@ -38,6 +38,17 @@ enum AppUserType {
   PREMIUM
 }
 
+enum FileDeletionProvider {
+  R2
+  LOCAL
+}
+
+enum FileDeletionStatus {
+  PENDING
+  DONE
+  FAILED
+}
+
 model User {
   id                  String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name                String            @default("") @db.VarChar(200)
@@ -136,6 +147,8 @@ model ImageAssignment {
   @@index([categoryId])
   @@index([isTopRated])
   @@index([assignedAt(sort: Desc)])
+  // Keyset pagination for the category media grid (spec FR-005)
+  @@index([categoryId, assignedAt(sort: Desc), id])
   @@map("image_assignments")
 }
 
@@ -161,6 +174,10 @@ model UploadedImage {
   @@index([userId])
   @@index([classificationId])
   @@index([createdAt(sort: Desc)])
+  // Keyset pagination for the category media grid (spec FR-005)
+  @@index([categoryId, createdAt(sort: Desc), id])
+  // Keyset pagination scoped to a sub-category or the "unassigned" bucket
+  @@index([categoryId, classificationId, createdAt(sort: Desc), id])
   @@map("uploaded_images")
 }
 
@@ -217,9 +234,28 @@ model AuditLog {
   action       String   @db.VarChar(100)
   resourceType String   @db.VarChar(50)
   resourceId   String   @db.Uuid
+  metadata     Json?
   createdAt    DateTime @default(now())
 
   @@index([actorId])
   @@index([createdAt(sort: Desc)])
   @@map("audit_logs")
+}
+
+/// Transactional outbox for reclaiming stored files after their media records
+/// are deleted. Rows are written inside the same transaction as the delete, so a
+/// crash can never lose a pending deletion (spec FR-026a).
+model PendingFileDeletion {
+  id            String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  storageKey    String               @map("storage_key")
+  provider      FileDeletionProvider
+  sourceMediaId String               @map("source_media_id") @db.Uuid
+  status        FileDeletionStatus   @default(PENDING)
+  attempts      Int                  @default(0)
+  lastError     String?              @map("last_error")
+  createdAt     DateTime             @default(now()) @map("created_at")
+  updatedAt     DateTime             @updatedAt @map("updated_at")
+
+  @@index([status, createdAt])
+  @@map("pending_file_deletions")
 }
