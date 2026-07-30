@@ -49,6 +49,7 @@ export function CategoryList({ categories, isLoading, appId, appName }: Category
               key={cat.id}
               category={cat}
               appId={appId}
+              appName={appName}
               onEdit={() => setEditCategory(cat)}
             />
           ))

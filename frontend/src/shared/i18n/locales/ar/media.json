@@ -1,0 +1,116 @@
+{
+  "common": {
+    "cancel": "إلغاء",
+    "working": "جارٍ التنفيذ…"
+  },
+  "header": {
+    "itemCount_zero": "لا توجد عناصر",
+    "itemCount_one": "عنصر واحد",
+    "itemCount_two": "عنصران",
+    "itemCount_few": "{{count}} عناصر",
+    "itemCount_many": "{{count}} عنصرًا",
+    "itemCount_other": "{{count}} عنصر"
+  },
+  "nav": {
+    "back": "رجوع",
+    "breadcrumb": "المسار"
+  },
+  "preview": {
+    "title": "معاينة"
+  },
+  "empty": {
+    "title": "لا يوجد شيء هنا بعد",
+    "description": "هذا التصنيف لا يحتوي على أي وسائط. ارفع صورًا للبدء.",
+    "action": "رفع صور"
+  },
+  "error": {
+    "title": "تعذّر تحميل الوسائط",
+    "retry": "إعادة المحاولة"
+  },
+  "groups": {
+    "unassigned": "غير مصنّف",
+    "itemCount_zero": "لا توجد عناصر",
+    "itemCount_one": "عنصر واحد",
+    "itemCount_two": "عنصران",
+    "itemCount_few": "{{count}} عناصر",
+    "itemCount_many": "{{count}} عنصرًا",
+    "itemCount_other": "{{count}} عنصر"
+  },
+  "selection": {
+    "selectItem": "تحديد العنصر",
+    "selectAll": "تحديد الكل",
+    "deselectAll": "إلغاء تحديد الكل",
+    "counter_zero": "لم يتم تحديد أي عنصر من {{total}}",
+    "counter_one": "تم تحديد عنصر واحد من {{total}}",
+    "counter_two": "تم تحديد عنصرين من {{total}}",
+    "counter_few": "تم تحديد {{count}} عناصر من {{total}}",
+    "counter_many": "تم تحديد {{count}} عنصرًا من {{total}}",
+    "counter_other": "تم تحديد {{count}} عنصر من {{total}}",
+    "selectWholeLevel": "تحديد كل العناصر في هذا المستوى ({{count}})",
+    "wholeLevelActive": "تم تحديد المستوى بالكامل"
+  },
+  "bulk": {
+    "selectedCount_zero": "لم يتم تحديد أي عنصر",
+    "selectedCount_one": "تم تحديد عنصر واحد",
+    "selectedCount_two": "تم تحديد عنصرين",
+    "selectedCount_few": "تم تحديد {{count}} عناصر",
+    "selectedCount_many": "تم تحديد {{count}} عنصرًا",
+    "selectedCount_other": "تم تحديد {{count}} عنصر",
+    "clear": "إلغاء التحديد",
+    "delete": {
+      "action": "حذف",
+      "confirmTitle_zero": "لا توجد عناصر للحذف",
+      "confirmTitle_one": "حذف عنصر واحد؟",
+      "confirmTitle_two": "حذف عنصرين؟",
+      "confirmTitle_few": "حذف {{count}} عناصر؟",
+      "confirmTitle_many": "حذف {{count}} عنصرًا؟",
+      "confirmTitle_other": "حذف {{count}} عنصر؟",
+      "confirmDescription_zero": "لا توجد عناصر محددة.",
+      "confirmDescription_one": "سيتم حذف عنصر واحد نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+      "confirmDescription_two": "سيتم حذف عنصرين نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+      "confirmDescription_few": "سيتم حذف {{count}} عناصر نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+      "confirmDescription_many": "سيتم حذف {{count}} عنصرًا نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+      "confirmDescription_other": "سيتم حذف {{count}} عنصر نهائيًا. لا يمكن التراجع عن هذا الإجراء.",
+      "confirmAction": "حذف نهائي",
+      "success_zero": "لم يتم حذف أي عنصر",
+      "success_one": "تم حذف عنصر واحد",
+      "success_two": "تم حذف عنصرين",
+      "success_few": "تم حذف {{count}} عناصر",
+      "success_many": "تم حذف {{count}} عنصرًا",
+      "success_other": "تم حذف {{count}} عنصر",
+      "partial": "تم حذف {{affected}}، وتعذّر حذف {{failed}}"
+    },
+    "edit": {
+      "action": "تعديل",
+      "title_zero": "لا توجد عناصر للتعديل",
+      "title_one": "تعديل عنصر واحد",
+      "title_two": "تعديل عنصرين",
+      "title_few": "تعديل {{count}} عناصر",
+      "title_many": "تعديل {{count}} عنصرًا",
+      "title_other": "تعديل {{count}} عنصر",
+      "apply": "تطبيق التغييرات",
+      "unchanged": "بدون تغيير",
+      "moveToCategory": "النقل إلى تصنيف",
+      "moveToSubCategory": "النقل إلى تصنيف فرعي",
+      "clearSubCategory": "إزالة من التصنيف الفرعي",
+      "subCategoryHint": "الصور المرفوعة فقط يمكن أن تنتمي إلى تصنيف فرعي.",
+      "featured": "مميّز",
+      "featuredOn": "تعيين كمميّز",
+      "featuredOff": "إزالة التمييز",
+      "noChanges": "غيّر حقلًا واحدًا على الأقل قبل التطبيق.",
+      "success_zero": "لم يتم تعديل أي عنصر",
+      "success_one": "تم تعديل عنصر واحد",
+      "success_two": "تم تعديل عنصرين",
+      "success_few": "تم تعديل {{count}} عناصر",
+      "success_many": "تم تعديل {{count}} عنصرًا",
+      "success_other": "تم تعديل {{count}} عنصر",
+      "partial": "تم تعديل {{affected}}، وتعذّر تعديل {{failed}}"
+    }
+  },
+  "failure": {
+    "NOT_FOUND": "لم يعد موجودًا",
+    "WRONG_APP": "ينتمي إلى تطبيق آخر",
+    "ALREADY_IN_DESTINATION": "موجود بالفعل في الوجهة",
+    "IMMUTABLE_SOURCE": "غير مدعوم لهذا العنصر"
+  }
+}

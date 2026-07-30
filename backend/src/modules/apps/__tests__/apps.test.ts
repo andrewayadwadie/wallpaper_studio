@@ -91,7 +91,7 @@ describe('Apps/Categories module', () => {
       const res = await app.inject({
         method: 'POST',
         url: `/api/v1/apps/${appId}/categories`,
-        payload: { name: TEST_CATEGORY.name, displayOrder: 0 },
+        payload: { name: TEST_CATEGORY.name, displayOrder: 0, type: 'images' },
         headers: { Authorization: `Bearer ${token}` },
       })
       expect(res.statusCode).toBe(201)

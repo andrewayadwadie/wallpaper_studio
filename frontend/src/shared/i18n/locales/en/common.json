@@ -1,6 +1,11 @@
 {
-  "brand": { "name": "Andrew's Studio", "tagline": "Wallpaper content management" },
-  "topBar": { "searchPlaceholder": "Search apps, categories, images..." },
+  "brand": {
+    "name": "Andrew's Studio",
+    "tagline": "Wallpaper content management"
+  },
+  "topBar": {
+    "searchPlaceholder": "Search apps, categories, images..."
+  },
   "app": {
     "title": "Andrew's Studio",
     "version": "v{{version}}"
@@ -68,7 +73,8 @@
   "errors": {
     "serverUnreachable": "Unable to connect to server. Please try again.",
     "sessionExpired": "Your session has expired. Please sign in again.",
-    "unexpected": "An unexpected error occurred. Please reload the page."
+    "unexpected": "An unexpected error occurred. Please reload the page.",
+    "generic": "Something went wrong. Please try again."
   },
   "unsplash": {
     "pageTitle": "Unsplash Browser",
@@ -168,7 +174,8 @@
       },
       "errors": {
         "duplicateName": "A category with this name already exists in this app"
-      }
+      },
+      "openMediaManager": "Open media manager"
     },
     "image": {
       "topRated": "Top Rated",
@@ -571,5 +578,8 @@
       "tip4": "Include mood or feeling (energetic, peaceful, mysterious)",
       "tip5": "Mention style references (cyberpunk, minimalist, retro, modern)"
     }
+  },
+  "common": {
+    "dismiss": "Dismiss"
   }
 }

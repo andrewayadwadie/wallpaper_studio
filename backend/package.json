@@ -28,6 +28,7 @@
     "@google/genai": "^1.44.0",
     "@prisma/client": "^5.14.0",
     "bcrypt": "^5.1.1",
+    "bullmq": "^5.81.2",
     "dotenv": "^16.4.5",
     "fastify": "^4.28.1",
     "ioredis": "^5.4.1",
